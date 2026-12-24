@@ -14,6 +14,10 @@ body:String.raw`
 <p>If \(f\) is analytic on \(|z-z_0|\lt R\), then there
 \[f(z)=\sum_{n=0}^\infty\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n\] \[\frac{f^{(n)}(z_0)}{n!}=\frac1{2\pi i}\oint\frac{f(w)}{(w-z_0)^{n+1}}dw.\]
 The largest such \(R\) is the distance from \(z_0\) to the nearest point where \(f\) fails to be analytic.</p></div>
+<figure class="figure"><svg viewBox="0 0 340 190" role="img" aria-label="A disk centred at z0 reaching out to the nearest singularity">
+<line x1="20" y1="100" x2="320" y2="100" stroke="currentColor" opacity=".4"/><circle cx="140" cy="100" r="80" fill="var(--sheet-2)" stroke="var(--u)" stroke-width="2.4"/><circle cx="140" cy="100" r="4" fill="var(--u)"/><text x="120" y="118" font-size="13" fill="var(--u)">z₀</text><line x1="140" y1="100" x2="196.6" y2="43.4" stroke="var(--u)" stroke-width="1.8"/><text x="152" y="64" font-size="14" fill="var(--u)">R</text><text x="191" y="48" font-size="18" fill="var(--pde)">×</text><text x="210" y="40" font-size="12" fill="var(--pde)">nearest bad point</text><text x="280" y="160" font-size="18" fill="var(--pde)">×</text><text x="230" y="178" font-size="12" fill="var(--ink-3)">farther one</text><text x="60" y="92" font-size="12" fill="var(--ink-3)">series converges</text>
+</svg><figcaption>The Taylor series about z₀ converges on the biggest disk that avoids every bad point. Its radius is the distance to the nearest one, which saves a ratio test.</figcaption></figure>
+
 <div class="key"><span class="lab">The series to know (all \(|z|\lt\infty\) except the first)</span>
 <p>\[\frac1{1-z}=\sum z^n\ (|z|\lt1),\quad e^z=\sum\frac{z^n}{n!}\] \[\sin z=\sum\frac{(-1)^nz^{2n+1}}{(2n+1)!},\quad\cos z=\sum\frac{(-1)^nz^{2n}}{(2n)!}.\]
 \(\sinh,\cosh\) are the same without the \((-1)^n\).</p></div>
@@ -65,6 +69,10 @@ body:String.raw`
 <p>If \(f\) is analytic on \(r\lt|z-z_0|\lt R\), then there
 \[f(z)=\sum_{n=-\infty}^{\infty}c_n(z-z_0)^n,\qquad c_n=\frac1{2\pi i}\oint_\gamma\frac{f(w)}{(w-z_0)^{n+1}}dw,\]
 for any circle \(\gamma\) about \(z_0\) in the annulus. The series is unique for that annulus.</p></div>
+<figure class="figure"><svg viewBox="0 0 340 195" role="img" aria-label="An annulus around z0 between the singularity at z0 and the next one">
+<circle cx="160" cy="100" r="80" fill="var(--sheet-2)" stroke="var(--u)" stroke-width="2.4"/><circle cx="160" cy="100" r="28" fill="var(--sheet)" stroke="var(--u)" stroke-width="2.4"/><text x="151" y="106" font-size="18" fill="var(--pde)">×</text><text x="148" y="124" font-size="12" fill="var(--pde)">z₀</text><text x="248" y="46" font-size="18" fill="var(--pde)">×</text><text x="170" y="66" font-size="12" fill="var(--u)">Laurent series</text><text x="176" y="80" font-size="12" fill="var(--u)">valid here</text><text x="262" y="40" font-size="12" fill="var(--ink-3)">next bad point</text><text x="14" y="186" font-size="12" fill="var(--ink-3)">inner radius r, outer radius R</text>
+</svg><figcaption>A Laurent series lives on a ring that avoids the bad points. The same function has a different series on each ring, so always check which ring the question means.</figcaption></figure>
+
 <div class="key"><span class="lab">The one coefficient that matters</span><p>For \(n=-1\): \(c_{-1}=\frac1{2\pi i}\oint_\gamma f(w)\,dw\). So \(\oint_\gamma f\,dz=2\pi ic_{-1}\). That is the residue theorem in embryo.</p></div>
 <h3>How to build a Laurent series</h3>
 <ol class="steps-inline"><li>Set \(w=z-z_0\) and rewrite \(f\) in \(w\).</li>

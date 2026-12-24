@@ -25,7 +25,7 @@ function loadChapter(n){
     (waiting[n] = waiting[n] || []).push(() => res(DATA[n]));
     if (requested[n]) return; requested[n] = true;
     const s = document.createElement('script');
-    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798095806';
+    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798108298';
     s.onerror = () => { requested[n] = false; delete waiting[n]; rej(new Error('missing')); };
     document.head.appendChild(s);
   });
@@ -241,6 +241,7 @@ function tabsHTML(parts){
   return `<nav class="partTabs" aria-label="Parts of section ${S.sec}">${parts.map((p, i) => `<button class="partTab${i === S.part ? ' on' : ''}${S.done[S.sec + '|' + i] ? ' done' : ''}" data-p="${i}" ${i === S.part ? 'aria-current="step"' : ''}>${S.done[S.sec + '|' + i] ? '<span class="tick">✓</span>' : ''}${SHORT[p.kind]}<span class="n">${p.kind === 'learn' ? '' : p.screens.filter(x => x.type !== 'teach').length}</span></button>`).join('')}</nav>`;
 }
 const isFirstSection = () => CH[S.ch].sections[0][0] === S.sec;
+const welcomeHTML = () => S.tipSeen ? '' : `<div class="welcomeTip" id="welcomeTip"><b>How to use this:</b> go through Learn one slide at a time. In Examples and Problems, try each question on the whiteboard first, then open the solution one step at a time. Check gives you a short quiz. Your place and progress are saved on this device.<button class="welcomeOk" id="welcomeOk">Got it</button></div>`;
 
 function render(){
   const c = CH[S.ch];
@@ -279,7 +280,7 @@ function render(){
   card.className = 'card';
   answered = false;
   if (sc.type === 'teach'){
-    card.innerHTML = tabsHTML(parts) + `<div class="type">Learn</div><h3>${sc.title}</h3><div class="teachBody">${sc.html}</div><div class="spacer"></div>${actionsHTML(true, S.screen + 1, total, last)}`;
+    card.innerHTML = tabsHTML(parts) + welcomeHTML() + `<div class="type">Learn</div><h3>${sc.title}</h3><div class="teachBody">${sc.html}</div><div class="spacer"></div>${actionsHTML(true, S.screen + 1, total, last)}`;
   } else if (sc.type === 'board'){
     const it = sc.item;
     card.innerHTML = tabsHTML(parts) + `<div class="type">${sc.kind}</div><h3>${esc(it.ref)}${it.title ? ' · ' + esc(it.title) : ''}</h3><p class="boardLead">${sc.kind === 'Book problem' ? 'Try it on the board first, then open the solution one step at a time.' : 'Try the first move yourself, then step through the solution.'}</p>${exampleBoardHTML(sc)}<div class="spacer"></div>${actionsHTML(true, S.screen + 1, total, last)}`;
@@ -292,6 +293,7 @@ function render(){
   }
   $('#prevBtn').onclick = prev; $('#nextBtn').onclick = next;
   card.querySelectorAll('.partTab').forEach(b => b.onclick = () => { S.part = +b.dataset.p; S.screen = 0; save(); render(); });
+  const wok = $('#welcomeOk'); if (wok) wok.onclick = () => { S.tipSeen = true; save(); $('#welcomeTip').remove(); };
   typeset(card);
   if (window.EMW) EMW.mount(card);
   renderSidebar(); updateProgress();

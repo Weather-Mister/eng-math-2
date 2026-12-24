@@ -163,6 +163,10 @@ It is multivalued. The <b>principal value</b> \(\operatorname{Log}z\) uses \(\th
 <h3>Where Log is analytic</h3>
 <p class="lead">\(\log z\) has infinitely many values. To get a proper function you pick one branch, and the price is a cut where it jumps.</p>
 <div class="key"><span class="lab">Principal log</span><p>\(\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z\), \(-\pi\lt\operatorname{Arg}z\le\pi\). It jumps by \(2\pi i\) across the negative real axis (approach \(-1\) from above: \(i\pi\); from below: \(-i\pi\)). Off that cut, i.e. on the plane with \((-\infty,0]\) removed, it is analytic and \(\frac{d}{dz}\operatorname{Log}z=\frac1z\).</p></div>
+<figure class="figure"><svg viewBox="0 0 340 190" role="img" aria-label="The complex plane with a cut along the negative real axis where the principal log jumps">
+<line x1="20" y1="100" x2="320" y2="100" stroke="currentColor" opacity=".4"/><line x1="190" y1="180" x2="190" y2="20" stroke="currentColor" opacity=".4"/><line x1="20" y1="100" x2="190" y2="100" stroke="var(--pde)" stroke-width="4"/><circle cx="190" cy="100" r="4" fill="var(--pde)"/><text x="30" y="92" font-size="12" fill="var(--pde)">cut: Log jumps here</text><path d="M120 70 l-30 22" stroke="var(--u)" stroke-width="2"/><path d="M120 130 l-30 -22" stroke="var(--u)" stroke-width="2"/><text x="100" y="62" font-size="12" fill="var(--u)">from above: Arg → π</text><text x="96" y="148" font-size="12" fill="var(--u)">from below: Arg → −π</text><text x="232" y="60" font-size="12" fill="var(--ink-3)">Log analytic</text><text x="232" y="76" font-size="12" fill="var(--ink-3)">everywhere else</text>
+</svg><figcaption>Going around 0 once adds 2π to the angle, so a single-valued log has to break somewhere. The principal Log breaks along the negative real axis and 0.</figcaption></figure>
+
 <p>Any other branch \(\ln|z|+i\arg z\) with \(\alpha\lt\arg z\le\alpha+2\pi\) works the same way with the cut along the ray at angle \(\alpha\). That is why integrals of \(1/z\) around 0 give \(2\pi i\): no single branch of log is analytic all the way around.</p>`,
 formulas:[["Logarithm","\\(\\log z=\\ln|z|+i(\\arg z+2n\\pi)\\)"]],
 examples:[

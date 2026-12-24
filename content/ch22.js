@@ -50,6 +50,10 @@ body:String.raw`
 <p>If \(f\) is analytic on and inside the closed path \(\gamma\) except at \(z_1,\dots,z_n\) inside \(\gamma\), then
 \[\oint_\gamma f(z)\,dz=2\pi i\sum_{j=1}^n\operatorname{Res}(f,z_j).\]
 Singularities outside \(\gamma\) don't count.</p></div>
+<figure class="figure"><svg viewBox="0 0 340 195" role="img" aria-label="A closed path enclosing three poles, with one pole outside">
+<path d="M50 100 C50 30 250 20 290 80 C320 140 200 185 120 170 C70 160 50 140 50 100Z" fill="var(--sheet-2)" stroke="var(--u)" stroke-width="2.4"/><path d="M286 70 l6 12 l7 -11" fill="none" stroke="var(--u)" stroke-width="2"/><circle cx="110" cy="90" r="14" fill="none" stroke="var(--pde)" stroke-dasharray="3 3"/><text x="104" y="96" font-size="17" fill="var(--pde)">×</text><text x="124" y="78" font-size="12" fill="var(--pde)">z₁</text><circle cx="200" cy="80" r="14" fill="none" stroke="var(--pde)" stroke-dasharray="3 3"/><text x="194" y="86" font-size="17" fill="var(--pde)">×</text><text x="214" y="68" font-size="12" fill="var(--pde)">z₂</text><circle cx="170" cy="140" r="14" fill="none" stroke="var(--pde)" stroke-dasharray="3 3"/><text x="164" y="146" font-size="17" fill="var(--pde)">×</text><text x="184" y="128" font-size="12" fill="var(--pde)">z₃</text><text x="306" y="170" font-size="17" fill="var(--ink-3)">×</text><text x="230" y="188" font-size="12" fill="var(--ink-3)">outside: ignore</text><text x="54" y="40" font-size="15" fill="var(--u)">γ</text>
+</svg><figcaption>Shrink the path onto little circles around each pole inside. Each circle gives 2πi times that residue, and poles outside the path add nothing.</figcaption></figure>
+
 <div class="key"><span class="lab">Residue formulas</span>
 <ul><li><b>Simple pole</b>: \(\operatorname{Res}(f,z_0)=\lim_{z\to z_0}(z-z_0)f(z)\).</li>
 <li><b>Simple pole of \(g/h\)</b> with \(g(z_0)\ne0\), \(h(z_0)=0\), \(h'(z_0)\ne0\): \(\operatorname{Res}=\dfrac{g(z_0)}{h'(z_0)}\). The fastest formula in the chapter.</li>
