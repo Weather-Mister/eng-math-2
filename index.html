@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDF0F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161B" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eng Math 2">
+<title>Engineering Mathematics 2</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script>try{var t=localStorage.getItem('em2.theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="bar">
+  <button class="iconbtn" id="navBtn" aria-label="Open contents" aria-controls="rail" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+  <a class="brand" href="#/" id="brand"><span class="brandmark" aria-hidden="true">∮</span><span class="brandtext">Eng Math 2</span></a>
+  <div class="crumb" id="crumb"></div>
+  <button class="iconbtn" id="searchBtn" aria-label="Search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+  </button>
+</header>
+
+<div class="frame">
+  <nav class="rail" id="rail" aria-label="Contents">
+    <div class="railhead">
+      <a href="#/" class="railhome">Home</a>
+      <button class="iconbtn railclose" id="railClose" aria-label="Close contents">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="railtools">
+      <a href="#/practice">Practice</a>
+      <a href="#/review">Review list</a>
+      <a href="#/formulas">Formula sheets</a>
+      <a href="#/settings">Settings</a>
+    </div>
+    <div id="toc"></div>
+  </nav>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="Search topics, formulas, problems" autocomplete="off" enterkeyhint="search">
+    <button class="textbtn" id="searchClose">Close</button>
+  </div>
+  <div id="results" class="results"></div>
+</div>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="content/catalog.js?v=1"></script>
+<script defer src="assets/widgets.js?v=1"></script>
+<script defer src="assets/app.js?v=1"></script>
+</body>
+</html>
