@@ -71,3 +71,25 @@ html[data-theme="dark"] .note{background:#142219;border-color:#2b4a36;color:#c9e
 html[data-theme="dark"] .answerBox{background:#10261b;border-color:#3d9a6c;color:#cdeedc}
 html[data-theme="dark"] .hintBtn,html[data-theme="dark"] .revealAll,html[data-theme="dark"] .w,html[data-theme="dark"] .w .wc select{background:#141b27;border-color:#303b4e;color:#cbd4e3}
 html[data-theme="dark"] table.t th,html[data-theme="dark"] table.t td{border-color:#303b4e}
+/* part tabs: where am I in this section */
+.partTabs{display:flex;gap:6px;overflow-x:auto;margin:-2px 0 14px;padding-bottom:2px;scrollbar-width:none}
+.partTabs::-webkit-scrollbar{display:none}
+.partTab{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line,#dfe4ee);background:#fff;color:#4a5568;border-radius:999px;padding:6px 11px;font:700 13px/1 var(--ui,inherit);cursor:pointer}
+.partTab .n{font-weight:600;color:#8a94a6;font-size:12px}
+.partTab .n:empty{display:none}
+.partTab .tick{color:#21845e}
+.partTab.on{background:#1f2a40;border-color:#1f2a40;color:#fff}
+.partTab.on .n,.partTab.on .tick{color:#c9d3e6}
+html[data-theme="dark"] .partTab{background:#141b27;border-color:#303b4e;color:#cbd4e3}
+html[data-theme="dark"] .partTab.on{background:#cbd4e3;color:#141b27;border-color:#cbd4e3}
+/* quiz: answers sit right under the question, board below */
+.scratchWrap:not(.fsMode) .scratchAnswers{border-top:0;border-bottom:1px solid #e7eaf2}
+html[data-theme="dark"] .scratchWrap:not(.fsMode) .scratchAnswers{border-bottom-color:#303b4e}
+/* bigger math inside solution steps and questions */
+.step .katex,.exampleQuestionText .katex,.answerBox .katex{font-size:1.12em}
+.step p{margin:.35em 0}
+.step .katex-display{margin:.45em 0}
+#bannerDesc:empty{display:none}
+@media (max-width:640px){
+  .scratchWrap:not(.exampleScratch) .canvasShell{height:220px!important}
+}

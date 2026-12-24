@@ -25,7 +25,7 @@ function loadChapter(n){
     (waiting[n] = waiting[n] || []).push(() => res(DATA[n]));
     if (requested[n]) return; requested[n] = true;
     const s = document.createElement('script');
-    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798092773';
+    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798093625';
     s.onerror = () => { requested[n] = false; delete waiting[n]; rej(new Error('missing')); };
     document.head.appendChild(s);
   });
@@ -205,7 +205,7 @@ function exampleBoardHTML(sc){
      </div>
    </div>
    ${toolbarHTML(false)}
-   ${canvasHTML('Work it here first · trackpad pan works while drawing · pinch zoom · Space+drag')}
+   ${canvasHTML('Work it here first · pinch to zoom · two fingers to pan')}
  </div>`;
 }
 function quizBoardHTML(sc){
@@ -214,19 +214,31 @@ function quizBoardHTML(sc){
        <div class="scratchQuestion"><div class="scratchQuestionCompact">${esc(sc.title)}</div><div class="scratchQuestionFull">${sc.q}</div></div>
        <div class="scratchTopActions"><div class="scratchStatus">Session only · not saved</div></div>
      </div>
-     ${toolbarHTML(true)}
-     ${canvasHTML('Write here · trackpad pan works while drawing · pinch zoom · Space+drag')}
      <div class="scratchAnswers">
        <div class="options">${sc.options.map((o, i) => `<button class="option" data-i="${i}">${o}</button>`).join('')}</div>
        <div id="feedback" class="feedback"></div>
      </div>
+     ${toolbarHTML(true)}
+     ${canvasHTML('Scratch work · pinch to zoom · two fingers to pan')}
    </div>`;
 }
 
 /* ---------- main render ---------- */
 let answered = false;
+const SHORT = { learn: 'Learn', ex: 'Examples', pr: 'Problems', ck: 'Check' };
+function nextLabel(){
+  const parts = sectionParts(S.sec);
+  if (S.part < parts.length - 1) return 'Next: ' + SHORT[parts[S.part + 1].kind];
+  const secs = CH[S.ch].sections.map(x => x[0]), k = secs.indexOf(S.sec);
+  if (k < secs.length - 1) return 'Next: section ' + secs[k + 1];
+  const j = ORDER.indexOf(S.ch), nx = ORDER.slice(j + 1).find(n => READY.has(n));
+  return nx ? 'Next: Chapter ' + nx : 'Finish';
+}
 function actionsHTML(canContinue, n, total, last){
-  return `<div class="actions"><button class="secondary" id="prevBtn" ${S.screen === 0 && S.part === 0 && isFirstSection() ? 'disabled' : ''}>Back</button><span class="counter">${n} / ${total}</span><button id="nextBtn" class="primary" ${canContinue ? '' : 'disabled'}>${last ? 'Finish part' : 'Continue'}</button></div>`;
+  return `<div class="actions"><button class="secondary" id="prevBtn" ${S.screen === 0 && S.part === 0 && isFirstSection() ? 'disabled' : ''}>Back</button><span class="counter">${n} / ${total}</span><button id="nextBtn" class="primary" ${canContinue ? '' : 'disabled'}>${last ? nextLabel() : 'Continue'}</button></div>`;
+}
+function tabsHTML(parts){
+  return `<nav class="partTabs" aria-label="Parts of section ${S.sec}">${parts.map((p, i) => `<button class="partTab${i === S.part ? ' on' : ''}${S.done[S.sec + '|' + i] ? ' done' : ''}" data-p="${i}" ${i === S.part ? 'aria-current="step"' : ''}>${S.done[S.sec + '|' + i] ? '<span class="tick">✓</span>' : ''}${SHORT[p.kind]}<span class="n">${p.kind === 'learn' ? '' : p.screens.filter(x => x.type !== 'teach').length}</span></button>`).join('')}</nav>`;
 }
 const isFirstSection = () => CH[S.ch].sections[0][0] === S.sec;
 
@@ -260,25 +272,26 @@ function render(){
 
   $('#bannerEyebrow').textContent = `Chapter ${c.n} · ${c.unit.name} · Part ${S.part + 1} of ${parts.length}`;
   $('#bannerTitle').textContent = `${S.sec} ${SEC[S.sec].title} — ${part.title}`;
-  $('#bannerDesc').textContent = plain(d.idea || '').split(/(?<=\.)\s/)[0] || '';
+  $('#bannerDesc').textContent = (S.part === 0 && S.screen === 0) ? '' : (plain(d.idea || '').split(/(?<=\.)\s/)[0] || '');
   typeset($('#banner'));
   const total = part.screens.length, last = S.screen === total - 1;
 
   card.className = 'card';
   answered = false;
   if (sc.type === 'teach'){
-    card.innerHTML = `<div class="type">Learn</div><h3>${sc.title}</h3><div class="teachBody">${sc.html}</div><div class="spacer"></div>${actionsHTML(true, S.screen + 1, total, last)}`;
+    card.innerHTML = tabsHTML(parts) + `<div class="type">Learn</div><h3>${sc.title}</h3><div class="teachBody">${sc.html}</div><div class="spacer"></div>${actionsHTML(true, S.screen + 1, total, last)}`;
   } else if (sc.type === 'board'){
     const it = sc.item;
-    card.innerHTML = `<div class="type">${sc.kind}</div><h3>${esc(it.ref)}${it.title ? ' · ' + esc(it.title) : ''}</h3><p class="boardLead">${sc.kind === 'Book problem' ? 'Try it on the whiteboard first. Open the solution one step at a time when you need it.' : 'Read the question, try the first move yourself, then step through the solution.'}</p>${exampleBoardHTML(sc)}<div class="spacer"></div>${actionsHTML(true, S.screen + 1, total, last)}`;
+    card.innerHTML = tabsHTML(parts) + `<div class="type">${sc.kind}</div><h3>${esc(it.ref)}${it.title ? ' · ' + esc(it.title) : ''}</h3><p class="boardLead">${sc.kind === 'Book problem' ? 'Try it on the board first, then open the solution one step at a time.' : 'Try the first move yourself, then step through the solution.'}</p>${exampleBoardHTML(sc)}<div class="spacer"></div>${actionsHTML(true, S.screen + 1, total, last)}`;
     wireReveal(it);
     setTimeout(setupScratchCanvas, 0);
   } else {
-    card.innerHTML = `<div class="type">Check your understanding</div><h3>${esc(sc.title)}</h3><div class="quizQ">${sc.q}</div>${quizBoardHTML(sc)}<div class="spacer"></div>${actionsHTML(false, S.screen + 1, total, last)}`;
+    card.innerHTML = tabsHTML(parts) + `<div class="type">Check your understanding</div><h3>${esc(sc.title)}</h3><div class="quizQ">${sc.q}</div>${quizBoardHTML(sc)}<div class="spacer"></div>${actionsHTML(false, S.screen + 1, total, last)}`;
     card.querySelectorAll('.option').forEach(b => b.onclick = () => choose(sc, +b.dataset.i));
     setTimeout(setupScratchCanvas, 0);
   }
   $('#prevBtn').onclick = prev; $('#nextBtn').onclick = next;
+  card.querySelectorAll('.partTab').forEach(b => b.onclick = () => { S.part = +b.dataset.p; S.screen = 0; save(); render(); });
   typeset(card);
   if (window.EMW) EMW.mount(card);
   renderSidebar(); updateProgress();
@@ -384,6 +397,13 @@ window.addEventListener('hashchange', () => {
   const want = location.hash, have = '#/' + S.sec + '/' + (S.part + 1) + '/' + (S.screen + 1);
   if (want === have) return;
   fromHash(); save(); render();
+});
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
+  if (document.querySelector('.scratchWrap.fsMode') || document.querySelector('#formulaModal.open')) return;
+  const nb = $('#nextBtn'), pb = $('#prevBtn');
+  if (e.key === 'ArrowRight' && nb && !nb.disabled){ e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' && pb && !pb.disabled){ e.preventDefault(); prev(); }
 });
 if (typeof updateSoundButtons === 'function') updateSoundButtons();
 if (READY.has(S.ch)) loadChapter(S.ch).then(render).catch(render); else render();
