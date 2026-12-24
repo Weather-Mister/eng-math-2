@@ -1,5 +1,5 @@
 /* Offline support: network first, cache as the offline fallback. */
-const V='em2-1798108298';
+const V='em2-1798108401';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','index.html','assets/lab.css','assets/lab.js','assets/widgets.js','assets/old/base.css','assets/old/mobile.css','assets/old/dark-mode.css','assets/old/theme.js','assets/old/mobile.js','assets/old/whiteboard.js','content/catalog.js','content/ch04.js','content/ch05.js','content/ch06.js','content/ch07.js','content/ch08.js','content/ch09.js','content/ch15.js','content/ch16.js','content/ch17.js','content/ch18.js','content/ch19.js','content/ch20.js','content/ch21.js','content/ch22.js','content/ch23.js','assets/katex/katex.min.css','assets/katex/katex.min.js','assets/katex/contrib/auto-render.min.js'])).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
