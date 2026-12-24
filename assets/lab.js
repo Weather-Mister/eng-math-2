@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* chapters that have content files; others show as coming soon */
-const READY = new Set([4, 5, 8, 15, 16, 17, 18, 19, 20, 21, 22, 23]);
+const READY = new Set([4, 5, 6, 8, 15, 16, 17, 18, 19, 20, 21, 22, 23]);
 const UNITCOL = { vec: '#3d5aad', cx: '#6f4cb5', fo: '#a7671f', pde: '#b8405a' };
 
 /* ---------- catalog ---------- */
@@ -25,7 +25,7 @@ function loadChapter(n){
     (waiting[n] = waiting[n] || []).push(() => res(DATA[n]));
     if (requested[n]) return; requested[n] = true;
     const s = document.createElement('script');
-    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798090780';
+    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798090984';
     s.onerror = () => { requested[n] = false; delete waiting[n]; rej(new Error('missing')); };
     document.head.appendChild(s);
   });
@@ -248,9 +248,9 @@ function render(){
   }
   if (!SEC[S.sec] || SEC[S.sec].ch !== S.ch){ S.sec = c.sections[0][0]; S.part = 0; S.screen = 0; }
   let parts = sectionParts(S.sec);
-  if (S.part >= parts.length){ S.part = 0; S.screen = 0; }
+  if (!(S.part >= 0 && S.part < parts.length)){ S.part = 0; S.screen = 0; }
   const part = parts[S.part];
-  if (S.screen >= part.screens.length) S.screen = 0;
+  if (!(S.screen >= 0 && S.screen < part.screens.length)) S.screen = 0;
   const sc = part.screens[S.screen], d = DATA[S.ch].sections[S.sec] || {};
   window.EM_SCRATCH_KEY = `${S.sec}|${S.part}|${S.screen}`;
   location.replace('#/' + S.sec + '/' + (S.part + 1) + '/' + (S.screen + 1));
