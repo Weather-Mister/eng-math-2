@@ -10,7 +10,8 @@ body:String.raw`
 <div class="def"><span class="lab">Fixed-end string</span><p>\(y_{tt}=c^2y_{xx}\), \(0\lt x\lt L\); \(y(0,t)=y(L,t)=0\); \(y(x,0)=f(x)\), \(y_t(x,0)=g(x)\). Here \(c^2=T/\rho\) (tension over density).</p></div>
 <div class="key"><span class="lab">Solution</span><p>
 \[y=\sum_{n=1}^\infty\Big[a_n\cos\frac{n\pi ct}L+b_n\sin\frac{n\pi ct}L\Big]\sin\frac{n\pi x}L\]
-\[a_n=\frac2L\int_0^Lf\sin\frac{n\pi\xi}L\,d\xi,\qquad b_n=\frac2{n\pi c}\int_0^Lg\sin\frac{n\pi\xi}L\,d\xi.\]</p></div>
+\[a_n=\frac2L\int_0^Lf\sin\frac{n\pi\xi}L\,d\xi\]
+\[b_n=\frac2{n\pi c}\int_0^Lg\sin\frac{n\pi\xi}L\,d\xi.\]</p></div>
 <p>\(a_n\) are the sine coefficients of \(f\). \(b_n\) are the sine coefficients of \(g\) divided by the frequency \(\frac{n\pi c}L\) (because differentiating \(\sin\) in time brings that factor out).</p>
 <div class="w" data-w="wave"></div>
 <p>Larger \(c\) means faster oscillation; it does not change the shape of each mode. Period of the fundamental: \(\frac{2L}c\).</p>
@@ -44,7 +45,8 @@ body:String.raw`
 \(a_\omega,b_\omega\): Fourier integral coefficients of \(f\). \(\alpha_\omega,\beta_\omega\): those of \(g\), divided by \(\omega c\).</p></div>
 <div class="key"><span class="lab">Half-line, fixed end \(y(0,t)=0\)</span><p>
 \[y=\int_0^\infty\big[A_\omega\cos\omega ct+B_\omega\sin\omega ct\big]\sin\omega x\,d\omega\]
-\[A_\omega=\frac2\pi\int_0^\infty f\sin\omega\xi\,d\xi,\qquad B_\omega=\frac2{\pi\omega c}\int_0^\infty g\sin\omega\xi\,d\xi.\]</p></div>
+\[A_\omega=\frac2\pi\int_0^\infty f\sin\omega\xi\,d\xi\]
+\[B_\omega=\frac2{\pi\omega c}\int_0^\infty g\sin\omega\xi\,d\xi.\]</p></div>
 <p>In practice d'Alembert (6.3) is usually quicker for the whole line. The integral form is useful when you want the frequency content.</p>`,
 formulas:[["\\(a_\\omega\\)","\\(\\frac1\\pi\\int f\\cos\\omega\\xi\\)"],["\\(\\alpha_\\omega\\)","\\(\\frac1{\\pi\\omega c}\\int g\\cos\\omega\\xi\\)"],["Half-line \\(A_\\omega\\)","\\(\\frac2\\pi\\int_0^\\infty f\\sin\\omega\\xi\\)"]],
 examples:[
@@ -69,7 +71,8 @@ body:String.raw`
 <p>Why: with \(\xi=x-ct\), \(\eta=x+ct\), the wave equation becomes \(Y_{\xi\eta}=0\), so \(Y=F(\xi)+G(\eta)\).</p>
 <div class="key"><span class="lab">Forward and backward waves</span><p>
 \(y=F(x-ct)+B(x+ct)\) with
-\[F(w)=\frac12f(w)-\frac1{2c}\int_0^wg,\qquad B(w)=\frac12f(w)+\frac1{2c}\int_0^wg.\]
+\[F(w)=\frac12f(w)-\frac1{2c}\int_0^wg\]
+\[B(w)=\frac12f(w)+\frac1{2c}\int_0^wg.\]
 Released from rest (\(g=0\)): \(f\) splits into two half-height copies moving apart at speed \(c\).</p></div>
 <h3>Characteristics</h3>
 <p>The lines \(x-ct=\text{const}\) and \(x+ct=\text{const}\) are the characteristics. \(y(x_0,t_0)\) depends only on initial data in \([x_0-ct_0,\,x_0+ct_0]\) (the interval of dependence). A disturbance at \(x_1\) reaches \(x\) only after time \(|x-x_1|/c\): finite speed, unlike heat.</p>
@@ -116,8 +119,10 @@ idea:String.raw`<p>A rectangular membrane separates into \(X(x)Y(y)T(t)\) like t
 body:String.raw`
 <div class="def"><span class="lab">Problem</span><p>\(z_{tt}=c^2(z_{xx}+z_{yy})\) on \(0\le x\le L\), \(0\le y\le K\), edges fixed, \(z(x,y,0)=f\), \(z_t(x,y,0)=g\).</p></div>
 <div class="key"><span class="lab">Solution</span><p>
-\[z=\sum_{n,m}\big[a_{nm}\cos\omega_{nm}t+b_{nm}\sin\omega_{nm}t\big]\sin\frac{n\pi x}L\sin\frac{m\pi y}K,\quad\omega_{nm}=c\pi\sqrt{\tfrac{n^2}{L^2}+\tfrac{m^2}{K^2}}\]
-\[a_{nm}=\frac4{LK}\iint f\sin\frac{n\pi\xi}L\sin\frac{m\pi\eta}K,\qquad b_{nm}=\frac1{\omega_{nm}}\cdot\frac4{LK}\iint g\sin\frac{n\pi\xi}L\sin\frac{m\pi\eta}K.\]</p></div>
+\[z=\sum_{n,m}\big[a_{nm}\cos\omega_{nm}t+b_{nm}\sin\omega_{nm}t\big]\sin\frac{n\pi x}L\sin\frac{m\pi y}K\]
+\[\omega_{nm}=c\pi\sqrt{\tfrac{n^2}{L^2}+\tfrac{m^2}{K^2}}\]
+\[a_{nm}=\frac4{LK}\iint f\sin\frac{n\pi\xi}L\sin\frac{m\pi\eta}K\]
+\[b_{nm}=\frac1{\omega_{nm}}\cdot\frac4{LK}\iint g\sin\frac{n\pi\xi}L\sin\frac{m\pi\eta}K.\]</p></div>
 <p>On a square, different \((n,m)\) can share a frequency, e.g. \((1,2)\) and \((2,1)\): their combinations give the varied nodal patterns (Chladni figures).</p>`,
 formulas:[["Frequency","\\(\\omega_{nm}=c\\pi\\sqrt{n^2/L^2+m^2/K^2}\\)"],["\\(a_{nm}\\)","\\(\\frac4{LK}\\iint f\\sin\\sin\\)"],["\\(b_{nm}\\)","\\(\\frac1{\\omega_{nm}}\\frac4{LK}\\iint g\\sin\\sin\\)"]],
 examples:[

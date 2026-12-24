@@ -60,7 +60,8 @@ body:String.raw`
 <div class="thm"><span class="lab">Theorem 4.2, weighted orthogonality</span><p>If \(\varphi,\psi\) are eigenfunctions for different eigenvalues, then \(\int_a^bp(x)\varphi(x)\psi(x)\,dx=0\).</p>
 <p>Why: \(\frac{d}{dx}\big[r(\varphi\psi'-\psi\varphi')\big]=(\lambda-\mu)p\varphi\psi\). Integrate; the boundary conditions make the left side vanish at both ends.</p></div>
 <div class="key"><span class="lab">Eigenfunction expansion</span>
-<p>\[f(x)=\sum c_n\varphi_n(x),\qquad c_n=\frac{\int_a^bp\,f\,\varphi_n\,dx}{\int_a^bp\,\varphi_n^2\,dx}.\]</p></div>
+<p>\[f(x)=\sum c_n\varphi_n(x)\]
+\[c_n=\frac{\int_a^bp\,f\,\varphi_n\,dx}{\int_a^bp\,\varphi_n^2\,dx}.\]</p></div>
 <div class="thm"><span class="lab">Theorem 4.3, convergence</span><p>For piecewise smooth \(f\) and a complete set of eigenfunctions, the expansion converges to \(\frac12(f(x+)+f(x-))\) on \((a,b)\).</p></div>
 <div class="warn"><span class="lab">Find the weight first</span><p>If the ODE is not in standard form, multiply by \(e^{\int R}\) first. For \(y''+4y'+(3+\lambda)y=0\) that is \(e^{4x}\), so \(p=e^{4x}\), not 1.</p></div>`,
 formulas:[["Orthogonality","\\(\\int_a^bp\\varphi_n\\varphi_m\\,dx=0\\ (n\\ne m)\\)"],["Coefficient","\\(c_n=\\frac{\\int pf\\varphi_n}{\\int p\\varphi_n^2}\\)"],["Convergence","\\(\\frac12(f(x+)+f(x-))\\)"]],

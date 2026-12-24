@@ -9,7 +9,8 @@ idea:String.raw`<p>Separate \(u=X(x)Y(y)\): \(X''+\lambda X=0\) and \(Y''-\lambd
 body:String.raw`
 <div class="def"><span class="lab">Dirichlet problem</span><p>Find \(u\) harmonic in \(0\lt x\lt L\), \(0\lt y\lt K\) with given values on the four sides.</p></div>
 <div class="key"><span class="lab">Data \(f(x)\) on the top \(y=K\), zero elsewhere</span><p>
-\[u=\sum_{n=1}^\infty c_n\sin\frac{n\pi x}L\,\frac{\sinh(n\pi y/L)}{\sinh(n\pi K/L)},\qquad c_n=\frac2L\int_0^Lf\sin\frac{n\pi\xi}Ld\xi.\]</p></div>
+\[u=\sum_{n=1}^\infty c_n\sin\frac{n\pi x}L\,\frac{\sinh(n\pi y/L)}{\sinh(n\pi K/L)}\]
+\[c_n=\frac2L\int_0^Lf\sin\frac{n\pi\xi}Ld\xi.\]</p></div>
 <p>Dividing by \(\sinh(n\pi K/L)\) makes the \(\sinh\) factor equal 1 on the top, so \(c_n\) are just the sine coefficients of \(f\).</p>
 <div class="note"><span class="lab">Other sides, same pattern</span><ul>
 <li>Bottom \(y=0\): replace \(\sinh(n\pi y/L)\) by \(\sinh(n\pi(K-y)/L)\).</li>
@@ -104,7 +105,8 @@ check:[{q:"Why keep e^{−ωy} and not e^{ωy}?",o:["u must stay bounded as y �
 idea:String.raw`<p>A box works like a rectangle with one more direction: sines in the two directions along the face carrying data, and \(\sinh\) in the third.</p>`,
 body:String.raw`
 <div class="key"><span class="lab">Box \(0\lt x\lt A\), \(0\lt y\lt B\), \(0\lt z\lt C\), data \(f(x,z)\) on \(y=B\)</span><p>
-\[u=\sum_{n,m}c_{nm}\sin\frac{n\pi x}A\sin\frac{m\pi z}C\sinh(\beta_{nm}y),\quad\beta_{nm}=\pi\sqrt{\tfrac{n^2}{A^2}+\tfrac{m^2}{C^2}}\]
+\[u=\sum_{n,m}c_{nm}\sin\frac{n\pi x}A\sin\frac{m\pi z}C\sinh(\beta_{nm}y)\]
+\[\beta_{nm}=\pi\sqrt{\tfrac{n^2}{A^2}+\tfrac{m^2}{C^2}}\]
 \[c_{nm}=\frac4{AC\sinh(\beta_{nm}B)}\int_0^A\!\!\int_0^Cf\sin\frac{n\pi\xi}A\sin\frac{m\pi\eta}C\,d\eta\,d\xi.\]</p></div>
 <p>Data on several faces: one problem per face, then add. This is how you get the potential between capacitor plates.</p>`,
 formulas:[["\\(\\beta_{nm}\\)","\\(\\pi\\sqrt{n^2/A^2+m^2/C^2}\\)"]],

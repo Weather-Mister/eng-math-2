@@ -14,11 +14,13 @@ body:String.raw`
 <li>\(T_n=e^{-\lambda_nkt}\).</li>
 <li>Superpose \(u=\sum c_nX_n(x)e^{-\lambda_nkt}\) and pick \(c_n\) so \(u(x,0)=f\).</li></ol></div>
 <h3>Ends held at zero</h3>
-<div class="key"><span class="lab">\(u(0,t)=u(L,t)=0\)</span><p>\[u=\sum_{n=1}^\infty b_n\sin\frac{n\pi x}Le^{-n^2\pi^2kt/L^2},\qquad b_n=\frac2L\int_0^Lf(\xi)\sin\frac{n\pi\xi}Ld\xi.\]</p></div>
+<div class="key"><span class="lab">\(u(0,t)=u(L,t)=0\)</span><p>\[u=\sum_{n=1}^\infty b_n\sin\frac{n\pi x}Le^{-n^2\pi^2kt/L^2}\]
+\[b_n=\frac2L\int_0^Lf(\xi)\sin\frac{n\pi\xi}Ld\xi.\]</p></div>
 <div class="w" data-w="heat"></div>
 <p>High modes die fastest (rate \(\propto n^2\)), so the profile smooths out quickly and then decays like the first mode.</p>
 <h3>Insulated ends</h3>
-<div class="key"><span class="lab">\(u_x(0,t)=u_x(L,t)=0\)</span><p>\[u=\frac12a_0+\sum_{n=1}^\infty a_n\cos\frac{n\pi x}Le^{-n^2\pi^2kt/L^2},\quad a_n=\frac2L\int_0^Lf\cos\frac{n\pi\xi}L.\]
+<div class="key"><span class="lab">\(u_x(0,t)=u_x(L,t)=0\)</span><p>\[u=\frac12a_0+\sum_{n=1}^\infty a_n\cos\frac{n\pi x}Le^{-n^2\pi^2kt/L^2}\]
+\[a_n=\frac2L\int_0^Lf\cos\frac{n\pi\xi}L.\]
 As \(t\to\infty\), \(u\to\frac12a_0\), the average of \(f\): no heat escapes.</p></div>
 <h3>Other ends</h3>
 <ul><li>\(u(0,t)=0\), \(u_x(L,t)=0\): eigenfunctions \(\sin\frac{(2n-1)\pi x}{2L}\).</li>
@@ -79,7 +81,8 @@ idea:String.raw`<p>On the whole line there are no ends, only the requirement tha
 body:String.raw`
 <div class="key"><span class="lab">Fourier integral solution</span><p>
 \[u=\int_0^\infty\big[a_\omega\cos\omega x+b_\omega\sin\omega x\big]e^{-\omega^2kt}d\omega,\]
-\[a_\omega=\frac1\pi\int_{-\infty}^\infty f(\xi)\cos\omega\xi\,d\xi,\quad b_\omega=\frac1\pi\int_{-\infty}^\infty f(\xi)\sin\omega\xi\,d\xi.\]</p></div>
+\[a_\omega=\frac1\pi\int_{-\infty}^\infty f(\xi)\cos\omega\xi\,d\xi\]
+\[b_\omega=\frac1\pi\int_{-\infty}^\infty f(\xi)\sin\omega\xi\,d\xi.\]</p></div>
 <p>Even \(f\): \(b_\omega=0\) and \(a_\omega=\frac2\pi\int_0^\infty f\cos\omega\xi\). Odd \(f\): the reverse.</p>
 <h3>The heat kernel form</h3>
 <div class="key"><span class="lab">Same solution, one integral</span><p>
@@ -104,8 +107,10 @@ check:[{q:"Width of the heat kernel at time t grows like…",o:["t","√(kt)","k
 "5.4":{pages:"164–170",
 idea:String.raw`<p>On \(x\ge0\) the end condition picks the half of the Fourier integral you need: \(u(0,t)=0\) keeps sines, \(u_x(0,t)=0\) keeps cosines. It is the integral version of choosing a sine or cosine series.</p>`,
 body:String.raw`
-<div class="key"><span class="lab">End held at 0: sine integral</span><p>\[u=\int_0^\infty b_\omega\sin(\omega x)e^{-\omega^2kt}d\omega,\qquad b_\omega=\frac2\pi\int_0^\infty f(\xi)\sin\omega\xi\,d\xi.\]</p></div>
-<div class="key"><span class="lab">Insulated end: cosine integral</span><p>\[u=\int_0^\infty a_\omega\cos(\omega x)e^{-\omega^2kt}d\omega,\qquad a_\omega=\frac2\pi\int_0^\infty f(\xi)\cos\omega\xi\,d\xi.\]</p></div>
+<div class="key"><span class="lab">End held at 0: sine integral</span><p>\[u=\int_0^\infty b_\omega\sin(\omega x)e^{-\omega^2kt}d\omega\]
+\[b_\omega=\frac2\pi\int_0^\infty f(\xi)\sin\omega\xi\,d\xi.\]</p></div>
+<div class="key"><span class="lab">Insulated end: cosine integral</span><p>\[u=\int_0^\infty a_\omega\cos(\omega x)e^{-\omega^2kt}d\omega\]
+\[a_\omega=\frac2\pi\int_0^\infty f(\xi)\cos\omega\xi\,d\xi.\]</p></div>
 <p>Diffusion from a surface held at concentration \(c_0\) into a half-space gives the classic \(c=c_0\operatorname{erfc}\frac x{2\sqrt{Dt}}\), used for doping silicon.</p>
 <p>Kelvin used this model (a cooling half-space) to estimate the age of the Earth and got tens of millions of years, far too short, because he did not know about radioactive heating.</p>`,
 formulas:[["Sine integral","\\(b_\\omega=\\frac2\\pi\\int_0^\\infty f\\sin\\omega\\xi\\)"],["Cosine integral","\\(a_\\omega=\\frac2\\pi\\int_0^\\infty f\\cos\\omega\\xi\\)"]],

@@ -20,14 +20,16 @@ Start from \(P_0=1\), \(P_1=x\) and climb.</p></div>
 <div class="key"><span class="lab">Rodrigues's formula</span><p>\[P_n(x)=\frac1{2^nn!}\frac{d^n}{dx^n}(x^2-1)^n.\]</p></div>
 <p>Useful values: \(P_n(1)=1\), \(P_n(-1)=(-1)^n\), \(P_{2n+1}(0)=0\), \(P_{2n}(0)=(-1)^n\frac{(2n)!}{2^{2n}(n!)^2}\). \(P_n\) has exactly \(n\) simple zeros, all in \((-1,1)\) (Theorem 8.4).</p>
 <h3>Fourier–Legendre series</h3>
-<div class="key"><span class="lab">Expansion on \([-1,1]\)</span><p>\[f(x)=\sum_{n=0}^\infty c_nP_n(x),\qquad c_n=\frac{2n+1}2\int_{-1}^1f(x)P_n(x)\,dx,\]
+<div class="key"><span class="lab">Expansion on \([-1,1]\)</span><p>\[f(x)=\sum_{n=0}^\infty c_nP_n(x)\]
+\[c_n=\frac{2n+1}2\int_{-1}^1f(x)P_n(x)\,dx,\]
 because \(\int_{-1}^1P_nP_m\,dx=0\) for \(n\ne m\) and \(\int_{-1}^1P_n^2\,dx=\frac2{2n+1}\).</p></div>
 <div class="thm"><span class="lab">Theorem 8.3</span><p>If \(q\) is a polynomial of degree \(m\lt n\), then \(\int_{-1}^1q\,P_n\,dx=0\). In particular \(\int_{-1}^1P_n\,dx=0\) for \(n\ge1\).</p></div>
 <p>So a polynomial of degree \(m\) has a <b>finite</b> Legendre series, with terms up to \(P_m\). Find it by matching coefficients, no integrals needed.</p>
 <h3>Steady temperature in a sphere</h3>
 <p>Laplace's equation in spherical coordinates, with no \(\theta\) dependence, separates as \(u=X(\rho)\Phi(\varphi)\). With \(x=\cos\varphi\) the angle equation becomes Legendre's equation, so \(\Phi=P_n(\cos\varphi)\). The radial equation \(\rho^2X''+2\rho X'-n(n+1)X=0\) is Euler: \(X=\rho^n\) or \(\rho^{-n-1}\). Inside the ball keep \(\rho^n\) (bounded at the centre).</p>
 <div class="key"><span class="lab">Sphere of radius \(R\), surface temperature \(f(\varphi)\)</span>
-<p>\[u(\rho,\varphi)=\sum_{n=0}^\infty a_n\Big(\frac\rho R\Big)^nP_n(\cos\varphi),\quad a_n=\frac{2n+1}2\int_0^\pi f(\varphi)P_n(\cos\varphi)\sin\varphi\,d\varphi.\]</p></div>
+<p>\[u(\rho,\varphi)=\sum_{n=0}^\infty a_n\Big(\frac\rho R\Big)^nP_n(\cos\varphi)\]
+\[a_n=\frac{2n+1}2\int_0^\pi f(\varphi)P_n(\cos\varphi)\sin\varphi\,d\varphi.\]</p></div>
 <p>The centre temperature is \(a_0\), the average of \(f\) over the surface.</p>`,
 formulas:[["Eigenvalues","\\(\\lambda_n=n(n+1)\\)"],["Generating fn","\\((1-2xt+t^2)^{-1/2}=\\sum P_nt^n\\)"],["Recurrence","\\((n+1)P_{n+1}=(2n+1)xP_n-nP_{n-1}\\)"],["Rodrigues","\\(P_n=\\frac1{2^nn!}\\frac{d^n}{dx^n}(x^2-1)^n\\)"],["Norm","\\(\\int_{-1}^1P_n^2=\\frac2{2n+1}\\)"],["Coefficient","\\(c_n=\\frac{2n+1}2\\int_{-1}^1fP_n\\)"],["Sphere","\\(u=\\sum a_n(\\rho/R)^nP_n(\\cos\\varphi)\\)"]],
 examples:[
@@ -72,14 +74,16 @@ body:String.raw`
 <h3>Generating function and recurrences</h3>
 <div class="key"><span class="lab">Generating function</span><p>\(e^{\frac x2(t-1/t)}=\sum_{n=-\infty}^\infty J_n(x)t^n\).</p></div>
 <div class="key"><span class="lab">Recurrences</span><p>
-\[\big(x^\nu J_\nu\big)'=x^\nu J_{\nu-1},\qquad\big(x^{-\nu}J_\nu\big)'=-x^{-\nu}J_{\nu+1}\]
+\[\big(x^\nu J_\nu\big)'=x^\nu J_{\nu-1}\]
+\[\big(x^{-\nu}J_\nu\big)'=-x^{-\nu}J_{\nu+1}\]
 \[J_{\nu-1}+J_{\nu+1}=\frac{2\nu}xJ_\nu,\qquad J_{\nu-1}-J_{\nu+1}=2J_\nu'.\]
 Special case: \(J_0'=-J_1\). The first pair gives integrals: \(\int x^\nu J_{\nu-1}dx=x^\nu J_\nu+C\).</p></div>
 <h3>Zeros and Fourier–Bessel series</h3>
 <p>\(J_\nu\) has infinitely many positive zeros \(j_1\lt j_2\lt\cdots\), spaced about \(\pi\) apart for large \(x\). For \(J_0\): 2.4048, 5.5201, 8.6537, 11.7915. For \(J_1\): 3.8317, 7.0156, 10.1735.</p>
 <p>The singular Sturm–Liouville problem \((xy')'+\big(\lambda x-\frac{\nu^2}x\big)y=0\), \(y(1)=0\), has eigenfunctions \(J_\nu(j_nx)\), weight \(x\).</p>
 <div class="key"><span class="lab">Fourier–Bessel expansion on \((0,1)\)</span><p>
-\[f(x)=\sum_{n=1}^\infty c_nJ_\nu(j_nx),\qquad c_n=\frac2{J_{\nu+1}(j_n)^2}\int_0^1\xi f(\xi)J_\nu(j_n\xi)\,d\xi,\]
+\[f(x)=\sum_{n=1}^\infty c_nJ_\nu(j_nx)\]
+\[c_n=\frac2{J_{\nu+1}(j_n)^2}\int_0^1\xi f(\xi)J_\nu(j_n\xi)\,d\xi,\]
 \(j_n\) the zeros of \(J_\nu\). Converges to \(\frac12(f(x+)+f(x-))\). On \((0,R)\) use \(J_\nu(j_nr/R)\) and \(s=r/R\).</p></div>
 <div class="note"><span class="lab">Theorem 8.6</span><p>\(\int_0^1x\,J_\nu(j_nx)^2dx=\frac12J_{\nu+1}(j_n)^2\). That is where the "2 over \(J_{\nu+1}^2\)" comes from.</p></div>
 <h3>The Problem 16 trick</h3>
@@ -123,12 +127,14 @@ body:String.raw`
 <p>\(z_{tt}=c^2\big(z_{rr}+\frac1rz_r\big)\) on \(0\le r\lt R\), \(z(R,t)=0\), \(z(r,0)=f\), \(z_t(r,0)=g\). With \(z=F(r)T(t)\): \(F''+\frac1rF'+\frac{\omega^2}{c^2}F=0\), so \(F=J_0(\omega r/c)\), and \(J_0(\omega R/c)=0\) gives \(\omega_n=\frac{j_nc}R\).</p>
 <div class="key"><span class="lab">Radially symmetric drum</span><p>
 \[z=\sum_{n=1}^\infty\Big[a_n\cos\frac{j_nct}R+b_n\sin\frac{j_nct}R\Big]J_0\Big(\frac{j_nr}R\Big)\]
-\[a_n=\frac2{J_1(j_n)^2}\int_0^1sf(Rs)J_0(j_ns)ds,\quad b_n=\frac{2R}{j_ncJ_1(j_n)^2}\int_0^1sg(Rs)J_0(j_ns)ds.\]</p></div>
+\[a_n=\frac2{J_1(j_n)^2}\int_0^1sf(Rs)J_0(j_ns)ds\]
+\[b_n=\frac{2R}{j_ncJ_1(j_n)^2}\int_0^1sg(Rs)J_0(j_ns)ds.\]</p></div>
 <p>The \(n\)th mode has \(n-1\) nodal circles at \(r=\frac{j_k}{j_n}R\). Frequencies \(j_nc/R\) are not whole-number multiples of each other, so a drum has no clear pitch.</p>
 <div class="w" data-w="drum"></div>
 <h3>Heat in an infinite cylinder</h3>
 <p>\(u_t=k\big(u_{rr}+\frac1ru_r\big)\), \(u(R,t)=0\), \(u(r,0)=f(r)\). The same separation gives \(T=e^{-k\omega^2t}\), \(F=J_0(\omega r)\), \(\omega=j_n/R\).</p>
-<div class="key"><span class="lab">Cylinder</span><p>\[u=\sum a_nJ_0\Big(\frac{j_nr}R\Big)e^{-kj_n^2t/R^2},\qquad a_n=\frac2{J_1(j_n)^2}\int_0^1sf(Rs)J_0(j_ns)ds.\]</p></div>
+<div class="key"><span class="lab">Cylinder</span><p>\[u=\sum a_nJ_0\Big(\frac{j_nr}R\Big)e^{-kj_n^2t/R^2}\]
+\[a_n=\frac2{J_1(j_n)^2}\int_0^1sf(Rs)J_0(j_ns)ds.\]</p></div>
 <h3>Hanging chain</h3>
 <p>A chain of length \(L\) fixed at the top: \(y_{tt}=g\big((L-x)y_x\big)_x\). With \(z=L-x\) and \(u=f(z)\cos(\omega t-\delta)\): \(f''+\frac1zf'+\frac{\omega^2}{gz}f=0\). Problem 16 gives \(f=J_0\big(2\omega\sqrt{z/g}\big)\). The fixed top needs \(J_0\big(2\omega\sqrt{L/g}\big)=0\).</p>
 <div class="key"><span class="lab">Frequencies</span><p>\(\omega_n=\frac{j_n}2\sqrt{\frac gL}\); periods \(\frac{4\pi}{j_n}\sqrt{\frac Lg}\).</p></div>
