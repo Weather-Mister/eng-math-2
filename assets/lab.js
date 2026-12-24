@@ -258,6 +258,7 @@ function render(){
   $('#bannerEyebrow').textContent = `Chapter ${c.n} · ${c.unit.name} · Part ${S.part + 1} of ${parts.length}`;
   $('#bannerTitle').textContent = `${S.sec} ${SEC[S.sec].title} — ${part.title}`;
   $('#bannerDesc').textContent = plain(d.idea || '').split(/(?<=\.)\s/)[0] || '';
+  typeset($('#banner'));
   const total = part.screens.length, last = S.screen === total - 1;
 
   card.className = 'card';
