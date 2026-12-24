@@ -12,10 +12,10 @@ body:String.raw`
 <p>Inside the disk you may differentiate and integrate term by term (Theorem 21.2); the new series has the same radius.</p>
 <div class="thm"><span class="lab">Theorem 21.3, Taylor expansion</span>
 <p>If \(f\) is analytic on \(|z-z_0|\lt R\), then there
-\[f(z)=\sum_{n=0}^\infty\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n,\qquad\frac{f^{(n)}(z_0)}{n!}=\frac1{2\pi i}\oint\frac{f(w)}{(w-z_0)^{n+1}}dw.\]
+\[f(z)=\sum_{n=0}^\infty\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n\] \[\frac{f^{(n)}(z_0)}{n!}=\frac1{2\pi i}\oint\frac{f(w)}{(w-z_0)^{n+1}}dw.\]
 The largest such \(R\) is the distance from \(z_0\) to the nearest point where \(f\) fails to be analytic.</p></div>
 <div class="key"><span class="lab">The series to know (all \(|z|\lt\infty\) except the first)</span>
-<p>\[\frac1{1-z}=\sum z^n\ (|z|\lt1),\quad e^z=\sum\frac{z^n}{n!},\quad\sin z=\sum\frac{(-1)^nz^{2n+1}}{(2n+1)!},\quad\cos z=\sum\frac{(-1)^nz^{2n}}{(2n)!}.\]
+<p>\[\frac1{1-z}=\sum z^n\ (|z|\lt1),\quad e^z=\sum\frac{z^n}{n!}\] \[\sin z=\sum\frac{(-1)^nz^{2n+1}}{(2n+1)!},\quad\cos z=\sum\frac{(-1)^nz^{2n}}{(2n)!}.\]
 \(\sinh,\cosh\) are the same without the \((-1)^n\).</p></div>
 <p>Uniqueness: any power series that equals \(f\) near \(z_0\) is the Taylor series, so a series found by any trick is <i>the</i> series.</p>
 <h3>Geometric-series trick</h3>
@@ -23,6 +23,7 @@ The largest such \(R\) is the distance from \(z_0\) to the nearest point where \
 \[\frac{2i}{4+iz}=\frac{2i}7\sum_{n\ge0}(-1)^n\Big(\frac i7\Big)^n(z+3i)^n,\qquad|z+3i|\lt7.\]
 The radius 7 is the distance from \(-3i\) to the pole \(4i\).</p>
 <h3>Zeros</h3>
+<p class="lead">The order of a zero tells you how fast \(f\) goes to 0 there, and it is the count you need later when dividing to find poles.</p>
 <div class="def"><span class="lab">Order of a zero</span><p>\(f\) has a zero of order \(m\) at \(z_0\) if \(f(z_0)=\cdots=f^{(m-1)}(z_0)=0\ne f^{(m)}(z_0)\). Equivalently \(f(z)=(z-z_0)^mg(z)\) with \(g\) analytic and \(g(z_0)\ne0\): the series starts at the \(m\)-th power.</p></div>
 <p>Orders add under multiplication (\(z^2\sin z\): \(2+1=3\)) and subtract under division. Zeros of a nonconstant analytic function are isolated (Theorem 21.4).</p>`,
 formulas:[["Ratio test radius","\\(R=\\lim|c_n/c_{n+1}|\\)"],["Taylor","\\(f=\\sum\\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n\\)"],["Geometric","\\(\\frac1{1-w}=\\sum w^n,\\ |w|\\lt1\\)"],["Zero of order m","\\(f=(z-z_0)^mg,\\ g(z_0)\\ne0\\)"]],

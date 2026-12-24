@@ -8,7 +8,7 @@ sections:{
 idea:String.raw`<p>The Fourier transform \(\hat f(\omega)=\int_{-\infty}^{\infty}f(x)e^{-i\omega x}dx\) measures how much of the frequency \(\omega\) is in \(f\). You rarely integrate from scratch: you combine a short table of known transforms with shift, scaling and derivative rules.</p>`,
 body:String.raw`
 <div class="def"><span class="lab">Fourier transform (O'Neil's convention)</span>
-<p>\[\hat f(\omega)=\mathcal F[f](\omega)=\int_{-\infty}^{\infty}f(x)e^{-i\omega x}\,dx,\qquad f(x)=\mathcal F^{-1}[\hat f](x)=\frac1{2\pi}\int_{-\infty}^{\infty}\hat f(\omega)e^{i\omega x}\,d\omega.\]
+<p>\[\hat f(\omega)=\mathcal F[f](\omega)=\int_{-\infty}^{\infty}f(x)e^{-i\omega x}\,dx\] \[f(x)=\mathcal F^{-1}[\hat f](x)=\frac1{2\pi}\int_{-\infty}^{\infty}\hat f(\omega)e^{i\omega x}\,d\omega.\]
 It exists when \(f\) is piecewise smooth and \(\int|f|\,dx\) converges. At a jump the inverse gives the midpoint.</p></div>
 <div class="w" data-w="ftpulse"></div>
 <h3>Transforms to know</h3>
@@ -78,7 +78,7 @@ body:String.raw`
 <p>\[\hat f_C(\omega)=\int_0^\infty f(x)\cos\omega x\,dx,\qquad \hat f_S(\omega)=\int_0^\infty f(x)\sin\omega x\,dx,\]
 with inverses \(f(x)=\frac2\pi\int_0^\infty\hat f_C(\omega)\cos\omega x\,d\omega\) and \(f(x)=\frac2\pi\int_0^\infty\hat f_S(\omega)\sin\omega x\,d\omega\).</p></div>
 <div class="key"><span class="lab">Operational formulas</span>
-<p>\[\mathcal F_C[f''](\omega)=-\omega^2\hat f_C(\omega)-f'(0),\qquad\mathcal F_S[f''](\omega)=-\omega^2\hat f_S(\omega)+\omega f(0).\]
+<p>\[\mathcal F_C[f''](\omega)=-\omega^2\hat f_C(\omega)-f'(0)\] \[\mathcal F_S[f''](\omega)=-\omega^2\hat f_S(\omega)+\omega f(0).\]
 So use the <b>sine</b> transform when \(f(0)\) is given and the <b>cosine</b> transform when \(f'(0)\) is given (Chapter 9).</p></div>
 <h3>Where they come from</h3>
 <p>For \(f\) on \([0,\infty)\), the even extension has Fourier transform \(2\hat f_C\) and the odd extension has \(-2i\hat f_S\). So the cosine and sine transforms are the Fourier transform of an extension, the same idea as cosine and sine series on \([0,L]\).</p>

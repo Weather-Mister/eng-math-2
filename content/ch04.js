@@ -94,8 +94,10 @@ body:String.raw`
 <div class="thm"><span class="lab">Theorem 4.4, convergence</span><p>For piecewise smooth \(f\): on \((-L,L)\) the series converges to \(\frac12(f(x+)+f(x-))\). At \(x=\pm L\) it converges to \(\frac12(f(-L+)+f(L-))\), the average of the two end values, because the series is \(2L\)-periodic.</p></div>
 <p>Shortcuts: even \(f\) has \(b_n=0\) and \(a_n=\frac2L\int_0^Lf\cos\); odd \(f\) has \(a_n=0\) and \(b_n=\frac2L\int_0^Lf\sin\) (Problems 16, 17). Every \(f\) is even part plus odd part: \(\frac{f(x)+f(-x)}2+\frac{f(x)-f(-x)}2\).</p>
 <h3>Cosine series on \([0,L]\) (4.3.2)</h3>
+<p class="lead">When both ends have zero slope, the eigenfunctions are cosines, so a function on \([0,L]\) gets expanded in cosines. This is the even extension of Chapter 17 seen from the eigenvalue side.</p>
 <div class="key"><span class="lab">From \(y'(0)=y'(L)=0\)</span><p>\(\frac{a_0}2+\sum a_n\cos\frac{n\pi x}L\), \(a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L\). Theorem 4.5: converges to \(\frac12(f(x+)+f(x-))\) inside, to \(f(0+)\) at 0 and \(f(L-)\) at \(L\).</p></div>
 <h3>Sine series on \([0,L]\) (4.3.3)</h3>
+<p class="lead">When both ends are held at zero, the eigenfunctions are sines. Every term is 0 at the ends, so the series is 0 there whatever \(f\) does.</p>
 <div class="key"><span class="lab">From \(y(0)=y(L)=0\)</span><p>\(\sum b_n\sin\frac{n\pi x}L\), \(b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L\). Theorem 4.6: converges to \(\frac12(f(x+)+f(x-))\) inside and to 0 at both ends, whatever \(f\) is there.</p></div>
 <p>The cosine series is the Fourier series of the even extension of \(f\); the sine series is that of the odd extension. A cosine series of a smooth \(f\) usually converges faster, because the even extension has no jump at 0. Chapter 17 goes further (complex form, Gibbs, differentiation).</p>`,
 formulas:[["Full series","\\(a_n=\\frac1L\\int_{-L}^Lf\\cos\\frac{n\\pi x}L,\\ b_n=\\frac1L\\int_{-L}^Lf\\sin\\frac{n\\pi x}L\\)"],["Cosine series","\\(a_n=\\frac2L\\int_0^Lf\\cos\\frac{n\\pi x}L\\)"],["Sine series","\\(b_n=\\frac2L\\int_0^Lf\\sin\\frac{n\\pi x}L\\)"],["At ±L","\\(\\frac12(f(-L+)+f(L-))\\)"]],

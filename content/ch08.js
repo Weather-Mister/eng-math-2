@@ -17,12 +17,14 @@ body:String.raw`
 <p>Closed form (Problem 7): \(P_n(x)=\frac1{2^n}\sum_{k=0}^{[n/2]}(-1)^k\frac{(2n-2k)!}{k!(n-k)!(n-2k)!}x^{n-2k}\).</p>
 
 <h3>Three ways to get \(P_n\)</h3>
+<p class="lead">You will need actual formulas for \(P_0,P_1,P_2,\dots\). Pick the method that suits the question: a closed formula, a recurrence to step up, or a generating function to prove things.</p>
 <div class="key"><span class="lab">Generating function</span><p>\[\frac1{\sqrt{1-2xt+t^2}}=\sum_{n=0}^\infty P_n(x)t^n.\]</p></div>
 <div class="key"><span class="lab">Recurrence (Theorem 8.1)</span><p>\[(n+1)P_{n+1}(x)-(2n+1)xP_n(x)+nP_{n-1}(x)=0.\]
 Start from \(P_0=1\), \(P_1=x\) and climb.</p></div>
 <div class="key"><span class="lab">Rodrigues's formula</span><p>\[P_n(x)=\frac1{2^nn!}\frac{d^n}{dx^n}(x^2-1)^n.\]</p></div>
 <p>Useful values: \(P_n(1)=1\), \(P_n(-1)=(-1)^n\), \(P_{2n+1}(0)=0\), \(P_{2n}(0)=(-1)^n\frac{(2n)!}{2^{2n}(n!)^2}\). \(P_n\) has exactly \(n\) simple zeros, all in \((-1,1)\) (Theorem 8.4).</p>
 <h3>Fourier–Legendre series</h3>
+<p class="lead">Because the \(P_n\) are orthogonal on \([-1,1]\), any reasonable \(f\) can be written as a sum of them, with coefficients found exactly like Fourier coefficients.</p>
 <div class="key"><span class="lab">Expansion on \([-1,1]\)</span><p>\[f(x)=\sum_{n=0}^\infty c_nP_n(x)\]
 \[c_n=\frac{2n+1}2\int_{-1}^1f(x)P_n(x)\,dx,\]
 because \(\int_{-1}^1P_nP_m\,dx=0\) for \(n\ne m\) and \(\int_{-1}^1P_n^2\,dx=\frac2{2n+1}\).</p></div>
@@ -82,6 +84,7 @@ body:String.raw`
 <li>\(J_{1/2}=\sqrt{\frac2{\pi x}}\sin x\), \(J_{-1/2}=\sqrt{\frac2{\pi x}}\cos x\).</li></ul>
 <div class="w" data-w="special" data-o='{"kind":"bessel"}'></div>
 <h3>Generating function and recurrences</h3>
+<p class="lead">You rarely sum the Bessel series by hand. These identities let you move between \(J_{\nu-1}\), \(J_\nu\), \(J_{\nu+1}\) and their derivatives instead.</p>
 <div class="key"><span class="lab">Generating function</span><p>\(e^{\frac x2(t-1/t)}=\sum_{n=-\infty}^\infty J_n(x)t^n\).</p></div>
 <div class="key"><span class="lab">Recurrences</span><p>
 \[\big(x^\nu J_\nu\big)'=x^\nu J_{\nu-1}\]
@@ -98,6 +101,7 @@ Special case: \(J_0'=-J_1\). The first pair gives integrals: \(\int x^\nu J_{\nu
 \(j_n\) the zeros of \(J_\nu\). Converges to \(\frac12(f(x+)+f(x-))\). On \((0,R)\) use \(J_\nu(j_nr/R)\) and \(s=r/R\).</p></div>
 <div class="note"><span class="lab">Theorem 8.6</span><p>\(\int_0^1x\,J_\nu(j_nx)^2dx=\frac12J_{\nu+1}(j_n)^2\). That is where the "2 over \(J_{\nu+1}^2\)" comes from.</p></div>
 <h3>The Problem 16 trick</h3>
+<p class="lead">Many ODEs are Bessel's equation in disguise. This template lets you spot one and read off the answer instead of solving from scratch.</p>
 <div class="key"><span class="lab">Recognising a disguised Bessel equation</span><p>\(y=x^aJ_\nu(bx^c)\) solves
 \[y''-\frac{2a-1}xy'+\Big(b^2c^2x^{2c-2}+\frac{a^2-\nu^2c^2}{x^2}\Big)y=0.\]
 Match the \(y'\) coefficient to get \(a\), the power of \(x\) to get \(c\), its coefficient to get \(b\), the \(1/x^2\) term to get \(\nu\). General solution: \(x^a\big(c_1J_\nu(bx^c)+c_2J_{-\nu}(bx^c)\big)\), with \(Y_\nu\) in place of \(J_{-\nu}\) if \(\nu\) is an integer.</p></div>`,

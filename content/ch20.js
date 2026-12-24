@@ -81,14 +81,25 @@ body:String.raw`
 <h3>Independence of path</h3>
 <p>On a simply connected domain where \(f\) is analytic, \(\int_{z_0}^{z_1}f\,dz\) is the same for every path (apply Cauchy to \(\gamma_1\oplus(-\gamma_2)\)).</p>
 <h3>Deformation</h3>
+<p class="lead">You can slide a closed path around without changing its integral, as long as it never crosses a point where \(f\) fails to be analytic.</p>
 <div class="thm"><span class="lab">Theorem 20.2, deformation theorem</span><p>If \(\gamma\) lies inside \(\Gamma\) and \(f\) is analytic on both and everywhere between them, then \(\oint_\Gamma f\,dz=\oint_\gamma f\,dz\).</p></div>
+<figure class="figure"><svg viewBox="0 0 320 200" role="img" aria-label="A large closed path and a small circle around the same bad point; the region between them has no bad points">
+<path d="M60 100 C60 30 260 20 270 90 C280 170 90 190 60 100Z" fill="var(--sheet-2)" stroke="var(--u)" stroke-width="2.4"/>
+<circle cx="165" cy="102" r="30" fill="var(--sheet)" stroke="var(--u)" stroke-width="2.4"/>
+<text x="157" y="108" font-size="18" fill="var(--pde)">×</text><text x="150" y="126" font-size="11" fill="var(--pde)">z₀</text>
+<text x="246" y="44" font-size="14" fill="var(--u)">Γ</text><text x="196" y="80" font-size="14" fill="var(--u)">γ</text>
+<text x="74" y="74" font-size="12" fill="var(--ink-3)">f analytic here</text>
+<path d="M265 70 l5 12 l6 -11" fill="none" stroke="var(--u)" stroke-width="2"/>
+</svg><figcaption>Shrink the big path Γ down to the small circle γ around the bad point. Nothing bad lies in between, so both integrals are equal, and the circle is easy to compute.</figcaption></figure>
+
 <div class="key"><span class="lab">The basic integral (Example 20.10)</span><p>\[\oint_\Gamma\frac{dz}{z-a}=2\pi i\quad\text{for every closed path }\Gamma\text{ enclosing }a,\]
 and 0 if \(a\) is outside. (Shrink \(\Gamma\) to a circle \(a+re^{it}\): integrand becomes \(i\).) More generally \(\oint\frac{dz}{(z-a)^n}=0\) for \(n\ge2\).</p></div>
 <div class="thm"><span class="lab">Theorem 20.8, extended deformation</span><p>If \(\Gamma\) encloses non-overlapping closed paths \(\gamma_1,\dots,\gamma_n\) and \(f\) is analytic on all of them and in the region inside \(\Gamma\) but outside every \(\gamma_j\), then \(\oint_\Gamma f\,dz=\sum_j\oint_{\gamma_j}f\,dz\).</p></div>
 <h3>Cauchy's integral formulas</h3>
+<p class="lead">The values of an analytic function on a loop fix its values, and all its derivatives, everywhere inside. Read the other way, this evaluates many contour integrals instantly.</p>
 <div class="thm"><span class="lab">Theorems 20.3 and 20.4</span>
 <p>If \(f\) is analytic on and inside \(\gamma\) and \(z_0\) is inside \(\gamma\):
-\[f(z_0)=\frac1{2\pi i}\oint_\gamma\frac{f(z)}{z-z_0}dz,\qquad f^{(n)}(z_0)=\frac{n!}{2\pi i}\oint_\gamma\frac{f(z)}{(z-z_0)^{n+1}}dz.\]</p></div>
+\[f(z_0)=\frac1{2\pi i}\oint_\gamma\frac{f(z)}{z-z_0}dz\] \[f^{(n)}(z_0)=\frac{n!}{2\pi i}\oint_\gamma\frac{f(z)}{(z-z_0)^{n+1}}dz.\]</p></div>
 <div class="note"><span class="lab">How to use the formula to evaluate an integral</span>
 <ol><li>Write the integrand as \(\dfrac{f(z)}{(z-z_0)^{n+1}}\) with \(f\) analytic inside \(\gamma\). Everything except the bad factor goes into \(f\).</li>
 <li>If \(z_0\) is outside \(\gamma\), the answer is 0.</li>

@@ -14,11 +14,13 @@ body:String.raw`
 <li>\(T_n=e^{-\lambda_nkt}\).</li>
 <li>Superpose \(u=\sum c_nX_n(x)e^{-\lambda_nkt}\) and pick \(c_n\) so \(u(x,0)=f\).</li></ol></div>
 <h3>Ends held at zero</h3>
+<p class="lead">Ends at 0 pick sines. Each sine mode keeps its shape and just fades, and the wigglier modes fade much faster because of the \(n^2\) in the exponent.</p>
 <div class="key"><span class="lab">\(u(0,t)=u(L,t)=0\)</span><p>\[u=\sum_{n=1}^\infty b_n\sin\frac{n\pi x}Le^{-n^2\pi^2kt/L^2}\]
 \[b_n=\frac2L\int_0^Lf(\xi)\sin\frac{n\pi\xi}Ld\xi.\]</p></div>
 <div class="w" data-w="heat"></div>
 <p>High modes die fastest (rate \(\propto n^2\)), so the profile smooths out quickly and then decays like the first mode.</p>
 <h3>Insulated ends</h3>
+<p class="lead">Insulated means no heat crosses the ends, so the slope is zero there and the modes are cosines. The constant mode never decays: the bar settles at its average temperature.</p>
 <div class="key"><span class="lab">\(u_x(0,t)=u_x(L,t)=0\)</span><p>\[u=\frac12a_0+\sum_{n=1}^\infty a_n\cos\frac{n\pi x}Le^{-n^2\pi^2kt/L^2}\]
 \[a_n=\frac2L\int_0^Lf\cos\frac{n\pi\xi}L.\]
 As \(t\to\infty\), \(u\to\frac12a_0\), the average of \(f\): no heat escapes.</p></div>
@@ -26,9 +28,11 @@ As \(t\to\infty\), \(u\to\frac12a_0\), the average of \(f\): no heat escapes.</p
 <ul><li>\(u(0,t)=0\), \(u_x(L,t)=0\): eigenfunctions \(\sin\frac{(2n-1)\pi x}{2L}\).</li>
 <li>Radiating end \(u_x(L,t)=-Au(L,t)\): \(\sin\frac{z_nx}L\) with \(\tan z=-\frac z{AL}\); coefficients \(c_n=\frac{\int_0^Lf\sin(z_n\xi/L)}{\int_0^L\sin^2(z_n\xi/L)}\).</li></ul>
 <h3>Ends at nonzero temperatures</h3>
+<p class="lead">Separation needs zero ends. So first find the straight-line temperature the bar would settle to, and subtract it off.</p>
 <div class="key"><span class="lab">\(u(0,t)=T_1\), \(u(L,t)=T_2\)</span><p>Write \(u=v+\psi(x)\) with the steady state \(\psi=T_1+\frac{T_2-T_1}Lx\). Then \(v\) has zero ends and initial data \(f-\psi\). Solve for \(v\) as above.</p></div>
 <p>This trick fails for two insulated ends with nonzero flux: \(\psi\) would need two different slopes.</p>
 <h3>Convection and loss terms</h3>
+<p class="lead">Extra \(u_x\) and \(u\) terms spoil the plain heat equation. Multiplying by the right exponential removes them, and then the usual series applies.</p>
 <div class="key"><span class="lab">\(u_t=k(u_{xx}+Au_x+Bu)\)</span><p>Put \(u=e^{\alpha x+\beta t}v\) with \(\alpha=-\frac A2\), \(\beta=k\big(B-\frac{A^2}4\big)\). Then \(v_t=kv_{xx}\), same zero ends, \(v(x,0)=e^{-\alpha x}f(x)\).</p></div>`,
 formulas:[["Zero ends","\\(\\sum b_n\\sin\\frac{n\\pi x}Le^{-n^2\\pi^2kt/L^2}\\)"],["Insulated","\\(\\frac{a_0}2+\\sum a_n\\cos\\frac{n\\pi x}Le^{-n^2\\pi^2kt/L^2}\\)"],["Steady state","\\(\\psi=T_1+\\frac{T_2-T_1}Lx\\)"],["Convection","\\(u=e^{-Ax/2+k(B-A^2/4)t}v\\)"]],
 examples:[
@@ -64,7 +68,7 @@ body:String.raw`
 <ol><li>Expand \(F(x,t)=\sum B_n(t)\sin\frac{n\pi x}L\), \(B_n(t)=\frac2L\int_0^LF(\xi,t)\sin\frac{n\pi\xi}Ld\xi\).</li>
 <li>Substituting: \(T_n'+\frac{n^2\pi^2k}{L^2}T_n=B_n(t)\), \(T_n(0)=b_n\) (sine coefficients of \(f\)).</li>
 <li>Solve with an integrating factor.</li></ol>
-<div class="key"><span class="lab">Solution</span><p>\[u=\sum_{n=1}^\infty\Big[\int_0^te^{-n^2\pi^2k(t-\tau)/L^2}B_n(\tau)\,d\tau\Big]\sin\frac{n\pi x}L+\sum_{n=1}^\infty b_n\sin\frac{n\pi x}Le^{-n^2\pi^2kt/L^2}.\]
+<div class="key"><span class="lab">Solution</span><p>\[\begin{aligned}u=&\sum_{n=1}^\infty\Big[\int_0^te^{-n^2\pi^2k(t-\tau)/L^2}B_n(\tau)\,d\tau\Big]\sin\frac{n\pi x}L\\&+\sum_{n=1}^\infty b_n\sin\frac{n\pi x}Le^{-n^2\pi^2kt/L^2}.\end{aligned}\]
 The second sum is the unforced solution; the first is the effect of the source starting from zero.</p></div>`,
 formulas:[["Source coefficients","\\(B_n(t)=\\frac2L\\int_0^LF\\sin\\frac{n\\pi\\xi}L\\)"],["ODE","\\(T_n'+\\frac{n^2\\pi^2k}{L^2}T_n=B_n\\)"],["Forced part","\\(\\int_0^te^{-n^2\\pi^2k(t-\\tau)/L^2}B_n(\\tau)d\\tau\\)"]],
 examples:[
@@ -87,6 +91,7 @@ body:String.raw`
 \[b_\omega=\frac1\pi\int_{-\infty}^\infty f(\xi)\sin\omega\xi\,d\xi.\]</p></div>
 <p>Even \(f\): \(b_\omega=0\) and \(a_\omega=\frac2\pi\int_0^\infty f\cos\omega\xi\). Odd \(f\): the reverse.</p>
 <h3>The heat kernel form</h3>
+<p class="lead">The integral above can be done in closed form. The result says: each point of the starting temperature spreads out as a bell curve, and the answer adds them up.</p>
 <div class="key"><span class="lab">Same solution, one integral</span><p>
 \[u(x,t)=\frac1{2\sqrt{\pi kt}}\int_{-\infty}^\infty f(\xi)e^{-(x-\xi)^2/4kt}\,d\xi.\]
 Each point of the initial data spreads as a bell curve of width \(\sim\sqrt{kt}\).</p></div>
@@ -141,7 +146,7 @@ idea:String.raw`<p>On a rectangle, separate three ways: \(u=X(x)Y(y)T(t)\). You 
 body:String.raw`
 <div class="def"><span class="lab">Problem</span><p>\(u_t=k(u_{xx}+u_{yy})\) on \(0\le x\le L\), \(0\le y\le K\), all sides at 0, \(u(x,y,0)=f(x,y)\).</p></div>
 <div class="key"><span class="lab">Solution</span><p>
-\[u=\sum_{n=1}^\infty\sum_{m=1}^\infty c_{nm}\sin\frac{n\pi x}L\sin\frac{m\pi y}Ke^{-\big(\frac{n^2}{L^2}+\frac{m^2}{K^2}\big)\pi^2kt}\]
+\[\begin{aligned}u=&\sum_{n=1}^\infty\sum_{m=1}^\infty c_{nm}\sin\frac{n\pi x}L\sin\frac{m\pi y}K\\&\times e^{-\big(\frac{n^2}{L^2}+\frac{m^2}{K^2}\big)\pi^2kt}\end{aligned}\]
 \[c_{nm}=\frac4{LK}\int_0^L\int_0^Kf(\xi,\eta)\sin\frac{n\pi\xi}L\sin\frac{m\pi\eta}K\,d\eta\,d\xi.\]</p></div>
 <p>If \(f=g(x)h(y)\), the double integral is a product: \(c_{nm}=(\text{sine coeff. of }g)\times(\text{sine coeff. of }h)\).</p>`,
 formulas:[["Double sine","\\(c_{nm}=\\frac4{LK}\\iint f\\sin\\frac{n\\pi\\xi}L\\sin\\frac{m\\pi\\eta}K\\)"],["Decay","\\(e^{-(n^2/L^2+m^2/K^2)\\pi^2kt}\\)"]],

@@ -8,6 +8,17 @@ sections:{
 idea:String.raw`<p>Separate \(u=X(x)Y(y)\): \(X''+\lambda X=0\) and \(Y''-\lambda Y=0\). The sides where \(u=0\) give sines in one direction, and the other direction gets \(\sinh\). If more than one side is nonzero, solve one side at a time and add.</p>`,
 body:String.raw`
 <div class="def"><span class="lab">Dirichlet problem</span><p>Find \(u\) harmonic in \(0\lt x\lt L\), \(0\lt y\lt K\) with given values on the four sides.</p></div>
+<figure class="figure"><svg viewBox="0 0 320 190" role="img" aria-label="Rectangle with data f(x) on the top edge and zero on the other three edges">
+<rect x="70" y="40" width="180" height="110" fill="var(--sheet-2)" stroke="var(--ink-3)" stroke-width="1.6"/>
+<line x1="70" y1="40" x2="250" y2="40" stroke="var(--pde)" stroke-width="3.2"/>
+<text x="128" y="30" font-size="13" fill="var(--pde)">u = f(x) on top</text>
+<text x="132" y="170" font-size="13" fill="var(--ink-3)">u = 0</text><text x="20" y="100" font-size="13" fill="var(--ink-3)">u = 0</text><text x="258" y="100" font-size="13" fill="var(--ink-3)">u = 0</text>
+<text x="112" y="88" font-size="13" fill="var(--u)">∇²u = 0 inside</text>
+<path d="M90 130 L230 130" stroke="var(--u)" stroke-width="1.6"/><path d="M224 126 l6 4 l-6 4" fill="none" stroke="var(--u)"/>
+<text x="96" y="124" font-size="11" fill="var(--u)">sines in x (both sides zero)</text>
+<path d="M235 140 L235 52" stroke="var(--u)" stroke-width="1.6"/><path d="M231 58 l4 -6 l4 6" fill="none" stroke="var(--u)"/>
+</svg><figcaption>The two zero sides facing each other choose the sines. The direction that reaches the data edge gets sinh, which starts at 0 on the opposite side.</figcaption></figure>
+
 <div class="key"><span class="lab">Data \(f(x)\) on the top \(y=K\), zero elsewhere</span><p>
 \[u=\sum_{n=1}^\infty c_n\sin\frac{n\pi x}L\,\frac{\sinh(n\pi y/L)}{\sinh(n\pi K/L)}\]
 \[c_n=\frac2L\int_0^Lf\sin\frac{n\pi\xi}Ld\xi.\]</p></div>
@@ -92,7 +103,7 @@ check:[{q:"At r = 0 the Poisson kernel equals…",o:["1","0","R²","∞"],a:0,wh
 idea:String.raw`<p>For the upper half-plane with \(u(x,0)=f(x)\), separate and keep \(e^{-\omega y}\) (bounded as \(y\to\infty\)). Summing over \(\omega\) gives a Fourier integral, and doing the \(\omega\) integral gives a single clean formula.</p>`,
 body:String.raw`
 <div class="key"><span class="lab">Upper half-plane</span><p>
-\[u(x,y)=\int_0^\infty(a_\omega\cos\omega x+b_\omega\sin\omega x)e^{-\omega y}d\omega=\frac y\pi\int_{-\infty}^\infty\frac{f(\xi)}{y^2+(\xi-x)^2}d\xi.\]</p></div>
+\[\begin{aligned}u(x,y)&=\int_0^\infty(a_\omega\cos\omega x+b_\omega\sin\omega x)e^{-\omega y}d\omega\\&=\frac y\pi\int_{-\infty}^\infty\frac{f(\xi)}{y^2+(\xi-x)^2}d\xi.\end{aligned}\]</p></div>
 <p>For a piecewise constant \(f\), the integrals are arctangents: \(\frac y\pi\int_a^b\frac{d\xi}{y^2+(\xi-x)^2}=\frac1\pi\Big[\arctan\frac{b-x}y-\arctan\frac{a-x}y\Big]\). This is the angle at \((x,y)\) subtended by \([a,b]\), divided by \(\pi\).</p>
 <div class="key"><span class="lab">Quarter-plane \(x,y\gt0\), \(u(0,y)=0\), \(u(x,0)=f\)</span><p>Use a sine integral in \(x\): \(u=\int_0^\infty b_\omega\sin(\omega x)e^{-\omega y}d\omega\), \(b_\omega=\frac2\pi\int_0^\infty f\sin\omega\xi\).</p></div>`,
 formulas:[["Half-plane","\\(\\frac y\\pi\\int\\frac{f(\\xi)}{y^2+(\\xi-x)^2}d\\xi\\)"],["Strip of data","\\(\\frac1\\pi[\\arctan\\frac{b-x}y-\\arctan\\frac{a-x}y]\\)"]],
@@ -140,6 +151,7 @@ body:String.raw`
 <p>With \(u_y=0\) on top and bottom, \(u_x=0\) on the left and \(u_x(a,y)=g(y)\): cosines in \(y\), \(\cosh\) in \(x\).</p>
 <div class="key"><span class="lab">Solution</span><p>\(u=c+\sum c_n\cosh\frac{n\pi x}b\cos\frac{n\pi y}b\), \(c_n=\frac2{n\pi\sinh(n\pi a/b)}\int_0^bg\cos\frac{n\pi\eta}bd\eta\). The \(n=0\) term needs \(\int_0^bg=0\).</p></div>
 <h3>Disk</h3>
+<p class="lead">On a disk the building blocks are the same \(r^n\cos n\theta\), \(r^n\sin n\theta\) as in 7.2. Now the slope \(u_r\) is matched at the rim, which brings down a factor \(n\).</p>
 <div class="key"><span class="lab">\(u_r(R,\theta)=f(\theta)\), \(\int f=0\)</span><p>\[u=c+\sum_{n=1}^\infty\frac{r^n}{nR^{n-1}}(\alpha_n\cos n\theta+\beta_n\sin n\theta),\]
 \(\alpha_n,\beta_n\) the Fourier coefficients of \(f\).</p></div>
 <h3>Upper half-plane</h3>
@@ -167,7 +179,7 @@ check:[{q:"Neumann solutions are unique up to…",o:["an added constant","a mult
 idea:String.raw`<p>\(\nabla^2u=P(x,y)\) with boundary data: split \(u=v+w\). \(v\) is harmonic with the boundary data (Section 7.1). \(w\) solves \(\nabla^2w=P\) with zero boundary data, and a double sine series does it.</p>`,
 body:String.raw`
 <div class="key"><span class="lab">The \(w\) part on a rectangle</span><p>Try \(w=\sum k_{nm}\sin\frac{n\pi x}L\sin\frac{m\pi y}K\). Then \(\nabla^2w=-\sum k_{nm}\pi^2\big(\frac{n^2}{L^2}+\frac{m^2}{K^2}\big)\sin\sin\), so
-\[k_{nm}=-\frac{4}{LK\,\pi^2\big(\frac{n^2}{L^2}+\frac{m^2}{K^2}\big)}\int_0^L\!\!\int_0^KP\sin\frac{n\pi\xi}L\sin\frac{m\pi\eta}Kd\eta\,d\xi.\]</p></div>
+\[\begin{aligned}k_{nm}=&-\frac{4}{LK\,\pi^2\big(\frac{n^2}{L^2}+\frac{m^2}{K^2}\big)}\\&\times\int_0^L\!\!\int_0^KP\sin\frac{n\pi\xi}L\sin\frac{m\pi\eta}Kd\eta\,d\xi.\end{aligned}\]</p></div>
 <p>The minus sign matters: a positive heat source \(-P\gt0\) gives positive \(w\).</p>`,
 formulas:[["Split","\\(u=v+w\\)"],["\\(k_{nm}\\)","\\(-\\frac{4}{LK\\pi^2(n^2/L^2+m^2/K^2)}\\iint P\\sin\\sin\\)"]],
 examples:[

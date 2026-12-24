@@ -14,6 +14,7 @@ body:String.raw`
 <li>\(w=\sin z\), \(\cos z\): horizontal lines go to ellipses, vertical lines to hyperbolas, all with foci \(\pm1\).</li></ul>
 <div class="thm"><span class="lab">Theorem 23.1</span><p>If \(f\) is analytic at \(z_0\) and \(f'(z_0)\ne0\), then \(f\) is conformal at \(z_0\): curves are turned by \(\arg f'(z_0)\) and stretched by \(|f'(z_0)|\).</p></div>
 <h3>Bilinear transformations</h3>
+<p class="lead">These are the simplest maps that send circles and lines to circles and lines. They are the main tool for moving one disk or half-plane onto another.</p>
 <div class="def"><span class="lab">Definition</span><p>\(T(z)=\dfrac{az+b}{cz+d}\) with \(ad-bc\ne0\). Built from translations \(z+b\), rotation and magnification \(az\), and the inversion \(1/z\).</p></div>
 <div class="key"><span class="lab">Facts to use</span><ul>
 <li>A bilinear map sends every circle or line to a circle or line (Theorem 23.2). A line goes to a line exactly when it passes through the point sent to \(\infty\) (or for maps with \(c=0\)).</li>

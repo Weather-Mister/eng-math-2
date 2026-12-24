@@ -16,6 +16,7 @@ body:String.raw`
 <div class="w" data-w="wave"></div>
 <p>Larger \(c\) means faster oscillation; it does not change the shape of each mode. Period of the fundamental: \(\frac{2L}c\).</p>
 <h3>A forcing term \(F(x)\)</h3>
+<p class="lead">A steady force such as gravity bends the string into a new rest shape. Find that shape first; the string then vibrates around it exactly as before.</p>
 <div class="key"><span class="lab">\(y_{tt}=c^2y_{xx}+F(x)\)</span><p>Write \(y=Y+\psi(x)\) with \(c^2\psi''=-F\), \(\psi(0)=\psi(L)=0\). Then \(Y\) solves the plain problem with \(Y(x,0)=f-\psi\), \(Y_t(x,0)=g\). The string vibrates about the bent shape \(\psi\) instead of the straight line.</p></div>
 <h3>How \(c\) shows up (6.1.1)</h3>
 <p>\(c\) appears only in the time factors \(\cos\frac{n\pi ct}L\), \(\sin\frac{n\pi ct}L\) and in \(b_n\). So the mode shapes \(\sin\frac{n\pi x}L\) never change; a tighter or lighter string (bigger \(c^2=T/\rho\)) just runs through the same motion faster. Every motion repeats with period \(\frac{2L}c\).</p>
@@ -51,7 +52,7 @@ check:[{q:"Doubling c does what to the motion?",o:["Doubles every frequency","Ch
 idea:String.raw`<p>On an infinite or half-infinite string, every \(\omega\gt0\) is allowed, so the sum becomes an integral. Fit \(f\) with the Fourier (or sine) integral, and \(g\) with the same integral divided by \(\omega c\).</p>`,
 body:String.raw`
 <div class="key"><span class="lab">Whole line</span><p>
-\[y=\int_0^\infty\big[(a_\omega\cos\omega x+b_\omega\sin\omega x)\cos\omega ct+(\alpha_\omega\cos\omega x+\beta_\omega\sin\omega x)\sin\omega ct\big]d\omega\]
+\[\begin{aligned}y=\int_0^\infty\big[&(a_\omega\cos\omega x+b_\omega\sin\omega x)\cos\omega ct\\+&(\alpha_\omega\cos\omega x+\beta_\omega\sin\omega x)\sin\omega ct\big]d\omega\end{aligned}\]
 \(a_\omega,b_\omega\): Fourier integral coefficients of \(f\). \(\alpha_\omega,\beta_\omega\): those of \(g\), divided by \(\omega c\).</p></div>
 <div class="key"><span class="lab">Half-line, fixed end \(y(0,t)=0\)</span><p>
 \[y=\int_0^\infty\big[A_\omega\cos\omega ct+B_\omega\sin\omega ct\big]\sin\omega x\,d\omega\]
@@ -88,6 +89,17 @@ body:String.raw`
 \[F(w)=\frac12f(w)-\frac1{2c}\int_0^wg\]
 \[B(w)=\frac12f(w)+\frac1{2c}\int_0^wg.\]
 Released from rest (\(g=0\)): \(f\) splits into two half-height copies moving apart at speed \(c\).</p></div>
+<figure class="figure"><svg viewBox="0 0 340 190" role="img" aria-label="A bump at time zero splits into two half-height bumps moving left and right at speed c">
+<line x1="10" y1="70" x2="330" y2="70" stroke="currentColor" opacity=".4"/><line x1="10" y1="165" x2="330" y2="165" stroke="currentColor" opacity=".4"/>
+<path d="M130 70 Q170 10 210 70" fill="none" stroke="var(--u)" stroke-width="2.6"/>
+<text x="14" y="30" font-size="12" fill="var(--ink-3)">t = 0: shape f, at rest</text>
+<path d="M40 165 Q80 135 120 165" fill="none" stroke="var(--u)" stroke-width="2.6"/><path d="M220 165 Q260 135 300 165" fill="none" stroke="var(--u)" stroke-width="2.6"/>
+<path d="M120 128 L70 128" stroke="var(--pde)" stroke-width="1.6"/><path d="M76 124 l-6 4 l6 4" fill="none" stroke="var(--pde)"/>
+<path d="M220 128 L270 128" stroke="var(--pde)" stroke-width="1.6"/><path d="M264 124 l6 4 l-6 4" fill="none" stroke="var(--pde)"/>
+<text x="14" y="104" font-size="12" fill="var(--ink-3)">later: ½f(x+ct) and ½f(x−ct)</text>
+<text x="72" y="122" font-size="12" fill="var(--pde)">speed c</text><text x="226" y="122" font-size="12" fill="var(--pde)">speed c</text>
+</svg><figcaption>Released from rest, the shape splits into two copies of half the height that travel apart without changing shape.</figcaption></figure>
+
 <h3>Characteristics</h3>
 <p>The lines \(x-ct=\text{const}\) and \(x+ct=\text{const}\) are the characteristics. \(y(x_0,t_0)\) depends only on initial data in \([x_0-ct_0,\,x_0+ct_0]\) (the interval of dependence). A disturbance at \(x_1\) reaches \(x\) only after time \(|x-x_1|/c\): finite speed, unlike heat.</p>
 <h3>Half-line by reflection</h3>
@@ -118,7 +130,7 @@ check:[{q:"y(x₀, t₀) depends on initial data on…",o:["the whole line","[x�
 idea:String.raw`<p>A forcing term \(K(x,t)\) on the whole line adds the integral of \(K\) over the characteristic triangle below the point \((x,t)\), divided by \(2c\). Green's theorem on that triangle gives the formula.</p>`,
 body:String.raw`
 <div class="key"><span class="lab">Forced d'Alembert</span><p>
-\[y=\frac12[f(x-ct)+f(x+ct)]+\frac1{2c}\int_{x-ct}^{x+ct}g\,d\xi+\frac1{2c}\int_0^t\!\!\int_{x-c(t-T)}^{x+c(t-T)}K(X,T)\,dX\,dT.\]</p></div>
+\[\begin{aligned}y=&\tfrac12[f(x-ct)+f(x+ct)]+\frac1{2c}\int_{x-ct}^{x+ct}g\,d\xi\\&+\frac1{2c}\int_0^t\!\!\int_{x-c(t-T)}^{x+c(t-T)}K(X,T)\,dX\,dT.\end{aligned}\]</p></div>
 <p>The double integral is over the triangle with apex \((x,t)\) and base \([x-ct,x+ct]\) on the \(x\)-axis. Integrate in \(X\) first (limits depend on \(T\)), then in \(T\).</p>`,
 formulas:[["Source term","\\(\\frac1{2c}\\int_0^t\\int_{x-c(t-T)}^{x+c(t-T)}K\\,dX\\,dT\\)"]],
 examples:[

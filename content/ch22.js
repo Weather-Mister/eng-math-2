@@ -91,10 +91,21 @@ idea:String.raw`<p>Turn a real integral into a contour integral, apply the resid
 body:String.raw`
 <h3>1. \(\displaystyle\int_{-\infty}^{\infty}\frac{p(x)}{q(x)}dx\)</h3>
 <p>Conditions: \(\deg q\ge\deg p+2\) and \(q\) has no real zeros. Close the segment \([-R,R]\) with a big upper semicircle. On the arc \(|p/q|\sim C/R^2\) and the length is \(\pi R\), so by ML the arc integral \(\to0\).</p>
+
+<figure class="figure"><svg viewBox="0 0 340 200" role="img" aria-label="A large upper semicircle closing the segment from minus R to R; poles above the axis are inside, poles below are not">
+<line x1="10" y1="160" x2="330" y2="160" stroke="currentColor" opacity=".4"/>
+<path d="M50 160 L290 160" stroke="var(--u)" stroke-width="2.6"/><path d="M290 160 A120 120 0 0 0 50 160" fill="none" stroke="var(--u)" stroke-width="2.6"/>
+<path d="M160 155 l10 5 l-10 5" fill="none" stroke="var(--u)" stroke-width="2.2"/><path d="M176 37 l-10 3 l9 6" fill="none" stroke="var(--u)" stroke-width="2.2"/>
+<text x="40" y="178" font-size="12" fill="var(--ink-3)">−R</text><text x="284" y="178" font-size="12" fill="var(--ink-3)">R</text>
+<g fill="var(--pde)" font-size="16"><text x="118" y="110">×</text><text x="208" y="90">×</text></g>
+<text x="232" y="98" font-size="12" fill="var(--pde)">poles inside: count these</text>
+<text x="150" y="195" font-size="16" fill="var(--ink-3)">×</text><text x="166" y="194" font-size="12" fill="var(--ink-3)">lower half: ignore</text>
+<text x="250" y="40" font-size="12" fill="var(--u)">arc → 0 as R → ∞</text>
+</svg><figcaption>The closed path is the real segment plus the big arc. Once the arc's share goes to 0, the real integral equals 2πi times the residues above the axis.</figcaption></figure>
 <div class="key"><span class="lab">Formula</span><p>\[\int_{-\infty}^{\infty}\frac{p(x)}{q(x)}dx=2\pi i\sum_{\operatorname{Im}z_j\gt0}\operatorname{Res}\Big(\frac pq,z_j\Big).\]</p></div>
 <h3>2. \(\displaystyle\int_{-\infty}^{\infty}\frac{p(x)}{q(x)}\cos cx\,dx\) and \(\sin cx\), \(c\gt0\)</h3>
 <p>Use \(e^{icz}\) instead of \(\cos cz\) (which blows up off the real axis). On the upper arc \(|e^{icz}|=e^{-cy}\le1\). With \(\deg q\ge\deg p+1\) (Jordan's lemma does the case \(+1\)):</p>
-<div class="key"><span class="lab">Formula</span><p>\[\int_{-\infty}^{\infty}\frac{p}{q}e^{icx}dx=2\pi i\sum_{\operatorname{Im}z_j\gt0}\operatorname{Res}\Big(\frac{p(z)}{q(z)}e^{icz},z_j\Big),\]
+<div class="key"><span class="lab">Formula</span><p>\[\begin{aligned}&\int_{-\infty}^{\infty}\frac{p}{q}e^{icx}dx\\&=2\pi i\sum_{\operatorname{Im}z_j\gt0}\operatorname{Res}\Big(\frac{p(z)}{q(z)}e^{icz},z_j\Big),\end{aligned}\]
 then take the real part for \(\cos\) and the imaginary part for \(\sin\).</p></div>
 <h3>3. \(\displaystyle\int_0^{2\pi}K(\cos\theta,\sin\theta)\,d\theta\)</h3>
 <p>Put \(z=e^{i\theta}\) on the unit circle:

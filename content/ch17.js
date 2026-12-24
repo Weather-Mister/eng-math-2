@@ -16,6 +16,16 @@ The \(\frac12\) on \(a_0\) lets one formula cover \(n=0\). \(\frac12a_0\) is the
 <p>If \(f\) is piecewise smooth on \([-L,L]\), then for \(-L\lt x\lt L\) the series converges to
 \[\tfrac12\big(f(x+)+f(x-)\big),\]
 which is \(f(x)\) where \(f\) is continuous and the midpoint of the jump where it isn't. At \(x=\pm L\) it converges to \(\frac12\big(f(-L+)+f(L-)\big)\): the series sees the periodic extension, so the two ends are treated as one point.</p></div>
+<figure class="figure"><svg viewBox="0 0 340 170" role="img" aria-label="f(x) = x on minus pi to pi repeated every 2 pi; at each jump the Fourier series takes the midpoint value 0">
+<line x1="10" y1="85" x2="330" y2="85" stroke="currentColor" opacity=".4"/>
+<g stroke="var(--u)" stroke-width="2.6"><line x1="10" y1="125" x2="110" y2="45"/><line x1="110" y1="125" x2="230" y2="45"/><line x1="230" y1="125" x2="330" y2="45"/></g>
+<g stroke="var(--ink-3)" stroke-dasharray="3 4"><line x1="110" y1="45" x2="110" y2="125"/><line x1="230" y1="45" x2="230" y2="125"/></g>
+<g fill="var(--pde)"><circle cx="110" cy="85" r="5"/><circle cx="230" cy="85" r="5"/></g>
+<text x="96" y="148" font-size="12" fill="var(--ink-3)">−π</text><text x="226" y="148" font-size="12" fill="var(--ink-3)">π</text>
+<text x="140" y="30" font-size="12" fill="var(--u)">f on [−π, π]</text><text x="246" y="30" font-size="12" fill="var(--ink-3)">its copy</text>
+<text x="238" y="100" font-size="12" fill="var(--pde)">series gives the midpoint</text>
+</svg><figcaption>The series only knows f on one period and repeats it. Where the copies do not meet, it converges to the average of the two sides.</figcaption></figure>
+
 <div class="note"><span class="lab">Integrals you will use constantly (\(n\ge1\))</span>
 <p>\(\sin n\pi=0\), \(\cos n\pi=(-1)^n\), \(\cos\frac{n\pi}2\) and \(\sin\frac{n\pi}2\) cycle \(0,-1,0,1\) and \(1,0,-1,0\).
 \[\int x\cos ax\,dx=\frac{\cos ax}{a^2}+\frac{x\sin ax}a,\qquad\int x\sin ax\,dx=\frac{\sin ax}{a^2}-\frac{x\cos ax}a.\]
@@ -85,7 +95,7 @@ check:[{q:String.raw`The sine series of \(f(x)=1\) on \([0,\pi]\) at \(x=\pi\) e
 idea:String.raw`<p>You may always integrate a Fourier series term by term. Differentiating is risky: the derivative series of \(x\) on \([-\pi,\pi]\) diverges. It works when \(f\) is continuous, \(f(-L)=f(L)\), and \(f'\) is piecewise smooth.</p>`,
 body:String.raw`
 <div class="thm"><span class="lab">Theorem 17.4, integration</span><p>If \(f\) is piecewise continuous on \([-L,L]\) with series \(\frac12a_0+\sum(a_n\cos+b_n\sin)\), then for \(x\) in \([-L,L]\)
-\[\int_{-L}^xf(t)\,dt=\tfrac12a_0(x+L)+\sum\frac L{n\pi}\Big[a_n\sin\frac{n\pi x}L-b_n\Big(\cos\frac{n\pi x}L-(-1)^n\Big)\Big].\]
+\[\begin{aligned}\int_{-L}^xf(t)\,dt=&\tfrac12a_0(x+L)\\&+\sum\frac L{n\pi}\Big[a_n\sin\frac{n\pi x}L-b_n\Big(\cos\frac{n\pi x}L-(-1)^n\Big)\Big].\end{aligned}\]
 The original series need not converge to \(f\) for this to hold.</p></div>
 <div class="thm"><span class="lab">Theorem 17.5, differentiation</span><p>If \(f\) is continuous on \([-L,L]\), \(f(-L)=f(L)\), and \(f'\) is piecewise continuous, then at every \(x\) in \((-L,L)\) where \(f''\) exists, the term-by-term derivative of the series converges to \(f'(x)\).</p></div>
 <p>The extra condition \(f(-L)=f(L)\) says the periodic extension has no jump. \(x^2\) on \([-2,2]\) qualifies; \(x\) does not.</p>
@@ -141,7 +151,7 @@ body:String.raw`
 <p>For \(f\) of fundamental period \(p\), let \(\omega_0=2\pi/p\). Coefficients can be computed over any interval of length \(p\), for example \([0,p]\):
 \[a_n=\frac2p\int_0^pf(x)\cos n\omega_0x\,dx,\qquad b_n=\frac2p\int_0^pf(x)\sin n\omega_0x\,dx.\]</p>
 <div class="key"><span class="lab">Phase angle form</span>
-<p>\[f(x)\sim\frac12a_0+\sum_{n=1}^\infty c_n\cos(n\omega_0x+\delta_n),\qquad c_n=\sqrt{a_n^2+b_n^2},\quad\tan\delta_n=-\frac{b_n}{a_n}.\]
+<p>\[f(x)\sim\frac12a_0+\sum_{n=1}^\infty c_n\cos(n\omega_0x+\delta_n)\] \[c_n=\sqrt{a_n^2+b_n^2},\quad\tan\delta_n=-\frac{b_n}{a_n}.\]
 Choose \(\delta_n\) by the signs: \(\cos\delta_n=a_n/c_n\), \(\sin\delta_n=-b_n/c_n\). Then \(c_n\) is the amplitude and \(\delta_n\) the phase of the \(n\)th harmonic. If \(a_n=0\) and \(b_n\gt0\), \(\delta_n=-\pi/2\).</p></div>
 <h3>Reading a spectrum</h3>
 <p>The amplitude spectrum is a set of vertical lines at \(\omega=0,\omega_0,2\omega_0,\dots\) with heights \(\frac12|a_0|,c_1,c_2,\dots\). Large \(c_n\) at high \(n\) means sharp features (jumps, corners). A function with a jump has \(c_n\sim\frac1n\); a continuous function with a corner has \(c_n\sim\frac1{n^2}\).</p>

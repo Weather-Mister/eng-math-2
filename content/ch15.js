@@ -43,7 +43,7 @@ E("Example 15.1","Helix reparametrized by arc length",String.raw`<p>\(C\): \(x=\
 String.raw`<p>Speed: \(\|\mathbf F'(t)\|=\sqrt{\sin^2t+\cos^2t+\tfrac19}=\sqrt{10}/3\). It is constant, which is why a helix is easy to reparametrize.</p>`,
 String.raw`<p>Distance from the start \(t=-2\pi\): \[s(t)=\int_{-2\pi}^t\frac{\sqrt{10}}3\,d\xi=\frac{\sqrt{10}}3(t+2\pi).\]</p>`,
 String.raw`<p>Invert: \(t=\dfrac{3}{\sqrt{10}}s-2\pi\). Substitute, using that \(\cos\) and \(\sin\) have period \(2\pi\):
-\[\mathbf G(s)=\cos\!\Big(\tfrac{3s}{\sqrt{10}}\Big)\mathbf i+\sin\!\Big(\tfrac{3s}{\sqrt{10}}\Big)\mathbf j+\Big(\tfrac{s}{\sqrt{10}}-\tfrac{2\pi}3\Big)\mathbf k.\]</p>`,
+\[\begin{aligned}\mathbf G(s)=&\cos\!\Big(\tfrac{3s}{\sqrt{10}}\Big)\mathbf i+\sin\!\Big(\tfrac{3s}{\sqrt{10}}\Big)\mathbf j\\&+\Big(\tfrac{s}{\sqrt{10}}-\tfrac{2\pi}3\Big)\mathbf k.\end{aligned}\]</p>`,
 String.raw`<p>Check: \(\mathbf G'(s)=-\tfrac3{\sqrt{10}}\sin(\cdot)\mathbf i+\tfrac3{\sqrt{10}}\cos(\cdot)\mathbf j+\tfrac1{\sqrt{10}}\mathbf k\), with length \(\sqrt{\tfrac9{10}+\tfrac1{10}}=1\).</p>`],
 String.raw`\(\mathbf G(s)=\cos(3s/\sqrt{10})\mathbf i+\sin(3s/\sqrt{10})\mathbf j+(s/\sqrt{10}-2\pi/3)\mathbf k\), \(0\le s\le\tfrac{4\pi\sqrt{10}}3\).`),
 E("Text example","Tangent at a point",String.raw`<p>Find the tangent vector to \(\mathbf F(t)=t\cos t\,\mathbf i+\sin t\,\mathbf j+t\sin(2t)\,\mathbf k\) at the origin.</p>`,
@@ -54,7 +54,7 @@ String.raw`\(\mathbf F'(0)=\mathbf i+\mathbf j\).`)],
 problems:[
 E("Problem 1","",String.raw`<p>Compute \(\dfrac{d}{dt}[f(t)\mathbf F(t)]\) for \(\mathbf F(t)=\mathbf i+3t^2\mathbf j+2t\mathbf k\), \(f(t)=4\cos 3t\).</p>`,
 [String.raw`<p>Product rule: \((f\mathbf F)'=f'\mathbf F+f\mathbf F'\) with \(f'=-12\sin3t\) and \(\mathbf F'=6t\mathbf j+2\mathbf k\).</p>`,
-String.raw`<p>\[f'\mathbf F=-12\sin3t\,\mathbf i-36t^2\sin3t\,\mathbf j-24t\sin3t\,\mathbf k,\qquad f\mathbf F'=24t\cos3t\,\mathbf j+8\cos3t\,\mathbf k.\]</p>`,
+String.raw`<p>\[f'\mathbf F=-12\sin3t\,\mathbf i-36t^2\sin3t\,\mathbf j-24t\sin3t\,\mathbf k\] \[f\mathbf F'=24t\cos3t\,\mathbf j+8\cos3t\,\mathbf k.\]</p>`,
 String.raw`<p>Add component by component. (You get the same answer by multiplying out \(f\mathbf F\) first and differentiating each component.)</p>`],
 String.raw`\(-12\sin3t\,\mathbf i+(24t\cos3t-36t^2\sin3t)\mathbf j+(8\cos3t-24t\sin3t)\mathbf k\)`),
 E("Problem 3","",String.raw`<p>Compute \(\dfrac{d}{dt}[\mathbf F\cdot\mathbf G]\) for \(\mathbf F=t\mathbf i-3t^2\mathbf k\), \(\mathbf G=\mathbf i+\cos t\,\mathbf k\).</p>`,
@@ -64,7 +64,7 @@ String.raw`<p>Check with the rule: \(\mathbf F'=\mathbf i-6t\mathbf k\), \(\math
 String.raw`\(1-6t\cos t+3t^2\sin t\)`),
 E("Problem 5","",String.raw`<p>Compute \(\dfrac{d}{dt}[\mathbf F\times\mathbf G]\) for \(\mathbf F=t\mathbf i-t\mathbf j+t^2\mathbf k\), \(\mathbf G=\sin 3t\,\mathbf i-4t\mathbf j+t^3\mathbf k\).</p>`,
 [String.raw`<p>Find the cross product first:
-\[\mathbf F\times\mathbf G=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ t&-t&t^2\\ \sin3t&-4t&t^3\end{vmatrix}=(-t^4+4t^3)\mathbf i+(t^2\sin3t-t^4)\mathbf j+(-4t^2+t\sin3t)\mathbf k.\]</p>`,
+\[\begin{aligned}\mathbf F\times\mathbf G&=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ t&-t&t^2\\ \sin3t&-4t&t^3\end{vmatrix}\\&=(-t^4+4t^3)\mathbf i+(t^2\sin3t-t^4)\mathbf j\\&\quad+(-4t^2+t\sin3t)\mathbf k.\end{aligned}\]</p>`,
 String.raw`<p>Differentiate each component:
 \(\mathbf i\): \(12t^2-4t^3\). \(\mathbf j\): \(2t\sin3t+3t^2\cos3t-4t^3\). \(\mathbf k\): \(-8t+\sin3t+3t\cos3t\).</p>`,
 String.raw`<p>You can confirm with \(\mathbf F'\times\mathbf G+\mathbf F\times\mathbf G'\), where \(\mathbf F'=\mathbf i-\mathbf j+2t\mathbf k\) and \(\mathbf G'=3\cos3t\,\mathbf i-4\mathbf j+3t^2\mathbf k\). Keep the order of each cross product.</p>`],
@@ -123,7 +123,7 @@ which points toward the inside of the bend.</p>
 </svg><figcaption>The acceleration always lies in the plane of T and N. Its N-part points to the inside of the curve.</figcaption></figure>
 <h3>Tangential and normal components of acceleration</h3>
 <p>Write \(\mathbf v=v\mathbf T\) and differentiate:
-\[\mathbf a=\frac{dv}{dt}\mathbf T+v\frac{d\mathbf T}{dt}=\frac{dv}{dt}\mathbf T+v\frac{ds}{dt}\frac{d\mathbf T}{ds}=\frac{dv}{dt}\mathbf T+v^2\kappa\,\mathbf N.\]</p>
+\[\begin{aligned}\mathbf a&=\frac{dv}{dt}\mathbf T+v\frac{d\mathbf T}{dt}=\frac{dv}{dt}\mathbf T+v\frac{ds}{dt}\frac{d\mathbf T}{ds}\\&=\frac{dv}{dt}\mathbf T+v^2\kappa\,\mathbf N.\end{aligned}\]</p>
 <div class="thm"><span class="lab">Decomposition of acceleration</span>
 <p>\[\mathbf a=a_T\mathbf T+a_N\mathbf N,\qquad a_T=\frac{dv}{dt},\qquad a_N=v^2\kappa.\]
 Because \(\mathbf T\perp\mathbf N\) are unit vectors, \(\|\mathbf a\|^2=a_T^2+a_N^2\).</p></div>
@@ -292,8 +292,8 @@ check:[
 idea:String.raw`<p>Picture \(\mathbf F\) as the velocity of a fluid. The divergence says how much fluid is being created (flowing out) per unit volume at a point. The curl says how fast, and about which axis, a tiny paddle wheel would spin there.</p>`,
 body:String.raw`
 <div class="def"><span class="lab">Divergence and curl of \(\mathbf F=f\mathbf i+g\mathbf j+h\mathbf k\)</span>
-<p>\[\nabla\cdot\mathbf F=\frac{\partial f}{\partial x}+\frac{\partial g}{\partial y}+\frac{\partial h}{\partial z}\qquad(\text{a scalar})\]
-\[\nabla\times\mathbf F=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ \partial_x&\partial_y&\partial_z\\ f&g&h\end{vmatrix}=\Big(\frac{\partial h}{\partial y}-\frac{\partial g}{\partial z}\Big)\mathbf i+\Big(\frac{\partial f}{\partial z}-\frac{\partial h}{\partial x}\Big)\mathbf j+\Big(\frac{\partial g}{\partial x}-\frac{\partial f}{\partial y}\Big)\mathbf k\]</p></div>
+<p>\[\nabla\cdot\mathbf F=\frac{\partial f}{\partial x}+\frac{\partial g}{\partial y}+\frac{\partial h}{\partial z}\] \[(\text{a scalar})\]
+\[\begin{aligned}\nabla\times\mathbf F&=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ \partial_x&\partial_y&\partial_z\\ f&g&h\end{vmatrix}\\&=\Big(\frac{\partial h}{\partial y}-\frac{\partial g}{\partial z}\Big)\mathbf i+\Big(\frac{\partial f}{\partial z}-\frac{\partial h}{\partial x}\Big)\mathbf j\\&\quad+\Big(\frac{\partial g}{\partial x}-\frac{\partial f}{\partial y}\Big)\mathbf k\end{aligned}\]</p></div>
 <p>Treat \(\nabla=\partial_x\mathbf i+\partial_y\mathbf j+\partial_z\mathbf k\) as if it were a vector whose "multiplication" means differentiation: \(\nabla\varphi\) is the gradient, \(\nabla\cdot\mathbf F\) the divergence, \(\nabla\times\mathbf F\) the curl. Expanding the determinant along the first row is the safest way to get the curl signs right.</p>
 <div class="thm"><span class="lab">Theorem 15.3, two identities that are always zero</span>
 <p>For fields with continuous second partials:
@@ -309,7 +309,7 @@ body:String.raw`
 <div class="w" data-w="vfield"></div>
 <p>Notice in the widget: the shear flow \(\mathbf F=y\mathbf i\) has all its arrows parallel, yet it has nonzero curl, because the top moves faster than the bottom and a paddle wheel gets turned. The vortex \((-y\mathbf i+x\mathbf j)/(x^2+y^2)\) goes around in circles, yet its curl is zero away from the origin. Curl is about local spin, not about global circling.</p>
 <h3>Product rules worth knowing (Problem 13)</h3>
-<p>\[\nabla\cdot(\varphi\mathbf F)=\nabla\varphi\cdot\mathbf F+\varphi\,\nabla\cdot\mathbf F,\qquad \nabla\times(\varphi\mathbf F)=\nabla\varphi\times\mathbf F+\varphi\,\nabla\times\mathbf F.\]
+<p>\[\nabla\cdot(\varphi\mathbf F)=\nabla\varphi\cdot\mathbf F+\varphi\,\nabla\cdot\mathbf F\] \[\nabla\times(\varphi\mathbf F)=\nabla\varphi\times\mathbf F+\varphi\,\nabla\times\mathbf F.\]
 And the Laplacian: \(\nabla\cdot\nabla\varphi=\nabla^2\varphi=\varphi_{xx}+\varphi_{yy}+\varphi_{zz}\), which drives the heat and Laplace equations later.</p>`,
 formulas:[
 ["Divergence","\\(\\nabla\\cdot\\mathbf F=f_x+g_y+h_z\\)"],

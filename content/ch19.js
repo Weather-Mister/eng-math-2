@@ -20,9 +20,20 @@ body:String.raw`
 \[z=r(\cos\theta+i\sin\theta)=re^{i\theta}\quad\text{(Euler's formula).}\]
 Then \(zw=r_1r_2e^{i(\theta_1+\theta_2)}\): multiply lengths, add angles.</p>
 <div class="warn"><span class="lab">Getting the argument right</span><p>\(\arctan(y/x)\) only returns angles in \((-\pi/2,\pi/2)\). For a point in the second or third quadrant, add \(\pi\). Always sketch the point first. Example: \(-3+2i\) is in quadrant II, so \(\arg=\pi-\arctan(2/3)\), not \(-\arctan(2/3)\).</p></div>
+
+<figure class="figure"><svg viewBox="0 0 320 200" role="img" aria-label="The point z = x + iy in the plane, at distance r from 0 and angle theta from the positive real axis">
+<line x1="30" y1="170" x2="300" y2="170" stroke="currentColor" opacity=".45"/><line x1="60" y1="190" x2="60" y2="15" stroke="currentColor" opacity=".45"/>
+<text x="292" y="186" font-size="12" fill="var(--ink-3)">Re</text><text x="66" y="22" font-size="12" fill="var(--ink-3)">Im</text>
+<line x1="60" y1="170" x2="230" y2="60" stroke="var(--u)" stroke-width="2.4"/><circle cx="230" cy="60" r="4.5" fill="var(--u)"/>
+<text x="238" y="56" font-size="14" fill="var(--u)">z = x + iy</text>
+<text x="130" y="104" font-size="14" fill="var(--u)">r = |z|</text>
+<line x1="230" y1="60" x2="230" y2="170" stroke="var(--ink-3)" stroke-dasharray="4 4"/><line x1="230" y1="60" x2="60" y2="60" stroke="var(--ink-3)" stroke-dasharray="4 4"/>
+<path d="M105 170 A45 45 0 0 0 98 145" fill="none" stroke="var(--pde)" stroke-width="2"/><text x="110" y="160" font-size="14" fill="var(--pde)">θ</text>
+<text x="200" y="188" font-size="12" fill="var(--ink-3)">x = r cos θ</text><text x="2" y="64" font-size="12" fill="var(--ink-3)">y = r sin θ</text>
+</svg><figcaption>Polar form reads z as a length r and a direction θ. Multiplying two numbers multiplies the lengths and adds the angles.</figcaption></figure>
 <h3>No ordering, but inequalities on moduli</h3>
 <p>You cannot say \(z\lt w\) for non-real numbers (if \(i\) were positive, then \(i\cdot i=-1\) would be positive; if negative, \(-i\) would be positive; both fail). But moduli are real, and:
-\[|\operatorname{Re}z|\le|z|,\quad|\operatorname{Im}z|\le|z|,\quad|z+w|\le|z|+|w|\ \text{(triangle)},\quad\big||z|-|w|\big|\le|z-w|.\]</p>
+\[|\operatorname{Re}z|\le|z|,\quad|\operatorname{Im}z|\le|z|\] \[|z+w|\le|z|+|w|\ \text{(triangle)},\quad\big||z|-|w|\big|\le|z-w|.\]</p>
 <h3>Disks, open and closed sets</h3>
 <p>\(|z-z_0|=r\) is a circle, \(|z-z_0|\lt r\) an open disk, \(|z-z_0|\le r\) a closed disk. For a set \(S\):</p>
 <ul><li>\(\zeta\) is an <b>interior point</b> if some open disk about \(\zeta\) lies entirely in \(S\);</li>
@@ -150,6 +161,7 @@ It is multivalued. The <b>principal value</b> \(\operatorname{Log}z\) uses \(\th
 <p>Now negative numbers have logarithms: \(\log(-3)=\ln3+(2n+1)\pi i\).</p>
 <p>The laws hold as statements about sets of values: every value of \(\log(zw)\) is a value of \(\log z\) plus a value of \(\log w\) (Problem 7), and likewise for quotients. For specific branches, \(\operatorname{Log}(zw)=\operatorname{Log}z+\operatorname{Log}w\) can fail (try \(z=w=-1\)).</p>
 <h3>Where Log is analytic</h3>
+<p class="lead">\(\log z\) has infinitely many values. To get a proper function you pick one branch, and the price is a cut where it jumps.</p>
 <div class="key"><span class="lab">Principal log</span><p>\(\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z\), \(-\pi\lt\operatorname{Arg}z\le\pi\). It jumps by \(2\pi i\) across the negative real axis (approach \(-1\) from above: \(i\pi\); from below: \(-i\pi\)). Off that cut, i.e. on the plane with \((-\infty,0]\) removed, it is analytic and \(\frac{d}{dz}\operatorname{Log}z=\frac1z\).</p></div>
 <p>Any other branch \(\ln|z|+i\arg z\) with \(\alpha\lt\arg z\le\alpha+2\pi\) works the same way with the cut along the ray at angle \(\alpha\). That is why integrals of \(1/z\) around 0 give \(2\pi i\): no single branch of log is analytic all the way around.</p>`,
 formulas:[["Logarithm","\\(\\log z=\\ln|z|+i(\\arg z+2n\\pi)\\)"]],
@@ -172,12 +184,13 @@ idea:String.raw`<p>Powers are defined through logarithms: \(z^w=e^{w\log z}\). I
 body:String.raw`
 <h3>\(n\)th roots</h3>
 <p>Write \(z=re^{i(\theta+2k\pi)}\). Then
-\[z^{1/n}=r^{1/n}e^{i(\theta+2k\pi)/n}=r^{1/n}\Big[\cos\frac{\theta+2k\pi}n+i\sin\frac{\theta+2k\pi}n\Big],\quad k=0,1,\dots,n-1.\]
+\[\begin{aligned}z^{1/n}&=r^{1/n}e^{i(\theta+2k\pi)/n}\\&=r^{1/n}\Big[\cos\frac{\theta+2k\pi}n+i\sin\frac{\theta+2k\pi}n\Big],\end{aligned}\] \[k=0,1,\dots,n-1.\]
 Other \(k\) repeat these. The \(n\) roots lie on the circle of radius \(r^{1/n}\), equally spaced by \(2\pi/n\).</p>
 <p>The <b>\(n\)th roots of unity</b> are \(e^{2\pi ik/n}\), \(k=0,\dots,n-1\): the vertices of a regular \(n\)-gon with one vertex at 1. They add up to 0 (Problem 15).</p>
 <h3>Rational powers</h3>
 <p>For \(m/n\) in lowest terms, \(z^{m/n}=(z^m)^{1/n}\): first the integer power, then the \(n\) roots.</p>
 <h3>General powers</h3>
+<p class="lead">For any complex power, rewrite it with exp and log. Since log has many values, the power can have many too.</p>
 <div class="def"><span class="lab">Definition</span><p>\[z^w=e^{w\log z}\qquad(z\neq0).\]
 Each value of \(\log z\) gives a value. If \(w\) is irrational or non-real, there are infinitely many.</p></div>
 <p>Famous example: \(i^i=e^{i\log i}=e^{i\cdot i(\pi/2+2n\pi)}=e^{-(\pi/2+2n\pi)}\). Every value is real.</p>`,
