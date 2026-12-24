@@ -25,7 +25,7 @@ function loadChapter(n){
     (waiting[n] = waiting[n] || []).push(() => res(DATA[n]));
     if (requested[n]) return; requested[n] = true;
     const s = document.createElement('script');
-    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798091390';
+    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798091461';
     s.onerror = () => { requested[n] = false; delete waiting[n]; rej(new Error('missing')); };
     document.head.appendChild(s);
   });
@@ -127,7 +127,7 @@ function renderSidebar(){
     const box = document.createElement('div'); box.className = 'unit';
     const d = DATA[S.ch].sections[id] || {};
     const ne = (d.examples || []).length, np = (d.problems || []).length;
-    box.innerHTML = `<div class="unitHead"><div class="badge" style="background:${col}">${id.split('.')[1]}</div><div><h3>${esc(id)} ${esc(title)}</h3><small>${[ne && ne + ' examples', np && np + ' book problems'].filter(Boolean).join(' · ') || 'learn'}</small></div></div>`;
+    box.innerHTML = `<div class="unitHead"><div class="badge" style="background:${col}">${id.split('.')[1]}</div><div><h3>${esc(id)} ${esc(title)}</h3><small>${[ne && ne + (ne === 1 ? ' example' : ' examples'), np && np + (np === 1 ? ' book problem' : ' book problems')].filter(Boolean).join(' · ') || 'learn'}</small></div></div>`;
     sectionParts(id).forEach((p, pi) => {
       const b = document.createElement('button');
       const cur = S.sec === id && S.part === pi, done = !!S.done[id + '|' + pi];
