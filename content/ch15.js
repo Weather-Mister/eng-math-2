@@ -292,7 +292,7 @@ check:[
 idea:String.raw`<p>Picture \(\mathbf F\) as the velocity of a fluid. The divergence says how much fluid is being created (flowing out) per unit volume at a point. The curl says how fast, and about which axis, a tiny paddle wheel would spin there.</p>`,
 body:String.raw`
 <div class="def"><span class="lab">Divergence and curl of \(\mathbf F=f\mathbf i+g\mathbf j+h\mathbf k\)</span>
-<p>\[\nabla\cdot\mathbf F=\frac{\partial f}{\partial x}+\frac{\partial g}{\partial y}+\frac{\partial h}{\partial z}\] \[(\text{a scalar})\]
+<p>\[\nabla\cdot\mathbf F=\frac{\partial f}{\partial x}+\frac{\partial g}{\partial y}+\frac{\partial h}{\partial z}\quad(\text{a scalar})\]
 \[\begin{aligned}\nabla\times\mathbf F&=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ \partial_x&\partial_y&\partial_z\\ f&g&h\end{vmatrix}\\&=\Big(\frac{\partial h}{\partial y}-\frac{\partial g}{\partial z}\Big)\mathbf i+\Big(\frac{\partial f}{\partial z}-\frac{\partial h}{\partial x}\Big)\mathbf j\\&\quad+\Big(\frac{\partial g}{\partial x}-\frac{\partial f}{\partial y}\Big)\mathbf k\end{aligned}\]</p></div>
 <p>Treat \(\nabla=\partial_x\mathbf i+\partial_y\mathbf j+\partial_z\mathbf k\) as if it were a vector whose "multiplication" means differentiation: \(\nabla\varphi\) is the gradient, \(\nabla\cdot\mathbf F\) the divergence, \(\nabla\times\mathbf F\) the curl. Expanding the determinant along the first row is the safest way to get the curl signs right.</p>
 <div class="thm"><span class="lab">Theorem 15.3, two identities that are always zero</span>
