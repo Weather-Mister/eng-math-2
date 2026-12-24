@@ -72,7 +72,7 @@ E("Problem 21","Energy via Parseval",String.raw`<p>Total energy of \(\frac{\sin3
 E("Problem 22","ODE with a delta",String.raw`<p>\(y''+6y'+5y=\delta(x-3)\).</p>`,[String.raw`<p>\(\hat y=\frac{e^{-3i\omega}}{(1+i\omega)(5+i\omega)}=\frac{e^{-3i\omega}}4\Big[\frac1{1+i\omega}-\frac1{5+i\omega}\Big]\).</p>`],String.raw`\(y=\frac14H(x-3)\big(e^{-(x-3)}-e^{-5(x-3)}\big)\)`)],
 more:"Problems 23 to 28 (windowed transforms) are direct integrals over the window; the center of a window is its first moment and the RMS bandwidth its spread.",
 mistakes:[String.raw`Mixing conventions: in O'Neil the \(\frac1{2\pi}\) sits on the inverse, and the forward kernel is \(e^{-i\omega x}\).`,String.raw`Shifting in the wrong direction: \(e^{-i\omega x_0}\) means \(f(x-x_0)\).`,String.raw`Forgetting the Heaviside factor in inverses like \(\frac1{c+i\omega}\).`],
-check:[{q:String.raw`\(\mathcal F[f'(x)]\) equals`,o:["iω f̂","−iω f̂","f̂/(iω)","ω f̂"],a:0,why:""},{q:String.raw`\(\mathcal F^{-1}\big[\frac{1}{3+i\omega}\big]\) is`,o:["e^{−3|x|}","H(x)e^{−3x}","H(x)e^{3x}","e^{−3x}"],a:1,why:"From Example 18.2."}]
+check:[{q:String.raw`\(\mathcal F[f'(x)]\) equals`,o:["iω f̂","−iω f̂","f̂/(iω)","ω f̂"],a:0,why:"Integrate by parts: ∫f′e^{−iωx} = iω∫f e^{−iωx} when f → 0 at ±∞."},{q:String.raw`\(\mathcal F^{-1}\big[\frac{1}{3+i\omega}\big]\) is`,o:["e^{−3|x|}","H(x)e^{−3x}","H(x)e^{3x}","e^{−3x}"],a:1,why:"From Example 18.2."}]
 },
 "18.2":{pages:"645–648",
 idea:String.raw`<p>For a function on \([0,\infty)\), extend it evenly to get the cosine transform, or oddly to get the sine transform. These match boundary conditions on a half line, the way sine and cosine series match conditions on \([0,L]\).</p>`,
@@ -105,7 +105,9 @@ E("Problem 7","",String.raw`<p>Show \(\mathcal F_S[f^{(4)}]=\omega^4\hat f_S-\om
 E("Problem 8","",String.raw`<p>Show \(\mathcal F_C[f^{(4)}]=\omega^4\hat f_C+\omega^2f'(0)-f'''(0)\).</p>`,[String.raw`<p>Cosine rule on \(g=f''\): \(-\omega^2\hat g_C-g'(0)\) with \(\hat g_C=-\omega^2\hat f_C-f'(0)\).</p>`],String.raw`\(\omega^4\hat f_C+\omega^2f'(0)-f'''(0)\)`)],
 more:"Problems 7 and 8 extend the operational formulas to fourth derivatives by applying the second-derivative rule twice.",
 mistakes:[String.raw`Using the cosine transform when the problem gives \(f(0)\) (that needs the sine transform).`],
-check:[{q:"For u(0, t) given on a half line, use the",o:["cosine transform","sine transform","Laplace transform in x","complex Fourier series"],a:1,why:"The sine transform of u_xx brings in u(0)."}]}
+check:[{q:"For u(0, t) given on a half line, use the",o:["cosine transform","sine transform","Laplace transform in x","complex Fourier series"],a:1,why:"The sine transform of u_xx brings in u(0)."},
+{q:"For a half-line problem with u(0,t) given, use the…",o:["sine transform", "cosine transform", "Laplace transform in x", "complex Fourier transform"],a:0,why:"The sine rule contains f(0)."},
+{q:"F_C[e^{−ax}] equals…",o:["a/(a²+ω²)", "ω/(a²+ω²)", "1/(a+iω)", "e^{−aω}"],a:0,why:""}]}
 }
 });
 })();

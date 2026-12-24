@@ -361,7 +361,9 @@ E("Problem 9","",String.raw`<p>\(\iint_\Sigma z\,d\sigma\), \(\Sigma\): \(z=x-y\
 [String.raw`<p>\(d\sigma=\sqrt3\,dA\). \(\sqrt3\int_0^1\int_0^5(x-y)\,dy\,dx=\sqrt3\int_0^1(5x-\tfrac{25}2)dx=\sqrt3(\tfrac52-\tfrac{25}2)\).</p>`],String.raw`\(-10\sqrt3\)`)],
 more:"Also try Problems 4 and 10. Answers: 4 is \\(3\\sqrt5/10\\), 10 is \\(\\frac{5\\sqrt5}{16}-\\frac{3}{80}\\).",
 mistakes:[String.raw`Forgetting the \(\|\mathbf N\|\) factor, i.e. integrating \(f\,dA\) instead of \(f\,d\sigma\).`,String.raw`Not substituting \(z=S(x,y)\) into the integrand before integrating over \(x,y\).`,String.raw`Using the wrong region: \(D\) is the projection of the surface onto the \(xy\)-plane, which you find from where the surface meets its boundary planes.`],
-check:[{q:String.raw`For \(z=\sqrt{x^2+y^2}\), \(d\sigma\) is`,o:["dA","√2 dA","2 dA","r dA"],a:1,why:String.raw`\(S_x^2+S_y^2=1\), so \(\sqrt{1+1}\).`}]
+check:[{q:String.raw`For \(z=\sqrt{x^2+y^2}\), \(d\sigma\) is`,o:["dA","√2 dA","2 dA","r dA"],a:1,why:String.raw`\(S_x^2+S_y^2=1\), so \(\sqrt{1+1}\).`},
+{q:"For a surface z = S(x,y), dσ equals…",o:["√(1 + S_x² + S_y²) dA", "(1 + S_x + S_y) dA", "dA", "S dA"],a:0,why:"The normal is (−S_x, −S_y, 1), and its length scales area."},
+{q:"A normal to the surface x² + y² + z² = 9 at (1,2,2) is…",o:["(1,2,2)", "(2,1,1)", "(0,0,1)", "(1,−2,2)"],a:0,why:"∇(x²+y²+z²) = (2x,2y,2z) is parallel to (1,2,2)."}]
 },
 "16.5":{pages:"565–571",
 idea:String.raw`<p>Surface integrals measure things spread over surfaces: area, mass and center of mass of thin shells, and the flux of a fluid through a surface, which is the integral of the normal component \(\mathbf V\cdot\mathbf n\).</p>`,
@@ -425,7 +427,9 @@ String.raw`<p>Over \(r\le\sqrt3\): \(\iint x^2\,dA=\int_0^{2\pi}\cos^2\theta\,d\
 String.raw`\(\frac{9\pi}{4}\)`)],
 more:"Problem 4 (mass 10, center \\((\\tfrac{121}{75},\\tfrac{121}{75},\\tfrac{149}{15})\\)) uses the same density trick as Problem 5.",
 mistakes:[String.raw`Normalizing \(\mathbf N\) and then also multiplying by \(\|\mathbf N\|\). Either use \(\mathbf n\,d\sigma\) or \(\mathbf N\,du\,dv\), not a mix.`,String.raw`Ignoring the stated direction of the normal. Inward versus outward flips the sign.`],
-check:[{q:"Flux of a field that is tangent to the surface everywhere is",o:["positive","negative","zero","the area"],a:2,why:"V·n = 0 at every point."}]
+check:[{q:"Flux of a field that is tangent to the surface everywhere is",o:["positive","negative","zero","the area"],a:2,why:"V·n = 0 at every point."},
+{q:"Flux of V across Σ measures…",o:["volume of fluid crossing Σ per unit time", "work done along Σ", "area of Σ", "circulation around Σ"],a:0,why:"∬V·n dσ adds the normal component of the velocity."},
+{q:"Mass of a shell with density δ is…",o:["∬δ dσ", "∭δ dV", "∮δ ds", "δ × area only"],a:0,why:"A shell is a surface, so integrate density over area."}]
 },
 "16.6":{pages:"571–576",
 idea:String.raw`<p>Gauss's divergence theorem: the total flux out of a closed surface equals the total divergence inside. What leaves through the skin must be produced inside.</p>`,
@@ -478,7 +482,9 @@ E("Problem 9","Concept",String.raw`<p>Evaluate \(\iint_\Sigma(\nabla\times\mathb
 E("Problem 10","",String.raw`<p>Show the volume of \(M\) is \(\tfrac13\iint_\Sigma\mathbf R\cdot\mathbf n\,d\sigma\), where \(\mathbf R=x\mathbf i+y\mathbf j+z\mathbf k\).</p>`,
 [String.raw`<p>\(\nabla\cdot\mathbf R=3\), so Gauss gives \(\iint_\Sigma\mathbf R\cdot\mathbf n\,d\sigma=3\,\text{vol}(M)\).</p>`],String.raw`Divide by 3. (The book's "dV" in this formula should be \(d\sigma\).)`)],
 mistakes:[String.raw`Using Gauss on a surface that is not closed (a hemisphere without its base).`,String.raw`Forgetting that Gauss uses the <b>outward</b> normal. If a problem asks for inward flux, negate.`,String.raw`Missing symmetry: odd functions like \(x\) over a region symmetric in \(x\) integrate to 0.`],
-check:[{q:String.raw`\(\nabla\cdot\mathbf F=0\) everywhere. The flux out of any closed surface is`,o:["0","positive","depends on the surface","4π"],a:0,why:"Gauss gives the integral of zero."}]
+check:[{q:String.raw`\(\nabla\cdot\mathbf F=0\) everywhere. The flux out of any closed surface is`,o:["0","positive","depends on the surface","4π"],a:0,why:"Gauss gives the integral of zero."},
+{q:"Gauss: the flux of F out of a closed surface equals…",o:["∭∇·F dV", "∬curl F·n dσ", "0 always", "∮F·dR"],a:0,why:"Divergence theorem."},
+{q:"If ∇·F = 3, the outward flux through the unit sphere is…",o:["4π", "3", "π", "12π"],a:0,why:"3 × volume 4π/3 = 4π."}]
 },
 "16.7":{pages:"576–581",
 idea:String.raw`<p>Stokes's theorem: the circulation of a field around the rim of a surface equals the total curl flowing through the surface. Green's theorem is the flat special case.</p>`,
@@ -541,7 +547,9 @@ E("Problem 8","",String.raw`<p>\(\oint_C\mathbf F\cdot\mathbf T\,ds\), \(C\) the
 String.raw`<p>\(\mathbf N=\mathbf i+4\mathbf j+\mathbf k\) (upward), so \((\nabla\times\mathbf F)\cdot\mathbf N=-6\).</p>`,
 String.raw`<p>Projected triangle \(x+4y\le12\): area \(\tfrac12\cdot12\cdot3=18\). Answer \(-6\cdot18\) (counterclockwise as seen from above).</p>`],"\\(-108\\)")],
 mistakes:[String.raw`Mismatching the orientation of \(C\) and the direction of \(\mathbf n\). Use the left-hand-walk rule every time.`,String.raw`Doing the hard surface integral when the boundary circle is easy, or vice versa. Look at both sides before computing.`],
-check:[{q:"Two different surfaces share the same boundary curve C (same orientation). Their fluxes of ∇×F are",o:["equal","opposite","unrelated","both zero"],a:0,why:"Both equal the same line integral around C."}]}
+check:[{q:"Two different surfaces share the same boundary curve C (same orientation). Their fluxes of ∇×F are",o:["equal","opposite","unrelated","both zero"],a:0,why:"Both equal the same line integral around C."},
+{q:"Stokes: ∮_C F·dR equals…",o:["∬_Σ (curl F)·n dσ", "∭∇·F dV", "∬F·n dσ", "0"],a:0,why:"Circulation equals the flux of the curl."},
+{q:"Two surfaces with the same boundary curve give…",o:["the same curl flux", "different curl fluxes", "fluxes that add to 0", "no relation"],a:0,why:"Both equal the same line integral by Stokes."}]}
 }
 });
 })();

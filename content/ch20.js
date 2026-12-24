@@ -48,7 +48,9 @@ E("Problem 15","",String.raw`<p>\(f=|z|^2\), segment from \(-i\) to 1.</p>`,[Str
 E("Problem 16","ML bound",String.raw`<p>Bound \(\big|\oint_\gamma\cos(z^2)\,dz\big|\) for \(|z|=4\).</p>`,[String.raw`<p>Cauchy's theorem (20.2) gives exactly 0, since \(\cos z^2\) is entire. With only ML: \(|\cos(z^2)|\le\cosh(\operatorname{Im}z^2)\le\cosh16\) on the circle, \(L=8\pi\).</p>`],String.raw`The integral is 0; a crude ML bound is \(8\pi\cosh16\).`),
 E("Problem 17","ML bound",String.raw`<p>Bound \(\big|\int_\gamma\frac{dz}{1+z}\big|\), \(\gamma\) the segment from \(2+i\) to \(4+2i\).</p>`,[String.raw`<p>On the segment \(|1+z|\ge|3+i|=\sqrt{10}\) (the closest point to \(-1\) is the start). So \(M=1/\sqrt{10}\).</p>`,String.raw`<p>\(L=|2+i|=\sqrt5\). \(ML=\sqrt5/\sqrt{10}=1/\sqrt2\).</p>`],String.raw`\(\frac{1}{\sqrt2}\) (any larger number also works)`)],
 mistakes:[String.raw`Forgetting \(z'(t)\) (the \(dz\) part).`,String.raw`Using an antiderivative for \(\bar z\) or \(|z|^2\). They are not analytic.`,String.raw`Using \(\operatorname{Log}\) as an antiderivative of \(1/z\) along a path that crosses the branch cut.`],
-check:[{q:String.raw`\(\int_\gamma e^z\,dz\) from 0 to \(i\pi\) along any path is`,o:["0","−2","2","iπ"],a:1,why:String.raw`\(e^{i\pi}-e^0=-1-1\).`}]
+check:[{q:String.raw`\(\int_\gamma e^z\,dz\) from 0 to \(i\pi\) along any path is`,o:["0","−2","2","iπ"],a:1,why:String.raw`\(e^{i\pi}-e^0=-1-1\).`},
+{q:"If |f| ≤ M on a curve of length L, then |∫f dz| ≤ …",o:["ML", "M/L", "M + L", "L/M"],a:0,why:"The ML estimate."},
+{q:"∮ dz/z over the unit circle counterclockwise is…",o:["2πi", "0", "πi", "2π"],a:0,why:"z = e^{it}, dz/z = i dt."}]
 },
 "20.2":{pages:"682–686",
 idea:String.raw`<p>Cauchy's theorem: if \(f\) is analytic on and inside a closed path, its integral around the path is 0. Analytic functions have no "swirl" in the sense of Green's theorem, because the Cauchy–Riemann equations make the Green integrand vanish.</p>`,
@@ -75,7 +77,9 @@ E("Problem 11","",String.raw`<p>\(\oint\operatorname{Re}z\,dz\), \(|z|=2\).</p>`
 E("Problem 12","",String.raw`<p>\(\oint(z^2+\operatorname{Im}z)\,dz\), square with vertices \(0,2,2-2i,-2i\).</p>`,[String.raw`<p>\(\oint z^2dz=0\). \(\oint\operatorname{Im}z\,dz=\oint y\,dx+i\oint y\,dy\).</p>`,String.raw`<p>\(\oint y\,dy=0\) (exact). By Green, \(\oint y\,dx=-\text{area}=-4\).</p>`],"\\(-4\\)")],
 more:"Problems 4 and 8 are polynomials or entire functions times polynomials: both 0.",
 mistakes:[String.raw`Applying Cauchy's theorem when the bad point is inside the curve. Always locate the singularities relative to the curve first.`],
-check:[{q:String.raw`\(\oint_{|z|=1}\frac{dz}{z-2}\) equals`,o:["2πi","0","−2πi","πi"],a:1,why:"z = 2 lies outside the unit circle."}]
+check:[{q:String.raw`\(\oint_{|z|=1}\frac{dz}{z-2}\) equals`,o:["2πi","0","−2πi","πi"],a:1,why:"z = 2 lies outside the unit circle."},
+{q:"Cauchy's theorem needs f to be…",o:["analytic on and inside the closed path", "continuous on the path only", "bounded", "real valued"],a:0,why:"Analytic on a simply connected domain containing the path."},
+{q:"∮ e^z/(z−3) dz over |z| = 1 is…",o:["0", "2πi e³", "2πi", "e³"],a:0,why:"The bad point 3 is outside the circle."}]
 },
 "20.3":{pages:"686–696",
 idea:String.raw`<p>Three tools follow from Cauchy's theorem. You may <b>deform</b> a contour freely as long as you don't cross a singularity. \(\oint\frac{dz}{z-a}=2\pi i\) around \(a\). And <b>Cauchy's integral formula</b>: \(\oint\frac{f(z)}{(z-z_0)^{n+1}}dz=\frac{2\pi i}{n!}f^{(n)}(z_0)\).</p>`,

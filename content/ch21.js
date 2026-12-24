@@ -93,7 +93,9 @@ E("Problem 8","",String.raw`<p>\(\sin(4z)/z\) about 0.</p>`,[],String.raw`\(\sum
 E("Problem 9","",String.raw`<p>\((z+i)/(z-i)\) about \(i\).</p>`,[String.raw`<p>\(z+i=(z-i)+2i\).</p>`],String.raw`\(1+\frac{2i}{z-i}\)`),
 E("Problem 10","",String.raw`<p>\(\sinh(1/z^3)\) about 0.</p>`,[],String.raw`\(\sum\frac1{(2n+1)!\,z^{6n+3}}\), \(0\lt|z|\lt\infty\)`)],
 mistakes:[String.raw`Expanding in powers of \(z\) instead of \(z-z_0\).`,String.raw`Forgetting that the annulus stops at the nearest other singularity.`],
-check:[{q:String.raw`Coefficient of \(1/z\) in the Laurent series of \(\frac{e^z}{z^3}\) about 0?`,o:["1","1/2","1/6","0"],a:1,why:String.raw`The \(z^2\) coefficient of \(e^z\) is \(1/2\).`}]}
+check:[{q:String.raw`Coefficient of \(1/z\) in the Laurent series of \(\frac{e^z}{z^3}\) about 0?`,o:["1","1/2","1/6","0"],a:1,why:String.raw`The \(z^2\) coefficient of \(e^z\) is \(1/2\).`},
+{q:"A Laurent series about z₀ allows…",o:["negative powers of (z−z₀)", "only positive powers", "only even powers", "no constant term"],a:0,why:"That is what distinguishes it from a Taylor series."},
+{q:"The Laurent series of 1/(z(1−z)) on 0 < |z| < 1 starts with…",o:["1/z + 1 + z + …", "1 + z + z² + …", "−1/z − 1 − …", "1/z only"],a:0,why:"1/z · 1/(1−z) = 1/z · Σzⁿ."}]}
 }
 });
 })();

@@ -147,7 +147,9 @@ E("Problem 18","",String.raw`<p>Solve \(\sin z=i\).</p>`,
 String.raw`\(z=2k\pi+i\ln(1+\sqrt2)\) or \(z=(2k+1)\pi-i\ln(1+\sqrt2)\)`)],
 more:"Also try Problems 6, 8, 10, 12, 14, 16.",
 mistakes:[String.raw`Assuming \(|\sin z|\le1\). False off the real axis: \(\sin(10i)=i\sinh10\approx11013i\).`,String.raw`Giving one solution of \(e^z=w\). There are infinitely many, \(2\pi i\) apart.`],
-check:[{q:String.raw`\(|e^{3+4i}|\) is`,o:["5","e^5","e^3","e^4"],a:2,why:"|e^z| = e^x."}]
+check:[{q:String.raw`\(|e^{3+4i}|\) is`,o:["5","e^5","e^3","e^4"],a:2,why:"|e^z| = e^x."},
+{q:"e^z = 1 exactly when z equals…",o:["2nπi", "nπi", "0 only", "2nπ"],a:0,why:"e^z has period 2πi."},
+{q:"Zeros of sin z are…",o:["only z = nπ", "nπ and nπi", "none", "z = π/2 + nπ"],a:0,why:"sin z = 0 forces y = 0 and sin x = 0."}]
 },
 "19.4":{pages:"671–672",
 idea:String.raw`<p>The logarithm undoes the exponential. Since \(e^z\) repeats every \(2\pi i\), each nonzero \(z\) has infinitely many logarithms, one for each choice of argument: \(\log z=\ln|z|+i(\theta+2n\pi)\).</p>`,
@@ -157,7 +159,10 @@ body:String.raw`
 <p>\[\log z=\ln|z|+i\arg z=\ln|z|+i(\theta+2n\pi),\qquad n\in\mathbb Z.\]
 It is multivalued. The <b>principal value</b> \(\operatorname{Log}z\) uses \(\theta\in(-\pi,\pi]\).</p></div>
 <p>Now negative numbers have logarithms: \(\log(-3)=\ln3+(2n+1)\pi i\).</p>
-<p>The laws hold as statements about sets of values: every value of \(\log(zw)\) is a value of \(\log z\) plus a value of \(\log w\) (Problem 7), and likewise for quotients. For specific branches, \(\operatorname{Log}(zw)=\operatorname{Log}z+\operatorname{Log}w\) can fail (try \(z=w=-1\)).</p>`,
+<p>The laws hold as statements about sets of values: every value of \(\log(zw)\) is a value of \(\log z\) plus a value of \(\log w\) (Problem 7), and likewise for quotients. For specific branches, \(\operatorname{Log}(zw)=\operatorname{Log}z+\operatorname{Log}w\) can fail (try \(z=w=-1\)).</p>
+<h3>Where Log is analytic</h3>
+<div class="key"><span class="lab">Principal log</span><p>\(\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z\), \(-\pi\lt\operatorname{Arg}z\le\pi\). It jumps by \(2\pi i\) across the negative real axis (approach \(-1\) from above: \(i\pi\); from below: \(-i\pi\)). Off that cut, i.e. on the plane with \((-\infty,0]\) removed, it is analytic and \(\frac{d}{dz}\operatorname{Log}z=\frac1z\).</p></div>
+<p>Any other branch \(\ln|z|+i\arg z\) with \(\alpha\lt\arg z\le\alpha+2\pi\) works the same way with the cut along the ray at angle \(\alpha\). That is why integrals of \(1/z\) around 0 give \(2\pi i\): no single branch of log is analytic all the way around.</p>`,
 formulas:[["Logarithm","\\(\\log z=\\ln|z|+i(\\arg z+2n\\pi)\\)"]],
 examples:[
 E("Example 19.13","",String.raw`<p>All values of \(\log(1+i)\).</p>`,[String.raw`<p>\(1+i=\sqrt2e^{i\pi/4}\).</p>`],String.raw`\(\ln\sqrt2+i\big(\frac\pi4+2n\pi\big)\)`),
@@ -170,7 +175,9 @@ E("Problem 5","",String.raw`<p>\(\log(-9+2i)\)</p>`,[String.raw`<p>\(|z|=\sqrt{8
 E("Problem 7","Proof",String.raw`<p>Show each value of \(\log(zw)\) equals a value of \(\log z\) plus a value of \(\log w\).</p>`,
 [String.raw`<p>With \(z=r_1e^{i\theta_1}\), \(w=r_2e^{i\theta_2}\): \(zw=r_1r_2e^{i(\theta_1+\theta_2)}\).</p>`,String.raw`<p>A value of \(\log(zw)\) is \(\ln(r_1r_2)+i(\theta_1+\theta_2+2n\pi)=[\ln r_1+i\theta_1]+[\ln r_2+i(\theta_2+2n\pi)]\), a value of \(\log z\) plus a value of \(\log w\).</p>`],"Shown")],
 mistakes:[String.raw`Writing \(\log(-1)\) as "undefined". It is \((2n+1)\pi i\).`],
-check:[{q:String.raw`The principal value \(\operatorname{Log}(-e)\) is`,o:["1","1 + πi","−1","undefined"],a:1,why:"ln e + iπ."}]
+check:[{q:String.raw`The principal value \(\operatorname{Log}(-e)\) is`,o:["1","1 + πi","−1","undefined"],a:1,why:"ln e + iπ."},
+{q:"Log(−1) equals…",o:["iπ", "−iπ", "0", "undefined"],a:0,why:"|−1| = 1 and Arg(−1) = π."},
+{q:"Where is Log z analytic?",o:["Off the ray (−∞, 0]", "Everywhere except 0", "Everywhere", "Only on the real axis"],a:0,why:"It jumps across the negative real axis."}]
 },
 "19.5":{pages:"673–676",
 idea:String.raw`<p>Powers are defined through logarithms: \(z^w=e^{w\log z}\). Integer powers are single-valued, \(1/n\) powers have exactly \(n\) values (the vertices of a regular polygon), and most other powers have infinitely many values.</p>`,
@@ -208,7 +215,9 @@ E("Problem 13","",String.raw`<p>\(1^{1/6}\)</p>`,[],String.raw`The sixth roots o
 E("Problem 15","Proof",String.raw`<p>Show the \(n\)th roots of unity (\(n\ge2\)) sum to 0.</p>`,[String.raw`<p>They are \(1,\omega,\omega^2,\dots,\omega^{n-1}\) with \(\omega=e^{2\pi i/n}\neq1\).</p>`,String.raw`<p>Geometric sum: \(\dfrac{1-\omega^n}{1-\omega}=\dfrac{1-1}{1-\omega}=0\).</p>`],"Shown. (Geometrically: the vectors to the vertices of a regular polygon cancel.)")],
 more:"Also try Problems 4, 6, 10, 12, 14, 16.",
 mistakes:[String.raw`Listing only one root. \(z^{1/n}\) always has \(n\) values for \(z\neq0\).`,String.raw`Forgetting the \(2n\pi\) when computing \(z^w\) with non-real \(w\): it changes the modulus of the answer.`],
-check:[{q:String.raw`How many distinct values does \(z^{1/3}\) have for \(z\neq0\)?`,o:["1","2","3","infinitely many"],a:2,why:"Three cube roots, 120° apart."}]}
+check:[{q:String.raw`How many distinct values does \(z^{1/3}\) have for \(z\neq0\)?`,o:["1","2","3","infinitely many"],a:2,why:"Three cube roots, 120° apart."},
+{q:"How many distinct values does z^(1/4) have for z ≠ 0?",o:["4", "1", "2", "infinitely many"],a:0,why:"Four nth roots, spaced 2π/4 apart."},
+{q:"i^i has…",o:["infinitely many real values", "one complex value", "no value", "two values"],a:0,why:"i^i = e^{i log i} = e^{−π/2 − 2nπ}, all real."}]}
 }
 });
 })();

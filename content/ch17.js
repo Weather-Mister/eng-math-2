@@ -80,7 +80,9 @@ E("Problem 8","",String.raw`<p>\(f=1\) on \([0,1)\), 0 on \([1,3]\), \(-1\) on \
 E("Problem 9","",String.raw`<p>\(f=x^2\) on \([0,1)\), 1 on \([1,4]\).</p>`,[],String.raw`Cosine: \(\frac56+\sum\frac{16(n\pi\cos\frac{n\pi}4-4\sin\frac{n\pi}4)}{n^3\pi^3}\cos\frac{n\pi x}4\), sum \(f\) on \([0,4]\) (continuous). Sine coefficients \(\frac{2(32\cos\frac{n\pi}4+8n\pi\sin\frac{n\pi}4-(-1)^nn^2\pi^2-32)}{n^3\pi^3}\), sum 0 at \(x=4\)`),
 E("Problem 12","",String.raw`<p>Show the Fourier series of the odd extension of \(g\) on \([-L,L]\) is the sine series of \(g\).</p>`,[String.raw`<p>\(G_o\) is odd, so \(a_n=0\). \(b_n=\frac1L\int_{-L}^LG_o\sin=\frac2L\int_0^Lg\sin\) because \(G_o\sin\) is even.</p>`],"Only sines, with the half-range sine coefficients.")],
 mistakes:[String.raw`Using \(\frac1L\) instead of \(\frac2L\) for half-range series.`,String.raw`Expecting the sine series to equal \(f\) at the ends. It is 0 there whatever \(f\) is.`],
-check:[{q:String.raw`The sine series of \(f(x)=1\) on \([0,\pi]\) at \(x=\pi\) equals`,o:["1","0","1/2","π"],a:1,why:"Every sin(nπ) is 0."}]
+check:[{q:String.raw`The sine series of \(f(x)=1\) on \([0,\pi]\) at \(x=\pi\) equals`,o:["1","0","1/2","π"],a:1,why:"Every sin(nπ) is 0."},
+{q:"The cosine series of f on [0,L] is the Fourier series of…",o:["the even extension", "the odd extension", "f itself on [−L,L]", "the periodic extension of f′"],a:0,why:"Problem 13."},
+{q:"Cosine series of x on [0,π] at x = π gives…",o:["π", "0", "π/2", "−π"],a:0,why:"The cosine series takes f(L−) at L."}]
 },
 "17.3":{pages:"602–610",
 idea:String.raw`<p>You may always integrate a Fourier series term by term. Differentiating is risky: the derivative series of \(x\) on \([-\pi,\pi]\) diverges. It works when \(f\) is continuous, \(f(-L)=f(L)\), and \(f'\) is piecewise smooth.</p>`,
@@ -109,7 +111,9 @@ E("Problem 3","",String.raw`<p>\(x\sin x\) on \([-\pi,\pi]\).</p>`,[String.raw`<
 E("Problem 4","",String.raw`<p>\(x^2\) on \([-3,3]\), differentiate.</p>`,[String.raw`<p>Example 17.3: \(3+\frac{36}{\pi^2}\sum\frac{(-1)^n}{n^2}\cos\frac{n\pi x}3\). Differentiate.</p>`],String.raw`\(2x=\frac{12}\pi\sum\frac{(-1)^{n+1}}n\sin\frac{n\pi x}3\)`),
 E("Check","Integrate the series of x",String.raw`<p>Use \(x=\sum_{n\ge1}\frac{2(-1)^{n+1}}n\sin nx\) on \((-\pi,\pi)\) to get the Fourier series of \(x^2\).</p>`,[String.raw`<p>Integrate from 0 to \(x\): \(\frac{x^2}2=\sum\frac{2(-1)^{n+1}}{n^2}-\sum\frac{2(-1)^{n+1}}{n^2}\cos nx\).</p>`,String.raw`<p>The constant is \(2\cdot\frac{\pi^2}{12}=\frac{\pi^2}6\) (it must equal \(\frac12\cdot\) the average of \(x^2\), i.e. \(\frac{\pi^2}6\)).</p>`],String.raw`\(x^2=\frac{\pi^2}3+\sum\frac{4(-1)^n}{n^2}\cos nx\) on \([-\pi,\pi]\)`)],
 mistakes:[String.raw`Differentiating the sawtooth series. Check \(f(-L)=f(L)\) first.`],
-check:[{q:String.raw`Which series may be differentiated term by term on \([-\pi,\pi]\)?`,o:["x","x²","a square wave","e^x"],a:1,why:"Only x² is continuous with equal end values."}]
+check:[{q:String.raw`Which series may be differentiated term by term on \([-\pi,\pi]\)?`,o:["x","x²","a square wave","e^x"],a:1,why:"Only x² is continuous with equal end values."},
+{q:"Term-by-term differentiation of the series of x on [−π,π]…",o:["diverges", "gives 1", "gives 0", "gives cos x"],a:0,why:"Σ2(−1)^{n+1}cos nx does not converge."},
+{q:"Term-by-term integration of a Fourier series is…",o:["always allowed for piecewise continuous f", "never allowed", "allowed only if f is even", "allowed only if a₀ = 0"],a:0,why:"Theorem 17.4."}]
 },
 "17.4":{pages:"610–616",
 idea:String.raw`<p>The coefficients measure how much of each frequency is in \(f\). Parseval says the energy of \(f\) equals the sum of the energies of its components. That gives exact sums of series like \(\sum1/n^4\), and it says the partial Fourier sum is the best least-squares approximation of its size.</p>`,
@@ -133,7 +137,9 @@ E("Parseval","Sum of 1/n² from x",String.raw`<p>Apply Parseval to \(f=x\) on \(
 E("Problem 3","Best cosine approximation",String.raw`<p>On \([0,L]\), which combination \(\sum_{n=0}^Nk_n\sqrt{2/L}\cos\frac{n\pi x}L\) is closest to \(f\) in mean square?</p>`,[String.raw`<p>Same completing-the-square argument as 17.4.1 (these functions are orthonormal for \(n\ge1\); use \(\sqrt{1/L}\) for \(n=0\)).</p>`],"The one whose k_n are the cosine coefficients of f in that normalised basis, i.e. the Nth partial cosine sum.")],
 more:"The book's Problems 1 to 4 here are derivations (Bessel for cosine series, Riemann's lemma, least squares on [0, L]).",
 mistakes:[String.raw`Forgetting the \(\frac12\) on \(a_0^2\), or the \(\frac1L\) on the integral.`],
-check:[{q:"Parseval's identity says the Fourier coefficients",o:["sum to f(0)","are square summable, with sum of squares tied to ∫f²","alternate in sign","are all positive"],a:1,why:""}]
+check:[{q:"Parseval's identity says the Fourier coefficients",o:["sum to f(0)","are square summable, with sum of squares tied to ∫f²","alternate in sign","are all positive"],a:1,why:"½a₀² + Σ(aₙ²+bₙ²) = (1/L)∫f², so the squares must sum to something finite."},
+{q:"Bessel's inequality bounds ½a₀² + Σ(aₙ²+bₙ²) by…",o:["(1/L)∫f²", "∫|f|", "max |f|", "f(0)²"],a:0,why:"Theorem 17.7."},
+{q:"Among trigonometric polynomials of degree N, the best mean-square approximation of f is…",o:["its Nth Fourier partial sum", "its Taylor polynomial", "the Cesàro sum", "the interpolating polynomial"],a:0,why:"Least-squares property."}]
 },
 "17.5":{pages:"616–620",
 idea:String.raw`<p>Combine each \(a_n\cos+b_n\sin\) pair into one cosine with an amplitude and a phase shift: \(c_n\cos(n\omega_0x+\delta_n)\). Plotting \(c_n\) against \(n\omega_0\) is the amplitude spectrum: it shows which frequencies the signal contains.</p>`,
@@ -156,7 +162,9 @@ E("Problem 5","",String.raw`<p>\(1\) on \([0,1)\), \(0\) on \([1,2)\), period 2.
 E("Problem 6","",String.raw`<p>\(3x^2\) on \([0,4)\), period 4.</p>`,[String.raw`<p>\(\omega_0=\frac\pi2\). \(a_0=32\), \(a_n=\frac{48}{n^2\pi^2}\), \(b_n=-\frac{48}{n\pi}\).</p>`],String.raw`\(16+\sum\frac{48\sqrt{1+n^2\pi^2}}{n^2\pi^2}\cos\big(\frac{n\pi x}2+\arctan n\pi\big)\)`),
 E("Problem 8","",String.raw`<p>\(\cos\pi x\) on \([0,1)\), period 1.</p>`,[String.raw`<p>\(\omega_0=2\pi\). \(a_n=0\) for all \(n\), \(b_n=\frac{8n}{\pi(4n^2-1)}\).</p>`],String.raw`\(\sum\frac{8n}{\pi(4n^2-1)}\cos\big(2n\pi x-\frac\pi2\big)\)`)],
 mistakes:[String.raw`Taking \(\delta_n=\arctan(-b_n/a_n)\) without checking the quadrant.`],
-check:[{q:String.raw`If \(a_n=3\), \(b_n=4\), the amplitude \(c_n\) is`,o:["7","5","1","12"],a:1,why:"√(9+16)."}]
+check:[{q:String.raw`If \(a_n=3\), \(b_n=4\), the amplitude \(c_n\) is`,o:["7","5","1","12"],a:1,why:"√(9+16)."},
+{q:"Amplitude of the nth harmonic is…",o:["√(aₙ²+bₙ²)", "aₙ + bₙ", "aₙbₙ", "|aₙ|"],a:0,why:"cₙ = √(aₙ²+bₙ²)."},
+{q:"For period p, the fundamental frequency ω₀ is…",o:["2π/p", "p/2π", "π/p", "p"],a:0,why:""}]
 },
 "17.6":{pages:"620–623",
 idea:String.raw`<p>Write \(\cos\) and \(\sin\) with exponentials and the series becomes \(\sum_{n=-\infty}^\infty d_ne^{in\pi x/L}\). One coefficient formula instead of three, and \(|d_n|\) is half the amplitude.</p>`,
@@ -184,7 +192,9 @@ E("Problem 5","",String.raw`<p>\(-1\) on \([0,2)\), \(2\) on \([2,4)\), period 4
 E("Problem 6","",String.raw`<p>\(e^{-x}\) on \([0,5)\), period 5.</p>`,[String.raw`<p>\(d_n=\frac15\int_0^5e^{-x(1+2in\pi/5)}dx=\frac{1-e^{-5}}{5+2in\pi}\).</p>`],String.raw`\(\sum_{-\infty}^{\infty}\frac{1-e^{-5}}{5+2n\pi i}e^{2in\pi x/5}\)`),
 E("Problem 7","Triangle wave",String.raw`<p>\(x\) on \([0,1)\), \(2-x\) on \([1,2)\), period 2.</p>`,[],String.raw`\(d_0=\frac12\), \(d_n=-\frac2{n^2\pi^2}\) for odd \(n\), 0 for even \(n\ne0\)`)],
 mistakes:[String.raw`Using \(\frac1L\) instead of \(\frac1{2L}\).`,String.raw`Forgetting the minus sign in \(e^{-in\omega_0x}\) in the coefficient integral.`],
-check:[{q:String.raw`For real \(f\), \(d_{-n}\) equals`,o:["dₙ","−dₙ","the conjugate of dₙ","0"],a:2,why:""}]
+check:[{q:String.raw`For real \(f\), \(d_{-n}\) equals`,o:["dₙ","−dₙ","the conjugate of dₙ","0"],a:2,why:"d₋ₙ uses e^{+inω₀x}, the conjugate of e^{−inω₀x}, and f is real."},
+{q:"|dₙ| equals…",o:["half the amplitude cₙ", "cₙ", "2cₙ", "aₙ"],a:0,why:"dₙ = ½(aₙ − ibₙ)."},
+{q:"d₀ equals…",o:["½a₀, the average of f", "a₀", "0 always", "b₀"],a:0,why:""}]
 },
 "17.7":{pages:"623–628",
 idea:String.raw`<p>Multiply the \(j\)th coefficient by a weight \(Z(j/N)\) that tapers to small values near \(|j|=N\). The high frequencies, which cause the Gibbs ringing, are damped. Averaging the partial sums (Cesàro) is the simplest such filter.</p>`,
@@ -209,7 +219,9 @@ E("Problem 3","",String.raw`<p>\(f=-1\) on \([-1,-\frac12)\), 0 on \([-\frac12,\
 E("Problem 5","",String.raw`<p>\(f=2+t\) on \([-1,0)\), 7 on \([0,1)\). Coefficients.</p>`,[],String.raw`\(\frac{a_0}2=\frac{17}4\), \(a_n=\frac{1-(-1)^n}{n^2\pi^2}\), \(b_n=\frac{5-6(-1)^n}{n\pi}\)`),
 E("Problem 7","",String.raw`<p>\(f=t\) on \([-2,0)\), \(2+t\) on \([0,2)\): partial, Cesàro, Hamming and Gauss sums (\(N=5\), \(\alpha=1\)).</p>`,[String.raw`<p>\(f=t+2H(t)\): \(\frac{a_0}2=1\), \(a_n=0\), \(b_n=\frac{2-6(-1)^n}{n\pi}\).</p>`,String.raw`<p>Multiply \(b_n\) by \(Z(\frac n5)\): Cesàro \(1-\frac n5\), Hamming \(0.54+0.46\cos\frac{n\pi}5\), Gauss \(e^{-\pi^2n^2/25}\).</p>`],String.raw`\(1+\sum_{n\le5}Z(\tfrac n5)\frac{2-6(-1)^n}{n\pi}\sin\frac{n\pi t}2\)`)],
 more:"The book's problems here are plotting exercises; the widget above does the square wave case with all three filters.",
-check:[{q:"The Cesàro filter weights the j-th term by",o:["1","1 − |j|/N","e^(−j²)","cos(πj/N)"],a:1,why:""}]}
+check:[{q:"The Cesàro filter weights the j-th term by",o:["1","1 − |j|/N","e^(−j²)","cos(πj/N)"],a:1,why:"Averaging S₀…S_{N−1} counts the j-th term in N−|j| of the N sums."},
+{q:"The Cesàro sum avoids the Gibbs overshoot because…",o:["its kernel is nonnegative", "it uses more terms", "it drops the constant term", "it uses sines only"],a:0,why:"A nonnegative kernel averages f."},
+{q:"The Hamming filter is Z(t) =…",o:["0.54 + 0.46 cos πt", "1 − |t|", "e^{−απ²t²}", "cos πt"],a:0,why:""}]}
 }
 });
 })();

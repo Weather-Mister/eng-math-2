@@ -80,7 +80,9 @@ E("Problem 1","",String.raw`<p>\(k=4\), \(L=\pi\), \(F=t\), \(f=x(\pi-x)\).</p>`
 E("Problem 2","",String.raw`<p>\(k=1\), \(L=4\), \(F=x\sin t\), \(f=1\).</p>`,[String.raw`<p>\(B_n=\frac{8(-1)^{n+1}}{n\pi}\sin t\). With \(a=\frac{n^2\pi^2}{16}\): \(\int_0^te^{-a(t-\tau)}\sin\tau\,d\tau=\frac{a\sin t-\cos t+e^{-at}}{1+a^2}\).</p>`,String.raw`<p>\(b_n=\frac{2(1-(-1)^n)}{n\pi}\).</p>`],String.raw`\(u=\sum\Big[\frac{8(-1)^{n+1}}{n\pi}\frac{a\sin t-\cos t+e^{-at}}{1+a^2}+b_ne^{-at}\Big]\sin\frac{n\pi x}4\), \(a=\frac{n^2\pi^2}{16}\)`),
 E("Problem 5","",String.raw`<p>\(k=16\), \(L=3\), \(F=xt\), \(f=K\).</p>`,[String.raw`<p>\(B_n=\frac{6(-1)^{n+1}}{n\pi}t\), rate \(\frac{16n^2\pi^2}9\).</p>`],String.raw`\(u=\sum\frac{27(-1)^{n+1}}{128n^5\pi^5}\big(16n^2\pi^2t-9+9e^{-16n^2\pi^2t/9}\big)\sin\frac{n\pi x}3+\sum\frac{2K(1-(-1)^n)}{n\pi}\sin\frac{n\pi x}3e^{-16n^2\pi^2t/9}\)`)],
 mistakes:[String.raw`Forgetting the unforced part (the response to \(f\)).`,String.raw`Using \(e^{-c\tau}\) instead of \(e^{-c(t-\tau)}\) inside the integral.`],
-check:[{q:String.raw`If \(f=0\), which part of the solution is left?`,o:["Only the forced integral","Only the sine series of f","Nothing","The steady state ψ"],a:0,why:""}]
+check:[{q:String.raw`If \(f=0\), which part of the solution is left?`,o:["Only the forced integral","Only the sine series of f","Nothing","The steady state ψ"],a:0,why:"The unforced sine series is zero when f = 0; only the response to the source remains."},
+{q:"With a source F(x,t), each coefficient Tₙ(t) solves…",o:["a first-order linear ODE", "a second-order ODE", "an algebraic equation", "the heat equation"],a:0,why:"Tₙ′ + (n²π²k/L²)Tₙ = Bₙ(t)."},
+{q:"Bₙ(t) is…",o:["the sine coefficient of F(·,t)", "F(0,t)", "the cosine coefficient of f", "∫F dt"],a:0,why:""}]
 },
 "5.3":{pages:"159–164",
 idea:String.raw`<p>On the whole line there are no ends, only the requirement that \(X\) stays bounded. Every \(\omega\ge0\) works, so the sum over \(n\) becomes an integral over \(\omega\): the Fourier integral.</p>`,
@@ -112,7 +114,9 @@ E("Problem 6","",String.raw`<p>\(f=2\) on \([0,1)\), 4 on \([1,3)\), 7 on \([3,9
 E("Problem 8","",String.raw`<p>\(f=1-x\) on \([-1,0]\), \(1+x\) on \([1,2]\), 0 elsewhere.</p>`,[],String.raw`\(a_\omega=\frac{3\omega\sin2\omega+\cos2\omega-1}{\pi\omega^2}\), \(b_\omega=\frac{\omega(4\cos\omega-3\cos2\omega-1)-2\sin\omega+\sin2\omega}{\pi\omega^2}\)`),
 E("Problem 9","",String.raw`<p>Derive \(\int_{-\infty}^\infty e^{-\zeta^2}\cos\frac{\alpha\zeta}\beta d\zeta=\sqrt\pi e^{-\alpha^2/4\beta^2}\).</p>`,[String.raw`<p>Let \(F(x)=\int_0^\infty e^{-\zeta^2}\cos x\zeta\,d\zeta\). Differentiate under the integral and integrate by parts: \(F'=-\int\zeta e^{-\zeta^2}\sin x\zeta=-\frac x2F\).</p>`,String.raw`<p>So \(F=F(0)e^{-x^2/4}\), \(F(0)=\frac{\sqrt\pi}2\). Double for \((-\infty,\infty)\) and put \(x=\alpha/\beta\).</p>`],String.raw`\(\sqrt\pi\,e^{-\alpha^2/4\beta^2}\)`)],
 mistakes:[String.raw`Using \(\frac2\pi\) for a function that is neither even nor odd: then use \(\frac1\pi\int_{-\infty}^\infty\) for both.`],
-check:[{q:"Width of the heat kernel at time t grows like…",o:["t","√(kt)","kt²","e^{kt}"],a:1,why:""}]
+check:[{q:"Width of the heat kernel at time t grows like…",o:["t","√(kt)","kt²","e^{kt}"],a:1,why:"The kernel e^{−x²/4kt} has spread 2√(kt)."},
+{q:"On the whole line the separation constant can be…",o:["any ω² ≥ 0", "only n²π²/L²", "only 0", "negative"],a:0,why:"Bounded X needs ω real."},
+{q:"u(x,t) at a fixed x for large t, for integrable f, tends to…",o:["0", "f(x)", "∫f", "∞"],a:0,why:"The kernel spreads and flattens."}]
 },
 "5.4":{pages:"164–170",
 idea:String.raw`<p>On \(x\ge0\) the end condition picks the half of the Fourier integral you need: \(u(0,t)=0\) keeps sines, \(u_x(0,t)=0\) keeps cosines. It is the integral version of choosing a sine or cosine series.</p>`,
@@ -138,7 +142,9 @@ E("Problem 6","",String.raw`<p>\(u_t=u_{xx}\), \(u_x(0,t)=0\), \(f=x^2\) on \([0
 E("Problem 7","",String.raw`<p>\(u_x(0,t)=0\), \(f=4\) on \([5,9]\), 0 elsewhere.</p>`,[],String.raw`\(a_\omega=\frac{8(\sin9\omega-\sin5\omega)}{\pi\omega}\)`),
 E("Problem 8","",String.raw`<p>\(u_x(0,t)=0\), \(f=e^{-x}\sin x\).</p>`,[],String.raw`\(a_\omega=\frac{2(2-\omega^2)}{\pi(4+\omega^4)}\)`)],
 mistakes:[String.raw`Using the sine integral with an insulated end (it forces \(u=0\), not \(u_x=0\)).`],
-check:[{q:String.raw`End condition \(u_x(0,t)=0\) on \(x\ge0\) calls for…`,o:["sine integral","cosine integral","full Fourier integral","Laplace transform only"],a:1,why:""}]
+check:[{q:String.raw`End condition \(u_x(0,t)=0\) on \(x\ge0\) calls for…`,o:["sine integral","cosine integral","full Fourier integral","Laplace transform only"],a:1,why:"The cosine rule needs u_x(0,t), which is given; the sine rule needs u(0,t), which is not."},
+{q:"End held at 0 on x ≥ 0: the solution uses…",o:["sin ωx", "cos ωx", "e^{−ωx}", "both sin and cos"],a:0,why:""},
+{q:"bω in the sine-integral solution is…",o:["(2/π)∫₀^∞ f sin ωξ dξ", "(1/π)∫ f cos ωξ dξ", "∫ f dξ", "f(ω)"],a:0,why:""}]
 },
 "5.5":{pages:"170–173",
 idea:String.raw`<p>On a rectangle, separate three ways: \(u=X(x)Y(y)T(t)\). You get a sine series in \(x\), another in \(y\), and the time factor decays at the sum of the two rates. The initial data needs a double sine series.</p>`,
@@ -157,7 +163,9 @@ E("Problem 1","",String.raw`<p>\(k=1\), \(f=x(L-x)y^2(K-y)\).</p>`,[String.raw`<
 E("Problem 2","",String.raw`<p>\(k=4\), \(L=2\), \(K=3\), \(f=x^2(2-x)\sin(y)(3-y)\).</p>`,[String.raw`<p>\(x\)-part: \(\int_0^2\xi^2(2-\xi)\sin\frac{n\pi\xi}2d\xi=-\frac{32(1+2(-1)^n)}{n^3\pi^3}\).</p>`,String.raw`<p>\(y\)-part: \(\frac23\int_0^3\sin\eta\,(3-\eta)\sin\frac{m\pi\eta}3d\eta=\frac{36\pi m(1-(-1)^m\cos3)}{(\pi^2m^2-9)^2}\).</p>`],String.raw`\(c_{nm}=-\frac{32(1+2(-1)^n)}{n^3\pi^3}\cdot\frac{36\pi m(1-(-1)^m\cos3)}{(\pi^2m^2-9)^2}\), decay \(e^{-4\pi^2(n^2/4+m^2/9)t}\)`),
 E("Problem 3","",String.raw`<p>\(k=1\), \(L=K=\pi\), \(f=\sin x\cdot y\cos\frac y2\).</p>`,[String.raw`<p>\(x\)-part: only \(n=1\), coefficient 1.</p>`,String.raw`<p>\(y\)-part: \(\frac2\pi\int_0^\pi\eta\cos\frac\eta2\sin m\eta\,d\eta=\frac{32(-1)^{m+1}m}{\pi(4m^2-1)^2}\).</p>`],String.raw`\(u=\sin x\sum_m\frac{32(-1)^{m+1}m}{\pi(4m^2-1)^2}\sin(my)e^{-(1+m^2)t}\)`)],
 mistakes:[String.raw`Using \(\frac2L\) instead of \(\frac4{LK}\) for the double coefficient.`],
-check:[{q:"Slowest-decaying mode on a square of side π?",o:["n=m=1","n=1, m=2","n=m=2","all equal"],a:0,why:String.raw`Rate \(n^2+m^2\) is smallest at (1,1).`}]}
+check:[{q:"Slowest-decaying mode on a square of side π?",o:["n=m=1","n=1, m=2","n=m=2","all equal"],a:0,why:String.raw`Rate \(n^2+m^2\) is smallest at (1,1).`},
+{q:"The (n,m) mode on an L×K plate decays at rate…",o:["kπ²(n²/L²+m²/K²)", "kπ²nm", "k(n+m)", "kπ(n/L+m/K)"],a:0,why:""},
+{q:"For f = g(x)h(y), c_nm is…",o:["product of the two sine coefficients", "sum of them", "g(0)h(0)", "always 0"],a:0,why:"The double integral factors."}]}
 }
 });
 })();

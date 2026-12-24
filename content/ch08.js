@@ -173,7 +173,9 @@ E("Problem 6","",String.raw`<p>Cylinder, \(k=2\), \(R=1\), \(f=1-r^2\).</p>`,[St
 E("Problem 7","",String.raw`<p>Cylinder, \(k=2\), \(R=1\), \(f=r\cos\frac{3\pi r}2\).</p>`,[],String.raw`\(a_n=\frac2{J_1(j_n)^2}\int_0^1\xi^2\cos\frac{3\pi\xi}2J_0(j_n\xi)d\xi\): \(a_1\approx-0.508\), \(a_2\approx1.061\)`),
 E("Problem 8","",String.raw`<p>Cylinder, \(k=2\), \(R=1\), \(f=2r^3-r-1\).</p>`,[],String.raw`\(a_1\approx-1.760\), \(a_2\approx0.738\), \(a_3\approx-0.139\)`)],
 mistakes:[String.raw`Using the zeros of \(J_1\) for a radially symmetric drum: the mode shape is \(J_0\), so use zeros of \(J_0\).`,String.raw`Forgetting the factor \(R/(j_nc)\) in \(b_n\) (from differentiating \(\sin\) in time).`],
-check:[{q:"A drum's second mode has how many nodal circles inside the rim?",o:["0","1","2","3"],a:1,why:String.raw`\(J_0(j_2r/R)\) vanishes once inside, at \(r=j_1R/j_2\).`}]}
+check:[{q:"A drum's second mode has how many nodal circles inside the rim?",o:["0","1","2","3"],a:1,why:String.raw`\(J_0(j_2r/R)\) vanishes once inside, at \(r=j_1R/j_2\).`},
+{q:"Frequencies of a radially symmetric drum are…",o:["jₙc/R with jₙ zeros of J₀", "nπc/R", "n c/R", "jₙ²c/R²"],a:0,why:"J₀(ωR/c)=0."},
+{q:"In the infinite cylinder, the slowest-decaying mode decays like…",o:["e^{−k j₁² t/R²}", "e^{−kt}", "e^{−j₁t}", "it does not decay"],a:0,why:"The smallest zero gives the smallest rate."}]}
 }
 });
 })();

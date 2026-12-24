@@ -45,7 +45,9 @@ E("Problem 14","",String.raw`<p>\(y_{tt}=4y_{xx}+\cos\pi x\), \(0\lt x\lt4\), fi
 E("Problem 15","",String.raw`<p>Beam: \(a^4y_{xxxx}+y_{tt}=0\) on \(0\lt x\lt\pi\), supported ends \(y=y_{xx}=0\) at \(0,\pi\).</p>`,[String.raw`<p>\(y=XT\): \(\frac{X''''}X=-\frac{T''}{a^4T}=\lambda\).</p>`,String.raw`<p>\(X''''=\lambda X\) with \(X=X''=0\) at both ends gives \(X=\sin nx\), \(\lambda=n^4\). Then \(T''+a^4n^4T=0\).</p>`],String.raw`\(y=\sum\big[A_n\cos(a^2n^2t)+B_n\sin(a^2n^2t)\big]\sin nx\)`),
 E("Problem 16","",String.raw`<p>Telegraph equation \(y_{tt}+Ay_t+By=c^2y_{xx}\), fixed ends, \(y(x,0)=f\), \(y_t(x,0)=0\), with \(A^2L^2\lt4(BL^2+c^2\pi^2)\).</p>`,[String.raw`<p>\(X=\sin\frac{n\pi x}L\); \(T_n''+AT_n'+\big(B+\frac{c^2n^2\pi^2}{L^2}\big)T_n=0\).</p>`,String.raw`<p>The condition makes every mode underdamped: \(\omega_n=\sqrt{B+\frac{c^2n^2\pi^2}{L^2}-\frac{A^2}4}\) is real.</p>`],String.raw`\(y=e^{-At/2}\sum b_n\Big(\cos\omega_nt+\frac A{2\omega_n}\sin\omega_nt\Big)\sin\frac{n\pi x}L\), \(b_n\) the sine coefficients of \(f\)`)],
 mistakes:[String.raw`Forgetting to divide \(b_n\) by \(\frac{n\pi c}L\).`,String.raw`With a forcing term, expanding \(f\) instead of \(f-\psi\).`],
-check:[{q:"Doubling c does what to the motion?",o:["Doubles every frequency","Changes the mode shapes","Halves the amplitude","Nothing"],a:0,why:"Frequencies are nπc/L."}]
+check:[{q:"Doubling c does what to the motion?",o:["Doubles every frequency","Changes the mode shapes","Halves the amplitude","Nothing"],a:0,why:"Frequencies are nπc/L."},
+{q:"bₙ for a string is the sine coefficient of g divided by…",o:["nπc/L", "L", "c", "n"],a:0,why:"Differentiating sin(nπct/L) brings out nπc/L."},
+{q:"A forced string y_tt = c²y_xx + F(x) vibrates about…",o:["the curve ψ with c²ψ″ = −F", "y = 0", "F itself", "the line y = x"],a:0,why:""}]
 },
 "6.2":{pages:"186–193",
 idea:String.raw`<p>On an infinite or half-infinite string, every \(\omega\gt0\) is allowed, so the sum becomes an integral. Fit \(f\) with the Fourier (or sine) integral, and \(g\) with the same integral divided by \(\omega c\).</p>`,
@@ -75,7 +77,9 @@ E("Problem 10","Half-line",String.raw`<p>Half-line, \(y(0,t)=0\), \(c=3\), \(g=0
 E("Problem 11","Half-line",String.raw`<p>Half-line, \(c=3\), \(f=0\), \(g=2\) on \((4,11]\), 0 elsewhere.</p>`,[],String.raw`\(y=\int_0^\infty\frac{4(\cos4\omega-\cos11\omega)}{3\pi\omega^2}\sin3\omega t\sin\omega x\,d\omega\)`),
 E("Problem 13","Half-line",String.raw`<p>Half-line, \(c=6\), \(f=-2e^{-x}\), \(g=0\).</p>`,[],String.raw`\(y=-\frac4\pi\int_0^\infty\frac\omega{1+\omega^2}\cos6\omega t\sin\omega x\,d\omega\)`)],
 mistakes:[String.raw`Forgetting the \(\frac1{\omega c}\) on the velocity coefficients.`],
-check:[{q:"Fixed end at x = 0 on a half-line calls for…",o:["cosine integral","sine integral","full Fourier integral","a Fourier series"],a:1,why:""}]
+check:[{q:"Fixed end at x = 0 on a half-line calls for…",o:["cosine integral","sine integral","full Fourier integral","a Fourier series"],a:1,why:"The cosine rule needs u_x(0,t), which is given; the sine rule needs u(0,t), which is not."},
+{q:"For the velocity term on the whole line, the coefficients get divided by…",o:["ωc", "ω", "c", "π"],a:0,why:""},
+{q:"A half-line with a fixed end uses…",o:["sin ωx", "cos ωx", "e^{iωx}", "Bessel functions"],a:0,why:""}]
 },
 "6.3":{pages:"194–203",
 idea:String.raw`<p>On the whole line every solution is a right-moving wave plus a left-moving wave, \(F(x-ct)+G(x+ct)\). Fitting \(f\) and \(g\) gives d'Alembert's formula, no series needed.</p>`,
@@ -112,7 +116,9 @@ E("Problem 13","Waves separating",String.raw`<p>\(c=1\), \(g=0\), \(f=1-|x|\) on
 E("Problem 19","Stability",String.raw`<p>If \(\tilde f=f+\epsilon_1\) and \(\tilde g=g+\epsilon_2\), bound \(|y-\tilde y|\).</p>`,[String.raw`<p>The difference solves the problem with data \(\epsilon_1,\epsilon_2\): \(\frac12(\epsilon_1+\epsilon_1)+\frac1{2c}\int_{x-ct}^{x+ct}\epsilon_2=\epsilon_1+\epsilon_2t\).</p>`],String.raw`\(|y-\tilde y|\le|\epsilon_1|+|\epsilon_2|t\)`),
 E("Problem 20","Half-line by odd extension",String.raw`<p>\(y(0,t)=0\) on \(x\gt0\). Use odd extensions of \(f,g\) in d'Alembert.</p>`,[String.raw`<p>For \(x\ge ct\) the interval \([x-ct,x+ct]\) is in \(x\ge0\): ordinary formula.</p>`,String.raw`<p>For \(x\lt ct\): \(f_o(x-ct)=-f(ct-x)\), and the part of \(\int g_o\) over \([x-ct,ct-x]\) cancels.</p>`],String.raw`\(y=\frac12[f(x+ct)-f(ct-x)]+\frac1{2c}\int_{ct-x}^{x+ct}g\) for \(x\lt ct\); the reflected pulse comes back inverted`)],
 mistakes:[String.raw`Writing \(\frac1c\) instead of \(\frac1{2c}\) in front of the integral.`,String.raw`Forgetting that the \(f\) part has a \(\frac12\) on each term.`],
-check:[{q:"y(x₀, t₀) depends on initial data on…",o:["the whole line","[x₀−ct₀, x₀+ct₀]","[0, x₀]","only x₀"],a:1,why:""}]
+check:[{q:"y(x₀, t₀) depends on initial data on…",o:["the whole line","[x₀−ct₀, x₀+ct₀]","[0, x₀]","only x₀"],a:1,why:"Only the two characteristics through (x₀,t₀) reach t = 0, at x₀ ∓ ct₀."},
+{q:"Released from rest, f splits into…",o:["two half-height copies moving apart at speed c", "one copy moving right", "a standing wave", "nothing"],a:0,why:""},
+{q:"A pulse hitting a fixed end comes back…",o:["upside down", "the same way up", "twice as tall", "not at all"],a:0,why:"Odd extension."}]
 },
 "6.4":{pages:"203–207",
 idea:String.raw`<p>A forcing term \(K(x,t)\) on the whole line adds the integral of \(K\) over the characteristic triangle below the point \((x,t)\), divided by \(2c\). Green's theorem on that triangle gives the formula.</p>`,
@@ -130,7 +136,9 @@ E("Problem 2","",String.raw`<p>\(c=2\), \(f=\sin x\), \(g=2x\), \(K=2xt\).</p>`,
 E("Problem 3","",String.raw`<p>\(c=8\), \(f=x^2-x\), \(g=\cos2x\), \(K=xt^2\).</p>`,[],String.raw`\(y=x^2-x+64t^2+\frac1{16}\cos2x\sin16t+\frac{xt^4}{12}\)`),
 E("Problem 6","",String.raw`<p>\(c=7\), \(f=1+x\), \(g=0\), \(K=x-\cos t\).</p>`,[String.raw`<p>Source: \(\frac{xt^2}2+\cos t-1\).</p>`],String.raw`\(y=x+\cos t+\frac{xt^2}2\)`)],
 mistakes:[String.raw`Using \(\int_0^t\int_{x-ct}^{x+ct}\) (a rectangle) instead of the shrinking triangle.`],
-check:[{q:String.raw`Region of the source integral for \(y(x,t)\)?`,o:["A rectangle","The characteristic triangle below (x,t)","The whole half-plane","The line t = 0"],a:1,why:""}]
+check:[{q:String.raw`Region of the source integral for \(y(x,t)\)?`,o:["A rectangle","The characteristic triangle below (x,t)","The whole half-plane","The line t = 0"],a:1,why:"The formula comes from Green's theorem on the characteristic triangle with apex (x,t)."},
+{q:"For y_tt = 4y_xx + K, the factor in front of the source integral is…",o:["1/4", "1/2", "1", "2"],a:0,why:"1/(2c) with c = 2."},
+{q:"If f = g = 0, y equals…",o:["only the source term", "0", "f(x−ct)", "d'Alembert's sum"],a:0,why:""}]
 },
 "6.5":{pages:"207–210",
 idea:String.raw`<p>A rectangular membrane separates into \(X(x)Y(y)T(t)\) like the 2D heat problem, but \(T\) oscillates. The frequencies \(c\pi\sqrt{n^2/L^2+m^2/K^2}\) are not multiples of one base frequency.</p>`,
@@ -151,7 +159,9 @@ E("Problem 1","",String.raw`<p>\(c=1\), \(L=K=2\pi\), \(f=x^2y\), \(g=0\).</p>`,
 E("Problem 5","",String.raw`<p>\(c=3\), \(L=K=\pi\), \(f=0\), \(g=xy\).</p>`,[String.raw`<p>\(\frac4{\pi^2}\iint xy\sin nx\sin my=\frac{4(-1)^{n+m}}{nm}\). \(\omega=3\sqrt{n^2+m^2}\).</p>`],String.raw`\(z=\sum\frac{4(-1)^{n+m}}{3nm\sqrt{n^2+m^2}}\sin(3\sqrt{n^2+m^2}\,t)\sin nx\sin my\)`),
 E("Problem 6","",String.raw`<p>\(c=2\), \(L=K=2\pi\), \(f=0\), \(g=1\).</p>`,[String.raw`<p>\(\frac{4}{4\pi^2}\iint\sin\frac{n\xi}2\sin\frac{m\eta}2=\frac{16}{\pi^2nm}\) for \(n,m\) both odd. \(\omega=\sqrt{n^2+m^2}\).</p>`],String.raw`\(z=\sum_{n,m\text{ odd}}\frac{16}{\pi^2nm\sqrt{n^2+m^2}}\sin(\sqrt{n^2+m^2}\,t)\sin\frac{nx}2\sin\frac{my}2\)`)],
 mistakes:[String.raw`Dividing \(b_{nm}\) by \(n\pi c/L\) (the 1D frequency) instead of \(\omega_{nm}\).`],
-check:[{q:"On a square membrane, modes (1,2) and (2,1) have…",o:["the same frequency","frequencies in ratio 2:1","no motion","different shapes and frequencies"],a:0,why:"ω depends on n²+m²."}]}
+check:[{q:"On a square membrane, modes (1,2) and (2,1) have…",o:["the same frequency","frequencies in ratio 2:1","no motion","different shapes and frequencies"],a:0,why:"ω depends on n²+m²."},
+{q:"Frequency of the (n,m) mode on an L×K membrane is…",o:["cπ√(n²/L²+m²/K²)", "cπ(n+m)", "nπc/L", "cπnm"],a:0,why:""},
+{q:"b_nm equals the double sine coefficient of g divided by…",o:["ω_nm", "nπc/L", "LK", "4"],a:0,why:""}]}
 }
 });
 })();

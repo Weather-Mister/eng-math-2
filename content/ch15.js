@@ -442,7 +442,9 @@ String.raw`<p>\(\mathbf F=-y\mathbf i+x\mathbf j\) satisfies \(\mathbf F\cdot(x\
 String.raw`\(\mathbf F=-y\mathbf i+x\mathbf j\) (any nonzero multiple \(\psi(x,y)(-y\mathbf i+x\mathbf j)\) also works).`)],
 more:"Also try Problems 2 and 5.",
 mistakes:[String.raw`Dividing by a component that is zero. If \(h=0\), then \(z\) is constant on each streamline.`,String.raw`Forgetting that the family has two constants in 3D. Two relations are needed to pin down a curve.`],
-check:[{q:String.raw`The streamlines of \(\mathbf F=x\mathbf i+y\mathbf j\) are`,o:["circles","rays from the origin","parabolas","hyperbolas"],a:1,why:String.raw`\(dx/x=dy/y\Rightarrow y=cx\): straight lines through the origin.`}]}
+check:[{q:String.raw`The streamlines of \(\mathbf F=x\mathbf i+y\mathbf j\) are`,o:["circles","rays from the origin","parabolas","hyperbolas"],a:1,why:String.raw`\(dx/x=dy/y\Rightarrow y=cx\): straight lines through the origin.`},
+{q:"Streamlines of F are curves whose tangent is…",o:["parallel to F", "perpendicular to F", "parallel to ∇·F", "along curl F"],a:0,why:"A streamline follows the flow, so its tangent points along F."},
+{q:"For F = −y i + x j, the streamlines are…",o:["circles about the origin", "rays from the origin", "parabolas", "straight lines y = x + c"],a:0,why:"dx/(−y) = dy/x gives x dx + y dy = 0, so x² + y² = c."}]}
 }
 });
 })();

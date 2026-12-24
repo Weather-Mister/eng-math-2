@@ -21,7 +21,11 @@ body:String.raw`
 \[\frac{(w_1-w)(w_3-w_2)}{(w_1-w_2)(w_3-w)}=\frac{(z_1-z)(z_3-z_2)}{(z_1-z_2)(z_3-z)}\]
 and solve for \(w\). If some \(w_j=\infty\), drop the two factors containing it.</li>
 <li>Interior goes to interior: check one interior point to see which side of the image circle you land on.</li></ul></div>
-<p>Inversion example (23.7): \(w=1/z\) sends the line \(\operatorname{Re}z=a\ne0\) to the circle \(\big|w-\frac1{2a}\big|=\frac1{2|a|}\), which passes through 0.</p>`,
+<p>Inversion example (23.7): \(w=1/z\) sends the line \(\operatorname{Re}z=a\ne0\) to the circle \(\big|w-\frac1{2a}\big|=\frac1{2|a|}\), which passes through 0.</p>
+<h3>The Riemann sphere (23.1.2)</h3>
+<p>Put a sphere of radius 1 on the plane, touching at 0, with north pole \(N=(0,0,2)\). The line from \(N\) through a point \(z\) of the plane meets the sphere once: that is stereographic projection. Every \(z\) gets one point of the sphere, and \(N\) itself is the point at infinity. Large \(|z|\) means near \(N\).</p>
+<p>This is why "a line is a circle through \(\infty\)": lines in the plane become circles through \(N\) on the sphere. It also makes \(T(-d/c)=\infty\) and \(T(\infty)=a/c\) honest values, so a bilinear map is a one-to-one map of the whole sphere onto itself.</p>
+<div class="thm"><span class="lab">Theorem 23.4, sending a point to \(\infty\)</span><p>For distinct \(z_1,z_2,z_3\) and distinct \(w_1,w_2\), there is a bilinear \(T\) with \(T(z_1)=w_1\), \(T(z_2)=w_2\), \(T(z_3)=\infty\): solve \((w_1-w)(z_1-z_2)(z_3-z)=(z_1-z)(z_3-z_2)(w_1-w_2)\) for \(w\). In practice, put \((z-z_3)\) in the denominator.</p></div>`,
 formulas:[["Bilinear","\\(T(z)=\\frac{az+b}{cz+d},\\ ad-bc\\ne0\\)"],["Three-point","\\(\\frac{(w_1-w)(w_3-w_2)}{(w_1-w_2)(w_3-w)}=\\frac{(z_1-z)(z_3-z_2)}{(z_1-z_2)(z_3-z)}\\)"],["Conformal","\\(f'(z_0)\\ne0\\)"]],
 examples:[
 E("Example 23.7","Inversion of a line",String.raw`<p>Image of \(\operatorname{Re}z=a\) (\(a\ne0\)) under \(w=1/z\).</p>`,
@@ -42,7 +46,9 @@ E("Problem 20","",String.raw`<p>\(-5+2i\to1,\ 3i\to0,\ -1\to\infty\).</p>`,[Stri
 E("Problem 21","",String.raw`<p>\(6+i\to2-i,\ i\to3i,\ 4\to-i\).</p>`,[],String.raw`\(w=\frac{(3+22i)z+4-75i}{(2+3i)z-21+4i}\)`)],
 more:"Problems 1 to 3 ask for images of rectangles under \\(e^z,\\cos z,4\\sin z\\): find the image of each edge. The widget above shows several of these maps.",
 mistakes:[String.raw`Forgetting that a bilinear map can turn the inside of a circle into the outside. Test one interior point.`],
-check:[{q:String.raw`Under \(w=1/z\), the line \(\operatorname{Re}z=1\) maps to`,o:["a line","a circle through 0","a circle not through 0","a ray"],a:1,why:"The line doesn't pass through 0, which maps to ∞, so the image is a circle; ∞ on the line maps to 0."}]
+check:[{q:String.raw`Under \(w=1/z\), the line \(\operatorname{Re}z=1\) maps to`,o:["a line","a circle through 0","a circle not through 0","a ray"],a:1,why:"The line doesn't pass through 0, which maps to ∞, so the image is a circle; ∞ on the line maps to 0."},
+{q:"A bilinear map sends circles and lines to…",o:["circles and lines", "only circles", "only lines", "parabolas"],a:0,why:"Theorem 23.2."},
+{q:"w = 1/z sends a line through 0 to…",o:["a line through 0", "a circle through 0", "a circle not through 0", "a point"],a:0,why:"Lines through 0 pass through the point sent to ∞."}]
 },
 "23.2":{pages:"749–764",
 idea:String.raw`<p>To map one region onto another, map boundary to boundary and check one interior point. Disks and half-planes go to each other by bilinear maps; wedges open or close with powers \(z^\alpha\); strips come from \(\log\).</p>`,
@@ -74,7 +80,9 @@ E("Problem 5","",String.raw`<p>\(\operatorname{Re}z\lt0\) onto \(|w|\lt4\).</p>`
 E("Problem 6","",String.raw`<p>\(\operatorname{Im}z\gt-4\) onto \(|w-i|\gt2\).</p>`,[String.raw`<p>Above the line \(y=-4\), points are closer to \(-3i\) than to \(-5i\): \(\big|\frac{z+5i}{z+3i}\big|\gt1\).</p>`],String.raw`\(w=i+\frac{2(z+5i)}{z+3i}\)`),
 E("Problem 7","",String.raw`<p>Upper half-plane onto the wedge \(0\lt\arg w\lt\pi/3\).</p>`,[String.raw`<p>Divide angles by 3.</p>`],String.raw`\(w=z^{1/3}\) (principal branch)`)],
 mistakes:[String.raw`Choosing boundary points in the wrong orientation, which sends the region to the outside of the target.`],
-check:[{q:String.raw`\(w=\frac{z-i}{z+i}\) sends the upper half plane to`,o:["|w| < 1","|w| > 1","Re w > 0","Im w > 0"],a:0,why:String.raw`Points above the real axis are closer to \(i\) than to \(-i\).`}]}
+check:[{q:String.raw`\(w=\frac{z-i}{z+i}\) sends the upper half plane to`,o:["|w| < 1","|w| > 1","Re w > 0","Im w > 0"],a:0,why:String.raw`Points above the real axis are closer to \(i\) than to \(-i\).`},
+{q:"The Riemann mapping theorem guarantees a conformal map from a simply connected domain (not the whole plane) onto…",o:["the unit disk", "any rectangle", "a half-line", "a single point"],a:0,why:"That is its statement."},
+{q:"w = (z−i)/(z+i) sends the upper half-plane onto…",o:["the unit disk", "the lower half-plane", "the right half-plane", "a strip"],a:0,why:"Points of the upper half-plane are closer to i than to −i."}]}
 }
 });
 })();

@@ -25,7 +25,7 @@ function loadChapter(n){
     (waiting[n] = waiting[n] || []).push(() => res(DATA[n]));
     if (requested[n]) return; requested[n] = true;
     const s = document.createElement('script');
-    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798092161';
+    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798092773';
     s.onerror = () => { requested[n] = false; delete waiting[n]; rej(new Error('missing')); };
     document.head.appendChild(s);
   });
@@ -90,7 +90,10 @@ function sectionParts(id){
     parts.push({ title: 'Book problems', kind: 'pr', screens: ps });
   }
   /* Check */
-  const chk = (x.check || []).map((q, i) => ({ type: 'quiz', title: `Check ${i + 1}`, q: q.q, options: q.o, answer: q.a, why: q.why || '' }));
+  const mix = q => { let h = 7; for (const ch of String(q.q)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const idx = q.o.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--){ h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; const j = (h >>> 8) % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return { options: idx.map(i => q.o[i]), answer: idx.indexOf(q.a) }; };
+  const chk = (x.check || []).map((q, i) => { const m = mix(q); return { type: 'quiz', title: `Check ${i + 1}`, q: q.q, options: m.options, answer: m.answer, why: q.why || '' }; });
   if ((x.mistakes || []).length) chk.push({ type: 'teach', title: 'Mistakes to avoid', html: `<div class="warn"><ul class="mistakes">${x.mistakes.map(m => `<li>${m}</li>`).join('')}</ul></div>` });
   if (chk.length) parts.push({ title: 'Check yourself', kind: 'ck', screens: chk });
   return parts;

@@ -25,12 +25,15 @@ E("9.1.3","Initial \\(A\\), end at \\(B\\) then 0",String.raw`<p>\(u(x,0)=A\), \
 [String.raw`<p>\(u(0,t)=B[1-H(t-t_0)]\). \(U=c_2e^{-\sqrt{s/k}x}+\frac As\).</p>`,String.raw`<p>\(c_2=\frac{B-A}s-\frac Bse^{-t_0s}\). Invert with erfc and the shift.</p>`],String.raw`\(u=A+(B-A)\operatorname{erfc}\frac x{2\sqrt{kt}}-B\operatorname{erfc}\frac x{2\sqrt{k(t-t_0)}}H(t-t_0)\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>\(y_{tt}=c^2y_{xx}+K\), zero initial data, \(y(0,t)=f(t)\), bounded.</p>`,[String.raw`<p>\(Y=\big(F(s)-\frac K{s^3}\big)e^{-sx/c}+\frac K{s^3}\).</p>`],String.raw`\(y=\Big[f\big(t-\frac xc\big)-\frac K2\big(t-\frac xc\big)^2\Big]H\big(t-\frac xc\big)+\frac K2t^2\)`),
-E("Problem 3","",String.raw`<p>\(y_{tt}=c^2y_{xx}-At\), zero data, \(y(0,t)=0\).</p>`,[String.raw`<p>Particular \(-\frac A{s^4}\); \(Y=\frac A{s^4}(e^{-sx/c}-1)\).</p>`],String.raw`\(y=\frac A6\big(t-\frac xc\big)^3H\big(t-\frac xc\big)-\frac A6t^3\)`),
-E("Problem 5","",String.raw`<p>\(y_{tt}=c^2y_{xx}-Axt\), zero data, \(y(0,t)=f(t)\).</p>`,[String.raw`<p>Particular \(-\frac{Ax}{s^4}\) (zero at \(x=0\)).</p>`],String.raw`\(y=f\big(t-\frac xc\big)H\big(t-\frac xc\big)-\frac A6xt^3\)`),
+E("Problem 3","",String.raw`<p>\(y_{tt}=c^2y_{xx}-At\), zero initial data, \(y(0,t)=f(t)\), \(y\to0\) as \(x\to\infty\).</p>`,[String.raw`<p>\(Y''-\frac{s^2}{c^2}Y=\frac A{c^2s^2}\): particular \(-\frac A{s^4}\).</p>`,String.raw`<p>\(Y=\big(F(s)+\frac A{s^4}\big)e^{-sx/c}-\frac A{s^4}\). Invert with the shift and \(\mathcal L^{-1}[s^{-4}]=\frac{t^3}6\).</p>`],String.raw`\(y=\Big[f\big(t-\frac xc\big)+\frac A6\big(t-\frac xc\big)^3\Big]H\big(t-\frac xc\big)-\frac A6t^3\)`),
+E("Problem 4","",String.raw`<p>\(y_{tt}=c^2y_{xx}\), zero initial data, \(y(0,t)=f(t)\).</p>`,[String.raw`<p>\(Y=F(s)e^{-sx/c}\).</p>`],String.raw`\(y=f\big(t-\frac xc\big)H\big(t-\frac xc\big)\): the end motion travels down the string at speed \(c\)`),
+E("Problem 5","",String.raw`<p>\(y_{tt}=c^2y_{xx}-Axt\), zero initial data, \(y(0,t)=e^{-t}\).</p>`,[String.raw`<p>Particular \(-\frac{Ax}{s^4}\) (it is zero at \(x=0\)). \(Y=\frac1{s+1}e^{-sx/c}-\frac{Ax}{s^4}\).</p>`],String.raw`\(y=e^{-(t-x/c)}H\big(t-\frac xc\big)-\frac A6xt^3\)`),
 E("Problem 6","",String.raw`<p>\(u_t=ku_{xx}\), \(u(x,0)=0\), \(u(0,t)=t^2\).</p>`,[String.raw`<p>Same as 9.1.2 with \(f=t^2\).</p>`],String.raw`\(u=\int_0^t(t-\tau)^2\frac x{2\sqrt{\pi k}\,\tau^{3/2}}e^{-x^2/4k\tau}d\tau\)`),
 E("Problem 7","",String.raw`<p>\(u_t=ku_{xx}\), \(u(x,0)=e^{-x}\), \(u(0,t)=0\).</p>`,[String.raw`<p>\(U''-\frac skU=-\frac{e^{-x}}k\): particular \(\frac{e^{-x}}{s-k}\).</p>`,String.raw`<p>\(U=\frac1{s-k}\big(e^{-x}-e^{-\sqrt{s/k}x}\big)\).</p>`],String.raw`\(u=e^{kt-x}-e^{kt}*\frac x{2\sqrt{\pi k}t^{3/2}}e^{-x^2/4kt}\)`)],
 mistakes:[String.raw`Forgetting \(-u(x,0)\) in the transform of \(u_t\).`,String.raw`Keeping the \(e^{+\sqrt sx}\) term.`],
-check:[{q:String.raw`\(\mathcal L^{-1}\big[\frac1{s^2}e^{-3s}\big]=\)`,o:["(t−3)H(t−3)","t−3","e^{−3t}t","H(t−3)"],a:0,why:""}]
+check:[{q:String.raw`\(\mathcal L^{-1}\big[\frac1{s^2}e^{-3s}\big]=\)`,o:["(t−3)H(t−3)","t−3","e^{−3t}t","H(t−3)"],a:0,why:"Second shifting theorem: L⁻¹[F(s)e^{−as}] = f(t−a)H(t−a) with f(t) = t."},
+{q:"Transform in t, the wave term y_tt becomes…",o:["s²Y − s y(x,0) − y_t(x,0)", "sY", "Y″", "s²Y only"],a:0,why:""},
+{q:"e^{−sx/c} in Y means the solution contains…",o:["H(t − x/c)", "e^{−x}", "sin(x/c)", "nothing special"],a:0,why:"Shift theorem."}]
 },
 "9.2":{pages:"299–305",
 idea:String.raw`<p>On the whole line, the Fourier transform in \(x\) turns \(\partial_x^2\) into \(-\omega^2\). The heat equation becomes \(\hat u_t=-k\omega^2\hat u\), which is solved by one exponential.</p>`,
@@ -53,9 +56,17 @@ E("Problem 1","",String.raw`<p>Heat, \(f=e^{-4|x|}\).</p>`,[],String.raw`\(u=\fr
 E("Problem 3","",String.raw`<p>Heat, \(f=x\) on \([0,4]\), 0 outside.</p>`,[],String.raw`\(u=\frac1{2\sqrt{\pi kt}}\int_0^4\xi e^{-(x-\xi)^2/4kt}d\xi\)`),
 E("Problem 5","",String.raw`<p>Wave, \(c=12\), \(f=e^{-5|x|}\), \(g=0\).</p>`,[String.raw`<p>\(\hat f=\frac{10}{25+\omega^2}\).</p>`],String.raw`\(y=\frac1\pi\int_0^\infty\frac{10}{25+\omega^2}\cos\omega x\cos12\omega t\,d\omega\)`),
 E("Problem 7","",String.raw`<p>Wave, \(c=4\), \(f=0\), \(g=\sin x\) on \([-\pi,\pi]\).</p>`,[],String.raw`\(y=\int_0^\infty\frac{\sin\pi\omega}{2\pi\omega(1-\omega^2)}\sin\omega x\sin4\omega t\,d\omega\)`),
-E("Problem 11","",String.raw`<p>Half-plane, \(u(x,0)=-1\) on \([-4,0)\), 1 on \([0,4)\), 0 elsewhere.</p>`,[],String.raw`\(u=\frac1\pi\Big[2\arctan\frac xy-\arctan\frac{4+x}y+\arctan\frac{4-x}y\Big]\)`)],
+E("Problem 11","",String.raw`<p>Half-plane, \(u(x,0)=-1\) on \([-4,0)\), 1 on \([0,4)\), 0 elsewhere.</p>`,[],String.raw`\(u=\frac1\pi\Big[2\arctan\frac xy-\arctan\frac{4+x}y+\arctan\frac{4-x}y\Big]\)`),
+E("Problem 2","",String.raw`<p>Heat on the line, \(f=\sin x\) for \(|x|\le\pi\), 0 otherwise.</p>`,[String.raw`<p>\(\hat f(\omega)=\int_{-\pi}^\pi\sin x\,e^{-i\omega x}dx=\frac{2i\sin\pi\omega}{\omega^2-1}\).</p>`],String.raw`\(u=\frac1{2\sqrt{\pi kt}}\int_{-\pi}^\pi\sin\xi\,e^{-(x-\xi)^2/4kt}d\xi=\frac2\pi\int_0^\infty\frac{\sin\pi\omega}{1-\omega^2}\sin\omega x\,e^{-\omega^2kt}d\omega\)`),
+E("Problem 4","",String.raw`<p>Heat, \(f=e^{-x}\) for \(|x|\le1\).</p>`,[],String.raw`\(u=\frac1{2\sqrt{\pi kt}}\int_{-1}^1e^{-\xi}e^{-(x-\xi)^2/4kt}d\xi\)`),
+E("Problem 8","",String.raw`<p>Wave, \(c=1\), \(g=0\), \(f=2-|x|\) on \([-2,2]\).</p>`,[String.raw`<p>\(\hat f=\frac{4\sin^2\omega}{\omega^2}\) and \(\hat y=\hat f\cos\omega t\).</p>`],String.raw`\(y=\frac12[f(x-t)+f(x+t)]=\frac1\pi\int_0^\infty\frac{4\sin^2\omega}{\omega^2}\cos\omega x\cos\omega t\,d\omega\)`),
+E("Problem 9","",String.raw`<p>Wave, \(c=3\), \(f=0\), \(g=e^{-2x}\) for \(x\ge1\).</p>`,[],String.raw`\(y=\int_0^\infty\frac{e^{-2}}{3\pi\omega(4+\omega^2)}\Big[(2\cos\omega-\omega\sin\omega)\cos\omega x+(\omega\cos\omega+2\sin\omega)\sin\omega x\Big]\sin3\omega t\,d\omega\)`),
+E("Problem 10","",String.raw`<p>Wave, \(c=2\), \(f=0\), \(g=1\) on \([0,2]\), \(-1\) on \([-2,0)\).</p>`,[String.raw`<p>d'Alembert is fastest: \(y=\frac14\int_{x-2t}^{x+2t}g\).</p>`],String.raw`\(y=\frac14\big[G(x+2t)-G(x-2t)\big]\) with \(G(w)=\int_0^wg=\min(|w|,2)\)`),
+E("Problem 12","",String.raw`<p>Upper half-plane, \(u(x,0)=x\) on \([0,1]\), 0 elsewhere.</p>`,[String.raw`<p>\(\frac y\pi\int_0^1\frac{\xi\,d\xi}{y^2+(\xi-x)^2}\): write \(\xi=(\xi-x)+x\).</p>`],String.raw`\(u=\frac y{2\pi}\ln\frac{(1-x)^2+y^2}{x^2+y^2}+\frac x\pi\Big[\arctan\frac{1-x}y+\arctan\frac xy\Big]\)`)],
 mistakes:[String.raw`Writing \(e^{-\omega y}\) for all \(\omega\): it blows up for \(\omega\lt0\). Use \(e^{-|\omega|y}\).`],
-check:[{q:String.raw`\(\mathcal F[u_{xx}]=\)`,o:["−ω² û","ω² û","iω û","−iω û"],a:0,why:""}]
+check:[{q:String.raw`\(\mathcal F[u_{xx}]=\)`,o:["−ω² û","ω² û","iω û","−iω û"],a:0,why:"Each x-derivative brings a factor iω, and (iω)² = −ω²."},
+{q:"Fourier transform of the heat equation in x gives û(ω,t) =…",o:["f̂ e^{−kω²t}", "f̂ e^{kω²t}", "f̂ cos ωt", "f̂/(1+ω²)"],a:0,why:""},
+{q:"In the half-plane, û(ω,y) = f̂ e^{…}",o:["−|ω|y", "−ωy", "ωy", "−ω²y"],a:0,why:"Bounded for both signs of ω."}]
 },
 "9.3":{pages:"305–309",
 idea:String.raw`<p>On \(x\ge0\), use the sine transform when \(u(0,t)\) is given and the cosine transform when \(u_x(0,t)\) is given. The operational rule needs exactly that end value.</p>`,
@@ -77,7 +88,9 @@ E("Problem 4","",String.raw`<p>\(c=6\), \(f=-2e^{-x}\), \(g=0\).</p>`,[],String.
 E("Problem 6","",String.raw`<p>\(u_t=u_{xx}-tu\), \(u(0,t)=0\), \(u(x,0)=xe^{-x}\).</p>`,[String.raw`<p>Sine transform: \(\hat u'=-(\omega^2+t)\hat u\), so \(\hat u=\hat f_Se^{-\omega^2t-t^2/2}\), \(\hat f_S=\frac{2\omega}{(1+\omega^2)^2}\).</p>`],String.raw`\(u=\frac2\pi e^{-t^2/2}\int_0^\infty\frac{2\omega}{(1+\omega^2)^2}e^{-\omega^2t}\sin\omega x\,d\omega\)`),
 E("Problem 7","",String.raw`<p>\(u_t=u_{xx}-u\), \(u(x,0)=0\), \(u_x(0,t)=f(t)\).</p>`,[String.raw`<p>Cosine transform: \(\hat u'=-(1+\omega^2)\hat u-f(t)\), \(\hat u(0)=0\).</p>`],String.raw`\(u=-\frac2\pi\int_0^\infty\Big[f(t)*e^{-(1+\omega^2)t}\Big]\cos\omega x\,d\omega\)`)],
 mistakes:[String.raw`Choosing the cosine transform when \(u(0,t)\) is given: its rule needs \(u_x(0,t)\), which you don't have.`],
-check:[{q:String.raw`Given \(u_x(0,t)\) on a half-line. Use…`,o:["sine transform","cosine transform","Laplace in x","full Fourier transform"],a:1,why:""}]}
+check:[{q:String.raw`Given \(u_x(0,t)\) on a half-line. Use…`,o:["sine transform","cosine transform","Laplace in x","full Fourier transform"],a:1,why:"The cosine rule contains f′(0), which is exactly the given data."},
+{q:"F_S[f″] equals…",o:["−ω²f̂_S + ωf(0)", "−ω²f̂_S − f′(0)", "ω²f̂_S", "iωf̂"],a:0,why:""},
+{q:"For u_t = u_xx − tu, the sine transform gives…",o:["û′ = −(ω² + t)û", "û′ = −ω²û", "û″ = −ω²û", "û = 0"],a:0,why:""}]}
 }
 });
 })();

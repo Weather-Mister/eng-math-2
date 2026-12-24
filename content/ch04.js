@@ -52,7 +52,9 @@ E("Problem 9","",String.raw`<p>\((e^{2x}y')'+\lambda e^{2x}y=0\); \(y(0)=y(\pi)=
 E("Problem 10","",String.raw`<p>\((e^{-6x}y')'+(1+\lambda)e^{-6x}y=0\); \(y(0)=y(8)=0\).</p>`,[String.raw`<p>\(y''-6y'+(1+\lambda)y=0\). \(y=e^{3x}u\): \(u''+(\lambda-8)u=0\), \(u(0)=u(8)=0\).</p>`],String.raw`\(\lambda_n=8+\frac{n^2\pi^2}{64}\), \(\varphi_n=e^{3x}\sin\frac{n\pi x}8\)`),
 E("Problem 11","",String.raw`<p>Why can't \(1-\frac1n\) be the eigenvalues of a regular or periodic problem?</p>`,[String.raw`<p>Theorem 4.1 says the eigenvalues tend to \(\infty\). These tend to 1.</p>`],"They are bounded, but the eigenvalues must go to infinity.")],
 mistakes:[String.raw`Skipping \(\lambda=0\). For insulated or periodic ends it is an eigenvalue (constant eigenfunction).`,String.raw`Writing the eigenvalue as \(k\) instead of \(k^2\).`,String.raw`Using \(e^{kx}\) for \(\lambda\lt0\) and getting lost in algebra: \(\cosh\) and \(\sinh\) make the boundary conditions easy.`],
-check:[{q:String.raw`Eigenfunctions of \(y''+\lambda y=0\), \(y(0)=0\), \(y'(\pi)=0\):`,o:["sin nx","cos nx","sin((2n−1)x/2)","cos((2n−1)x/2)"],a:2,why:"cos(kπ) = 0 needs kπ = (2n−1)π/2."}]
+check:[{q:String.raw`Eigenfunctions of \(y''+\lambda y=0\), \(y(0)=0\), \(y'(\pi)=0\):`,o:["sin nx","cos nx","sin((2n−1)x/2)","cos((2n−1)x/2)"],a:2,why:"cos(kπ) = 0 needs kπ = (2n−1)π/2."},
+{q:"Eigenvalues of y″+λy=0, y′(0)=y′(L)=0 include…",o:["0", "no zero eigenvalue", "only negative values", "only λ = 1"],a:0,why:"Constants satisfy both conditions."},
+{q:"For y″+2αy′+(β+λ)y=0, the substitution y = e^{−αx}u gives…",o:["u″+(λ+β−α²)u=0", "u″+λu=0", "u″−αu=0", "u′=0"],a:0,why:""}]
 },
 "4.2":{pages:"115–125",
 idea:String.raw`<p>Eigenfunctions of one Sturm–Liouville problem are orthogonal with respect to the weight \(p(x)\). So, like Fourier coefficients, the coefficient of \(\varphi_n\) in an expansion of \(f\) is "multiply by \(p\varphi_n\), integrate, divide by the norm".</p>`,
@@ -130,7 +132,7 @@ E("Problem 24","",String.raw`<p>\(f=x^2\) on \([0,2]\).</p>`,[],String.raw`Cosin
 E("Problem 25","",String.raw`<p>\(f=e^{-x}\) on \([0,1]\).</p>`,[],String.raw`Cosine: \(1-e^{-1}+\sum\frac{2(1-(-1)^ne^{-1})}{1+n^2\pi^2}\cos n\pi x\). Sine: \(\sum\frac{2n\pi(1-(-1)^ne^{-1})}{1+n^2\pi^2}\sin n\pi x\)`),
 E("Problem 30","",String.raw`<p>Sum \(\sum_{n\ge1}\frac{(-1)^n}{4n^2-1}\) using the cosine series of \(\sin x\) on \([0,\pi]\).</p>`,[String.raw`<p>\(a_0=\frac4\pi\), odd \(a_n=0\), \(a_{2n}=-\frac{4}{\pi(4n^2-1)}\): \(\sin x=\frac2\pi-\frac4\pi\sum\frac{\cos2nx}{4n^2-1}\).</p>`,String.raw`<p>Put \(x=\frac\pi2\): \(\cos n\pi=(-1)^n\), so \(1=\frac2\pi-\frac4\pi\sum\frac{(-1)^n}{4n^2-1}\).</p>`],String.raw`\(\sum\frac{(-1)^n}{4n^2-1}=\frac12-\frac\pi4\)`)],
 mistakes:[String.raw`Saying the series equals \(f(\pm L)\) at the ends. It equals the average of the two end values.`,String.raw`Using \(\frac1L\) on a half-range series: it is \(\frac2L\).`],
-check:[{q:"The cosine series on [0, L] is the eigenfunction expansion for which boundary conditions?",o:["y(0)=y(L)=0","y′(0)=y′(L)=0","periodic","y(0)=y′(L)=0"],a:1,why:""},{q:"A sine series on [0, L] at x = 0 always gives…",o:["f(0)","0","f(L)","the average of f"],a:1,why:"Every sin(nπx/L) is 0 there."}]}
+check:[{q:"The cosine series on [0, L] is the eigenfunction expansion for which boundary conditions?",o:["y(0)=y(L)=0","y′(0)=y′(L)=0","periodic","y(0)=y′(L)=0"],a:1,why:"Cosines have zero slope at 0 and L, so they match y′(0)=y′(L)=0."},{q:"A sine series on [0, L] at x = 0 always gives…",o:["f(0)","0","f(L)","the average of f"],a:1,why:"Every sin(nπx/L) is 0 there."}]}
 }
 });
 })();

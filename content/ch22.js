@@ -38,7 +38,9 @@ E("Problem 10","",String.raw`<p>\(\tan z\).</p>`,[],String.raw`simple poles at \
 E("Problem 11","",String.raw`<p>\(\sec z\).</p>`,[],String.raw`simple poles at \((2n+1)\pi/2\)`),
 E("Problem 12","",String.raw`<p>\(e^{1/(z(z+1))}\).</p>`,[],String.raw`essential singularities at 0 and \(-1\)`)],
 mistakes:[String.raw`Calling \(\sin z/z\) a pole. Check the numerator at the point first.`],
-check:[{q:String.raw`\(\frac{z^2}{\sin^3 z}\) at 0 has`,o:["a pole of order 3","a simple pole","a removable singularity","an essential singularity"],a:1,why:"3 − 2 = 1."}]
+check:[{q:String.raw`\(\frac{z^2}{\sin^3 z}\) at 0 has`,o:["a pole of order 3","a simple pole","a removable singularity","an essential singularity"],a:1,why:"3 − 2 = 1."},
+{q:"sin z / z⁵ at 0 has…",o:["a pole of order 4", "a pole of order 5", "a removable singularity", "an essential singularity"],a:0,why:"Zero of order 1 over zero of order 5."},
+{q:"e^{1/z} at 0 has…",o:["an essential singularity", "a simple pole", "a removable singularity", "a pole of order 2"],a:0,why:"Infinitely many negative powers."}]
 },
 "22.2":{pages:"717–725",
 idea:String.raw`<p>Integrating a Laurent series term by term around a circle kills every term except \(c_{-1}/(z-z_0)\), which gives \(2\pi ic_{-1}\). With several singularities, add their contributions. So you never parametrize: you compute residues.</p>`,
@@ -125,7 +127,9 @@ E("Problem 10","",String.raw`<p>\(\int_{-\infty}^\infty\frac{\cos\beta x}{(x^2+\
 E("Problem 11","",String.raw`<p>Show \(\int_{-\infty}^\infty\frac{\cos\alpha x}{x^2+1}dx=\pi e^{-\alpha}\).</p>`,[String.raw`<p>\(\operatorname{Res}\big(\frac{e^{i\alpha z}}{z^2+1},i\big)=\frac{e^{-\alpha}}{2i}\). Times \(2\pi i\).</p>`],String.raw`\(\pi e^{-\alpha}\)`)],
 more:"Problems 15 and 16 (Gaussian with cosine, Fresnel integrals) use Cauchy's theorem on a rectangle and a sector instead of residues.",
 mistakes:[String.raw`Using \(\cos cz\) instead of \(e^{icz}\): \(\cos\) grows exponentially on the upper arc.`,String.raw`Taking poles in the lower half plane, or outside the unit circle in method 3.`,String.raw`Forgetting the \(\frac1{iz}\) from \(d\theta\).`],
-check:[{q:String.raw`For \(\int_{-\infty}^{\infty}\frac{dx}{x^2+9}\), which pole do you use?`,o:["3i","−3i","both","3"],a:0,why:"Upper half plane only. Answer π/3."}]}
+check:[{q:String.raw`For \(\int_{-\infty}^{\infty}\frac{dx}{x^2+9}\), which pole do you use?`,o:["3i","−3i","both","3"],a:0,why:"Upper half plane only. Answer π/3."},
+{q:"For ∫_{−∞}^{∞} p/q dx by residues, you need deg q ≥ …",o:["deg p + 2", "deg p + 1", "deg p", "2"],a:0,why:"So the big semicircle contributes 0."},
+{q:"For ∫₀^{2π} K(cos θ, sin θ) dθ, substitute…",o:["z = e^{iθ}", "z = θ", "z = cos θ", "z = tan(θ/2)"],a:0,why:"Then the integral is over the unit circle."}]}
 }
 });
 })();
