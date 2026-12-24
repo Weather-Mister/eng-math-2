@@ -25,7 +25,7 @@ function loadChapter(n){
     (waiting[n] = waiting[n] || []).push(() => res(DATA[n]));
     if (requested[n]) return; requested[n] = true;
     const s = document.createElement('script');
-    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798091317';
+    s.src = 'content/ch' + String(n).padStart(2, '0') + '.js?v=1798091390';
     s.onerror = () => { requested[n] = false; delete waiting[n]; rej(new Error('missing')); };
     document.head.appendChild(s);
   });
@@ -377,6 +377,11 @@ function fromHash(){
   if (m && SEC[m[1]]){ S.sec = m[1]; S.ch = SEC[m[1]].ch; S.part = m[2] ? +m[2] - 1 : 0; S.screen = m[3] ? +m[3] - 1 : 0; }
 }
 fromHash();
+window.addEventListener('hashchange', () => {
+  const want = location.hash, have = '#/' + S.sec + '/' + (S.part + 1) + '/' + (S.screen + 1);
+  if (want === have) return;
+  fromHash(); save(); render();
+});
 if (typeof updateSoundButtons === 'function') updateSoundButtons();
 if (READY.has(S.ch)) loadChapter(S.ch).then(render).catch(render); else render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
