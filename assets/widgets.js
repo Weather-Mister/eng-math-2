@@ -51,8 +51,11 @@ R.fourier = (el, o) => {
   const { ctx, fit } = canvas(el, 210);
   const c = ctl(el, `<select aria-label="Function">${Object.entries(FS).map(([k, v]) => `<option value="${k}" ${k === (o.f || 'square') ? 'selected' : ''}>${v.name}</option>`).join('')}</select>
     <label>N</label><input type="range" min="1" max="60" value="${o.n || 5}" aria-label="Number of terms"><output></output>
-    <label><input type="checkbox" ${o.periodic ? 'checked' : ''}> show 3 periods</label>`);
+    <label><input type="checkbox" ${o.periodic ? 'checked' : ''}> show 3 periods</label>
+    ${o.filter ? `<select aria-label="Filter" data-k="flt"><option value="none">No filter</option><option value="ces">Cesàro, Z = 1 − |t|</option><option value="ham">Hamming, Z = 0.54 + 0.46 cos πt</option><option value="gau">Gauss, Z = e^(−π²t²)</option></select>` : ''}`);
   const [sel, rng, out, chk] = [c.querySelector('select'), c.querySelector('input[type=range]'), c.querySelector('output'), c.querySelector('input[type=checkbox]')];
+  const flt = c.querySelector('[data-k=flt]');
+  const ZF = { none: () => 1, ces: t => 1 - t, ham: t => 0.54 + 0.46 * Math.cos(Math.PI * t), gau: t => Math.exp(-Math.PI * Math.PI * t * t) };
   const n1 = note(el, '');
   const draw = () => {
     const [W, H] = fit(); const F = FS[sel.value], N = +rng.value; out.textContent = N;
@@ -60,10 +63,11 @@ R.fourier = (el, o) => {
     const { X, Y } = frame(ctx, W, H, xr, F.yr, el, { xt: [[-Math.PI, '−π'], [0, '0'], [Math.PI, 'π']] });
     const per = x => { let t = ((x + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return t; };
     curve(ctx, x => F.f(per(x)), X, Y, xr[0], xr[1], 1200, css(el, '--ink-3'), 1.3, [4, 4]);
-    curve(ctx, x => { let s = F.a0; for (let n = 1; n <= N; n++) s += F.term(n, x); return s; }, X, Y, xr[0], xr[1], 1400, css(el, '--u'), 2.2);
+    const Z = ZF[flt ? flt.value : 'none'];
+    curve(ctx, x => { let s = F.a0; for (let n = 1; n <= N; n++) s += Z(n / N) * F.term(n, x); return s; }, X, Y, xr[0], xr[1], 1400, css(el, '--u'), 2.2);
     n1.textContent = `Dashed: the function extended periodically. Solid: the sum through n = ${N}. At a jump the series converges to the midpoint, and near it the overshoot (Gibbs) does not shrink, it only narrows.`;
   };
-  [sel, rng, chk].forEach(e => e.addEventListener('input', draw)); onResize(el, draw); draw();
+  [sel, rng, chk, flt].forEach(e => e && e.addEventListener('input', draw)); onResize(el, draw); draw();
 };
 
 /* ---------- vector field with divergence / curl hint ---------- */
