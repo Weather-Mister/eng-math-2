@@ -93,3 +93,5 @@ html[data-theme="dark"] .scratchWrap:not(.fsMode) .scratchAnswers{border-bottom-
 @media (max-width:640px){
   .scratchWrap:not(.exampleScratch) .canvasShell{height:220px!important}
 }
+.figure svg{max-width:440px;width:100%}
+.figure figcaption{font-size:13.5px;line-height:1.45;color:var(--ink-3);margin:6px auto 0;max-width:440px;text-align:left}

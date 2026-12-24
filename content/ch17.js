@@ -23,7 +23,7 @@ which is \(f(x)\) where \(f\) is continuous and the midpoint of the jump where i
 <g fill="var(--pde)"><circle cx="110" cy="85" r="5"/><circle cx="230" cy="85" r="5"/></g>
 <text x="96" y="148" font-size="12" fill="var(--ink-3)">−π</text><text x="226" y="148" font-size="12" fill="var(--ink-3)">π</text>
 <text x="140" y="30" font-size="12" fill="var(--u)">f on [−π, π]</text><text x="246" y="30" font-size="12" fill="var(--ink-3)">its copy</text>
-<text x="238" y="100" font-size="12" fill="var(--pde)">series gives the midpoint</text>
+<text x="118" y="104" font-size="12" fill="var(--pde)">midpoint</text>
 </svg><figcaption>The series only knows f on one period and repeats it. Where the copies do not meet, it converges to the average of the two sides.</figcaption></figure>
 
 <div class="note"><span class="lab">Integrals you will use constantly (\(n\ge1\))</span>

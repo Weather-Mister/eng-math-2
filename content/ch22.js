@@ -98,9 +98,9 @@ body:String.raw`
 <path d="M160 155 l10 5 l-10 5" fill="none" stroke="var(--u)" stroke-width="2.2"/><path d="M176 37 l-10 3 l9 6" fill="none" stroke="var(--u)" stroke-width="2.2"/>
 <text x="40" y="178" font-size="12" fill="var(--ink-3)">−R</text><text x="284" y="178" font-size="12" fill="var(--ink-3)">R</text>
 <g fill="var(--pde)" font-size="16"><text x="118" y="110">×</text><text x="208" y="90">×</text></g>
-<text x="232" y="98" font-size="12" fill="var(--pde)">poles inside: count these</text>
-<text x="150" y="195" font-size="16" fill="var(--ink-3)">×</text><text x="166" y="194" font-size="12" fill="var(--ink-3)">lower half: ignore</text>
-<text x="250" y="40" font-size="12" fill="var(--u)">arc → 0 as R → ∞</text>
+<text x="96" y="132" font-size="12" fill="var(--pde)">poles inside: count these</text>
+<text x="196" y="196" font-size="16" fill="var(--ink-3)">×</text><text x="212" y="195" font-size="12" fill="var(--ink-3)">below: ignore</text>
+<text x="236" y="30" font-size="12" fill="var(--u)">arc → 0</text>
 </svg><figcaption>The closed path is the real segment plus the big arc. Once the arc's share goes to 0, the real integral equals 2πi times the residues above the axis.</figcaption></figure>
 <div class="key"><span class="lab">Formula</span><p>\[\int_{-\infty}^{\infty}\frac{p(x)}{q(x)}dx=2\pi i\sum_{\operatorname{Im}z_j\gt0}\operatorname{Res}\Big(\frac pq,z_j\Big).\]</p></div>
 <h3>2. \(\displaystyle\int_{-\infty}^{\infty}\frac{p(x)}{q(x)}\cos cx\,dx\) and \(\sin cx\), \(c\gt0\)</h3>
