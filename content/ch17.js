@@ -56,7 +56,11 @@ body:String.raw`
 Converges to \(\frac12(f(x+)+f(x-))\) on \((0,L)\) and to 0 at \(x=0\) and \(x=L\) (Theorem 17.2).</p></div>
 <div class="key"><span class="lab">Cosine series</span><p>\[f(x)\sim\frac12A_0+\sum_{n=1}^\infty A_n\cos\frac{n\pi x}L,\qquad A_n=\frac2L\int_0^Lf(x)\cos\frac{n\pi x}L\,dx.\]
 Converges to \(\frac12(f(x+)+f(x-))\) on \((0,L)\), to \(f(0+)\) at 0 and \(f(L-)\) at \(L\) (Theorem 17.3).</p></div>
-<p>The cosine series usually converges faster (the even extension has no jump at 0 or \(L\)), so its coefficients fall like \(1/n^2\) instead of \(1/n\).</p>`,
+<p>The cosine series usually converges faster (the even extension has no jump at 0 or \(L\)), so its coefficients fall like \(1/n^2\) instead of \(1/n\).</p>
+<h3>Even and odd extensions</h3>
+<p>Given \(f\) on \([0,L]\), the <b>odd extension</b> sets \(f_o(x)=-f(-x)\) on \([-L,0)\). Its full Fourier series has only sines, with \(b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L\): that is the sine series (Problem 12). The <b>even extension</b> \(f_e(x)=f(-x)\) gives only cosines: the cosine series (Problem 13).</p>
+<div class="note"><span class="lab">Which one to use</span><ul><li>Asked for "the sine series" or the PDE has \(u=0\) at both ends: sine.</li><li>Asked for "the cosine series" or the ends are insulated: cosine.</li><li>Just approximating \(f\) on \([0,L]\): cosine, since it converges faster and gets the end values right.</li></ul></div>
+<p>To find the sum of a half-range series at a point, sketch the extension on \([-L,L]\), repeat it with period \(2L\), then take the average of left and right limits.</p>`,
 formulas:[["B_n","\\(\\frac2L\\int_0^Lf\\sin\\frac{n\\pi x}L\\)"],["A_n","\\(\\frac2L\\int_0^Lf\\cos\\frac{n\\pi x}L\\)"],["Sine series at ends","0"],["Cosine series at ends","f(0+), f(L−)"]],
 examples:[
 E("Example 17.4","Sine series",String.raw`<p>\(e^{2x}\) on \([0,1]\).</p>`,[String.raw`<p>\(B_n=2\int_0^1e^{2x}\sin n\pi x\,dx=\frac{2n\pi\big(1-(-1)^ne^2\big)}{4+n^2\pi^2}\).</p>`],String.raw`\(\sum\frac{2n\pi(1-(-1)^ne^2)}{4+n^2\pi^2}\sin n\pi x\); \(e^{2x}\) on \((0,1)\), 0 at the ends`),
@@ -69,7 +73,12 @@ E("Problem 5","",String.raw`<p>\(x^2\) on \([0,2]\).</p>`,[String.raw`<p>\(A_0=\
 E("Problem 6","",String.raw`<p>\(e^{-x}\) on \([0,1]\).</p>`,[String.raw`<p>\(A_0=2(1-e^{-1})\), \(A_n=\frac{2(1-(-1)^ne^{-1})}{1+n^2\pi^2}\), \(B_n=\frac{2n\pi(1-(-1)^ne^{-1})}{1+n^2\pi^2}\).</p>`],String.raw`Cosine: \(1-e^{-1}+\sum A_n\cos n\pi x\). Sine: \(\sum B_n\sin n\pi x\)`),
 E("Problem 10","",String.raw`<p>\(1-x^3\) on \([0,2]\).</p>`,[String.raw`<p>\(A_0=-2\), \(A_n=\frac{48}{n^4\pi^4}\big(2(-1)^n-2-(-1)^nn^2\pi^2\big)\).</p>`,String.raw`<p>\(B_n=\frac{2+14(-1)^n}{n\pi}-\frac{96(-1)^n}{n^3\pi^3}\).</p>`],String.raw`Cosine: \(-1+\sum A_n\cos\frac{n\pi x}2\). Sine: \(\sum B_n\sin\frac{n\pi x}2\); at \(x=0,2\) the sine series gives 0`),
 E("Problem 11","Summing a series",String.raw`<p>Find \(\sum_{n\ge1}\frac{(-1)^n}{4n^2-1}\).</p>`,
-[String.raw`<p>Cosine series of \(\sin x\) on \([0,\pi]\): \(A_0=\frac4\pi\), \(A_n=\frac{2(1+(-1)^n)}{\pi(1-n^2)}\) (0 for odd \(n\)). With \(n=2k\): \(\sin x=\frac2\pi-\frac4\pi\sum\frac{\cos2kx}{4k^2-1}\).</p>`,String.raw`<p>Put \(x=\frac\pi2\): \(\cos k\pi=(-1)^k\), so \(1=\frac2\pi-\frac4\pi\sum\frac{(-1)^k}{4k^2-1}\).</p>`],String.raw`\(\frac12-\frac\pi4\)`)],
+[String.raw`<p>Cosine series of \(\sin x\) on \([0,\pi]\): \(A_0=\frac4\pi\), \(A_n=\frac{2(1+(-1)^n)}{\pi(1-n^2)}\) (0 for odd \(n\)). With \(n=2k\): \(\sin x=\frac2\pi-\frac4\pi\sum\frac{\cos2kx}{4k^2-1}\).</p>`,String.raw`<p>Put \(x=\frac\pi2\): \(\cos k\pi=(-1)^k\), so \(1=\frac2\pi-\frac4\pi\sum\frac{(-1)^k}{4k^2-1}\).</p>`],String.raw`\(\frac12-\frac\pi4\)`),
+E("Problem 3","",String.raw`<p>\(f=0\) on \([0,\pi]\), \(\cos x\) on \((\pi,2\pi]\). Cosine and sine series on \([0,2\pi]\).</p>`,[String.raw`<p>\(L=2\pi\), eigenfunctions \(\cos\frac{nx}2\), \(\sin\frac{nx}2\).</p>`,String.raw`<p>Cosine: \(A_0=0\), \(A_2=\frac12\), \(A_n=\frac{2n\sin(n\pi/2)}{\pi(n^2-4)}\) otherwise.</p>`,String.raw`<p>Sine: \(B_2=0\), \(B_n=-\frac{2n((-1)^n+\cos(n\pi/2))}{\pi(n^2-4)}\) otherwise.</p>`],String.raw`Cosine series converges to \(f\) on \([0,2\pi]\) except \(\frac12\cdot(0+(-1))=-\frac12\) at \(x=\pi\). Sine series: the same inside, 0 at \(0\) and \(2\pi\)`),
+E("Problem 7","",String.raw`<p>\(f=x\) on \([0,2]\), \(2-x\) on \((2,3]\).</p>`,[],String.raw`Cosine: \(\frac12+\sum\frac{2\big(2n\pi\sin\frac{2n\pi}3+6\cos\frac{2n\pi}3-3(-1)^n-3\big)}{n^2\pi^2}\cos\frac{n\pi x}3\), sum \(f\) on \([0,3]\). Sine: \(\sum\frac{2\big(n\pi((-1)^n-2\cos\frac{2n\pi}3)+6\sin\frac{2n\pi}3\big)}{n^2\pi^2}\sin\frac{n\pi x}3\), sum \(f\) on \([0,3)\), 0 at 3`),
+E("Problem 8","",String.raw`<p>\(f=1\) on \([0,1)\), 0 on \([1,3]\), \(-1\) on \((3,5]\).</p>`,[],String.raw`Cosine: \(-\frac15+\sum\frac{2(\sin\frac{n\pi}5+\sin\frac{3n\pi}5)}{n\pi}\cos\frac{n\pi x}5\). Sine: \(\sum\frac{2(1+(-1)^n-\cos\frac{n\pi}5-\cos\frac{3n\pi}5)}{n\pi}\sin\frac{n\pi x}5\). Both give \(\frac12\) at 1 and \(-\frac12\) at 3; cosine gives 1 at 0 and \(-1\) at 5, sine gives 0 there`),
+E("Problem 9","",String.raw`<p>\(f=x^2\) on \([0,1)\), 1 on \([1,4]\).</p>`,[],String.raw`Cosine: \(\frac56+\sum\frac{16(n\pi\cos\frac{n\pi}4-4\sin\frac{n\pi}4)}{n^3\pi^3}\cos\frac{n\pi x}4\), sum \(f\) on \([0,4]\) (continuous). Sine coefficients \(\frac{2(32\cos\frac{n\pi}4+8n\pi\sin\frac{n\pi}4-(-1)^nn^2\pi^2-32)}{n^3\pi^3}\), sum 0 at \(x=4\)`),
+E("Problem 12","",String.raw`<p>Show the Fourier series of the odd extension of \(g\) on \([-L,L]\) is the sine series of \(g\).</p>`,[String.raw`<p>\(G_o\) is odd, so \(a_n=0\). \(b_n=\frac1L\int_{-L}^LG_o\sin=\frac2L\int_0^Lg\sin\) because \(G_o\sin\) is even.</p>`],"Only sines, with the half-range sine coefficients.")],
 mistakes:[String.raw`Using \(\frac1L\) instead of \(\frac2L\) for half-range series.`,String.raw`Expecting the sine series to equal \(f\) at the ends. It is 0 there whatever \(f\) is.`],
 check:[{q:String.raw`The sine series of \(f(x)=1\) on \([0,\pi]\) at \(x=\pi\) equals`,o:["1","0","1/2","π"],a:1,why:"Every sin(nπ) is 0."}]
 },
@@ -81,7 +90,12 @@ body:String.raw`
 The original series need not converge to \(f\) for this to hold.</p></div>
 <div class="thm"><span class="lab">Theorem 17.5, differentiation</span><p>If \(f\) is continuous on \([-L,L]\), \(f(-L)=f(L)\), and \(f'\) is piecewise continuous, then at every \(x\) in \((-L,L)\) where \(f''\) exists, the term-by-term derivative of the series converges to \(f'(x)\).</p></div>
 <p>The extra condition \(f(-L)=f(L)\) says the periodic extension has no jump. \(x^2\) on \([-2,2]\) qualifies; \(x\) does not.</p>
-<p>Theorem 17.6: under the same conditions the Fourier series converges absolutely and uniformly.</p>`,
+<p>Theorem 17.6: under the same conditions the Fourier series converges absolutely and uniformly.</p>
+<h3>How to use integration</h3>
+<p>Integrating a known series gives new series for free. From \(x=\sum\frac{2(-1)^{n+1}}n\sin nx\) on \((-\pi,\pi)\): \(\int_0^xt\,dt=\frac{x^2}2=\sum\frac{2(-1)^{n+1}}{n^2}(1-\cos nx)\), so \(x^2=\frac{\pi^2}3+\sum\frac{4(-1)^n}{n^2}\cos nx\) once you use \(\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}\).</p>
+<p>The integrated series has no constant-free guarantee: the term \(\frac12a_0(x+L)\) is not a Fourier term, so if \(a_0\ne0\) the result is "linear plus a Fourier series".</p>
+<h3>Why differentiation can fail</h3>
+<p>Differentiating multiplies \(a_n,b_n\) by \(\frac{n\pi}L\). If \(b_n\sim\frac1n\) (a jump in the periodic extension), the new coefficients do not go to 0, so the series cannot converge. Coefficients like \(\frac1{n^2}\) (no jump) survive one differentiation.</p>`,
 formulas:[["Integration","always allowed term by term"],["Differentiation","needs f continuous, f(−L) = f(L), f′ piecewise smooth"]],
 examples:[
 E("Example 17.6","Differentiation fails",String.raw`<p>\(x=\sum\frac{2(-1)^{n+1}}n\sin nx\) on \((-\pi,\pi)\). Differentiate term by term.</p>`,[String.raw`<p>\(\sum2(-1)^{n+1}\cos nx\). The terms don't tend to 0, so this diverges everywhere; it is not the series of \(f'=1\).</p>`,String.raw`<p>Reason: \(f(-\pi)\ne f(\pi)\).</p>`],"divergent series"),
@@ -92,7 +106,8 @@ problems:[
 E("Problem 1","",String.raw`<p>\(f=0\) on \([-\pi,0]\), \(x\) on \((0,\pi]\). Series.</p>`,[String.raw`<p>\(a_0=\frac\pi2\), \(a_n=\frac{(-1)^n-1}{\pi n^2}\), \(b_n=\frac{(-1)^{n+1}}n\).</p>`],String.raw`\(\frac\pi4+\sum\Big[\frac{(-1)^n-1}{\pi n^2}\cos nx+\frac{(-1)^{n+1}}n\sin nx\Big]\)`),
 E("Problem 2","",String.raw`<p>\(|x|\) on \([-1,1]\): series, and differentiate.</p>`,[String.raw`<p>\(a_0=1\), \(a_n=\frac{2((-1)^n-1)}{n^2\pi^2}\). \(|x|\) is continuous with \(f(-1)=f(1)\), so term-by-term differentiation is justified.</p>`],String.raw`\(|x|=\frac12-\frac4{\pi^2}\sum_{n\ \text{odd}}\frac{\cos n\pi x}{n^2}\); derivative \(\frac4\pi\sum_{n\ \text{odd}}\frac{\sin n\pi x}n\), the square wave \(\operatorname{sgn}x\)`),
 E("Problem 3","",String.raw`<p>\(x\sin x\) on \([-\pi,\pi]\).</p>`,[String.raw`<p>Even. \(a_0=2\), \(a_1=-\frac12\), \(a_n=\frac{2(-1)^{n+1}}{n^2-1}\) for \(n\ge2\). Continuous with equal ends, so its derivative series is the series of \(\sin x+x\cos x\).</p>`],String.raw`\(1-\frac12\cos x+\sum_{n\ge2}\frac{2(-1)^{n+1}}{n^2-1}\cos nx\)`),
-E("Problem 4","",String.raw`<p>\(x^2\) on \([-3,3]\), differentiate.</p>`,[String.raw`<p>Example 17.3: \(3+\frac{36}{\pi^2}\sum\frac{(-1)^n}{n^2}\cos\frac{n\pi x}3\). Differentiate.</p>`],String.raw`\(2x=\frac{12}\pi\sum\frac{(-1)^{n+1}}n\sin\frac{n\pi x}3\)`)],
+E("Problem 4","",String.raw`<p>\(x^2\) on \([-3,3]\), differentiate.</p>`,[String.raw`<p>Example 17.3: \(3+\frac{36}{\pi^2}\sum\frac{(-1)^n}{n^2}\cos\frac{n\pi x}3\). Differentiate.</p>`],String.raw`\(2x=\frac{12}\pi\sum\frac{(-1)^{n+1}}n\sin\frac{n\pi x}3\)`),
+E("Check","Integrate the series of x",String.raw`<p>Use \(x=\sum_{n\ge1}\frac{2(-1)^{n+1}}n\sin nx\) on \((-\pi,\pi)\) to get the Fourier series of \(x^2\).</p>`,[String.raw`<p>Integrate from 0 to \(x\): \(\frac{x^2}2=\sum\frac{2(-1)^{n+1}}{n^2}-\sum\frac{2(-1)^{n+1}}{n^2}\cos nx\).</p>`,String.raw`<p>The constant is \(2\cdot\frac{\pi^2}{12}=\frac{\pi^2}6\) (it must equal \(\frac12\cdot\) the average of \(x^2\), i.e. \(\frac{\pi^2}6\)).</p>`],String.raw`\(x^2=\frac{\pi^2}3+\sum\frac{4(-1)^n}{n^2}\cos nx\) on \([-\pi,\pi]\)`)],
 mistakes:[String.raw`Differentiating the sawtooth series. Check \(f(-L)=f(L)\) first.`],
 check:[{q:String.raw`Which series may be differentiated term by term on \([-\pi,\pi]\)?`,o:["x","x²","a square wave","e^x"],a:1,why:"Only x² is continuous with equal end values."}]
 },
@@ -112,9 +127,10 @@ E("Example 17.9","Sum of 1/n⁴",String.raw`<p>Use \(x^2=\frac{\pi^2}3+\sum\frac
 [String.raw`<p>\(a_0=\frac{2\pi^2}3\), \(a_n=\frac{4(-1)^n}{n^2}\), \(b_n=0\).</p>`,String.raw`<p>Parseval: \(\frac{2\pi^4}9+\sum\frac{16}{n^4}=\frac1\pi\int_{-\pi}^\pi x^4dx=\frac{2\pi^4}5\).</p>`,String.raw`<p>\(16\sum\frac1{n^4}=\frac{2\pi^4}5-\frac{2\pi^4}9=\frac{8\pi^4}{45}\).</p>`],String.raw`\(\sum\frac1{n^4}=\frac{\pi^4}{90}\)`),
 E("Example 17.10","",String.raw`<p>\(\cos(x/2)\) on \([-\pi,\pi]\). Use Parseval to sum \(\sum\frac1{(4n^2-1)^2}\).</p>`,
 [String.raw`<p>\(a_0=\frac4\pi\), \(a_n=\frac{4(-1)^{n+1}}{\pi(4n^2-1)}\).</p>`,String.raw`<p>\(\frac1\pi\int_{-\pi}^\pi\cos^2\frac x2dx=1\). So \(\frac8{\pi^2}+\frac{16}{\pi^2}\sum\frac1{(4n^2-1)^2}=1\).</p>`],String.raw`\(\sum\frac{1}{(4n^2-1)^2}=\frac{\pi^2-8}{16}\)`)],
-problems:[
-E("Practice A","Basel from a sawtooth",String.raw`<p>Use Parseval on \(x=\sum\frac{2(-1)^{n+1}}n\sin nx\) to find \(\sum\frac1{n^2}\).</p>`,[String.raw`<p>\(\sum\frac4{n^2}=\frac1\pi\int_{-\pi}^\pi x^2dx=\frac{2\pi^2}3\).</p>`],String.raw`\(\frac{\pi^2}6\)`),
-E("Practice B","From the square wave",String.raw`<p>Square wave \(\pm1\) on \([-\pi,\pi]\) has \(b_n=\frac4{n\pi}\) for odd \(n\). Find \(\sum_{n\ \text{odd}}\frac1{n^2}\).</p>`,[String.raw`<p>\(\frac{16}{\pi^2}\sum_{\text{odd}}\frac1{n^2}=\frac1\pi\int1\,dx=2\).</p>`],String.raw`\(\frac{\pi^2}8\)`)],
+problems:[E("Problem 2","Riemann's lemma",String.raw`<p>For piecewise smooth \(f\), show \(\int_{-L}^Lf\cos\frac{n\pi x}L\to0\) and \(\int_{-L}^Lf\sin\frac{n\pi x}L\to0\).</p>`,[String.raw`<p>Those integrals are \(La_n\) and \(Lb_n\).</p>`,String.raw`<p>Bessel's inequality says \(\sum(a_n^2+b_n^2)\) converges, so its terms go to 0.</p>`],String.raw`\(a_n\to0\) and \(b_n\to0\)`),
+E("Problem 1","Bessel for cosine series",String.raw`<p>Derive Bessel's inequality for the cosine series of \(f\) on \([0,L]\).</p>`,[String.raw`<p>Expand \(0\le\int_0^L\big(f-\frac{a_0}2-\sum_1^Na_n\cos\frac{n\pi x}L\big)^2dx\) using orthogonality: \(\int_0^L\cos^2=\frac L2\).</p>`,String.raw`<p>You get \(0\le\int_0^Lf^2-\frac L2\big[\frac{a_0^2}2+\sum_1^Na_n^2\big]\).</p>`],String.raw`\(\frac{a_0^2}2+\sum_{n=1}^\infty a_n^2\le\frac2L\int_0^Lf^2\,dx\)`),
+E("Parseval","Sum of 1/n² from x",String.raw`<p>Apply Parseval to \(f=x\) on \([-\pi,\pi]\).</p>`,[String.raw`<p>\(a_n=0\), \(b_n=\frac{2(-1)^{n+1}}n\), so \(\sum b_n^2=4\sum\frac1{n^2}\).</p>`,String.raw`<p>\(\frac1\pi\int_{-\pi}^\pi x^2dx=\frac{2\pi^2}3\).</p>`],String.raw`\(\sum\frac1{n^2}=\frac{\pi^2}6\)`),
+E("Problem 3","Best cosine approximation",String.raw`<p>On \([0,L]\), which combination \(\sum_{n=0}^Nk_n\sqrt{2/L}\cos\frac{n\pi x}L\) is closest to \(f\) in mean square?</p>`,[String.raw`<p>Same completing-the-square argument as 17.4.1 (these functions are orthonormal for \(n\ge1\); use \(\sqrt{1/L}\) for \(n=0\)).</p>`],"The one whose k_n are the cosine coefficients of f in that normalised basis, i.e. the Nth partial cosine sum.")],
 more:"The book's Problems 1 to 4 here are derivations (Bessel for cosine series, Riemann's lemma, least squares on [0, L]).",
 mistakes:[String.raw`Forgetting the \(\frac12\) on \(a_0^2\), or the \(\frac1L\) on the integral.`],
 check:[{q:"Parseval's identity says the Fourier coefficients",o:["sum to f(0)","are square summable, with sum of squares tied to ∫f²","alternate in sign","are all positive"],a:1,why:""}]
@@ -126,7 +142,10 @@ body:String.raw`
 \[a_n=\frac2p\int_0^pf(x)\cos n\omega_0x\,dx,\qquad b_n=\frac2p\int_0^pf(x)\sin n\omega_0x\,dx.\]</p>
 <div class="key"><span class="lab">Phase angle form</span>
 <p>\[f(x)\sim\frac12a_0+\sum_{n=1}^\infty c_n\cos(n\omega_0x+\delta_n),\qquad c_n=\sqrt{a_n^2+b_n^2},\quad\tan\delta_n=-\frac{b_n}{a_n}.\]
-Choose \(\delta_n\) by the signs: \(\cos\delta_n=a_n/c_n\), \(\sin\delta_n=-b_n/c_n\). Then \(c_n\) is the amplitude and \(\delta_n\) the phase of the \(n\)th harmonic. If \(a_n=0\) and \(b_n\gt0\), \(\delta_n=-\pi/2\).</p></div>`,
+Choose \(\delta_n\) by the signs: \(\cos\delta_n=a_n/c_n\), \(\sin\delta_n=-b_n/c_n\). Then \(c_n\) is the amplitude and \(\delta_n\) the phase of the \(n\)th harmonic. If \(a_n=0\) and \(b_n\gt0\), \(\delta_n=-\pi/2\).</p></div>
+<h3>Reading a spectrum</h3>
+<p>The amplitude spectrum is a set of vertical lines at \(\omega=0,\omega_0,2\omega_0,\dots\) with heights \(\frac12|a_0|,c_1,c_2,\dots\). Large \(c_n\) at high \(n\) means sharp features (jumps, corners). A function with a jump has \(c_n\sim\frac1n\); a continuous function with a corner has \(c_n\sim\frac1{n^2}\).</p>
+<div class="note"><span class="lab">Getting \(\delta_n\) right</span><p>\(a_n\cos\theta+b_n\sin\theta=c_n\cos(\theta+\delta_n)\) needs \(c_n\cos\delta_n=a_n\) and \(-c_n\sin\delta_n=b_n\). Use both signs (or atan2), not only \(\arctan(-b_n/a_n)\), which loses a quadrant.</p></div>`,
 formulas:[["Fundamental frequency","\\(\\omega_0=2\\pi/p\\)"],["Amplitude","\\(c_n=\\sqrt{a_n^2+b_n^2}\\)"],["Phase","\\(\\cos\\delta_n=a_n/c_n,\\ \\sin\\delta_n=-b_n/c_n\\)"]],
 examples:[
 E("Example 17.11","",String.raw`<p>\(f(x)=x^2\) on \([0,3)\), period 3.</p>`,
@@ -147,7 +166,11 @@ body:String.raw`
 \[f(x)\sim\sum_{n=-\infty}^\infty d_ne^{in\omega_0x},\qquad d_n=\frac1{2L}\int_{-L}^Lf(x)e^{-in\omega_0x}\,dx\]
 (any interval of length \(2L\) works).</p>
 <p>Links to the real form: \(d_0=\frac12a_0\), \(d_n=\frac12(a_n-ib_n)\), \(d_{-n}=\overline{d_n}\) for real \(f\). So \(|d_n|=\frac12c_n\).</p></div>
-<p>The frequency spectrum is the plot of \(|d_n|\) at the frequencies \(n\omega_0\), for both positive and negative \(n\).</p>`,
+<p>The frequency spectrum is the plot of \(|d_n|\) at the frequencies \(n\omega_0\), for both positive and negative \(n\).</p>
+<h3>Computing \(d_n\) directly</h3>
+<p>Example: \(f=x\) on \([-\pi,\pi]\). \(d_0=0\); for \(n\ne0\), integrate by parts: \(d_n=\frac1{2\pi}\int_{-\pi}^\pi xe^{-inx}dx=\frac{(-1)^ni}n\). Check with the real form: \(\frac12(a_n-ib_n)=\frac12\big(0-i\frac{2(-1)^{n+1}}n\big)=\frac{(-1)^ni}n\).</p>
+<p>Always compute \(d_0\) separately: the general formula usually has \(n\) in a denominator.</p>
+<div class="key"><span class="lab">Parseval in complex form</span><p>\(\sum_{n=-\infty}^\infty|d_n|^2=\frac1{2L}\int_{-L}^L|f|^2dx\).</p></div>`,
 formulas:[["Series","\\(\\sum d_ne^{in\\omega_0x}\\)"],["Coefficients","\\(d_n=\\frac1{2L}\\int f e^{-in\\omega_0x}dx\\)"],["Real link","\\(d_n=\\frac12(a_n-ib_n)\\)"]],
 examples:[
 E("Example 17.12","",String.raw`<p>\(f=x\) on \([-1,1)\), period 2.</p>`,
@@ -171,13 +194,20 @@ body:String.raw`
 <li><b>Hamming</b>: \(Z(t)=0.54+0.46\cos\pi t\).</li>
 <li><b>Gauss</b>: \(Z(t)=e^{-\alpha\pi^2t^2}\).</li></ul>
 <div class="w" data-w="fourier" data-o='{"f":"square","n":15,"filter":true,"title":"Filtered partial sums"}'></div>
-<p>Switch the filter in the plot: the Cesàro sum loses the overshoot but rounds the corner more; Hamming is a compromise.</p>`,
+<p>Switch the filter in the plot: the Cesàro sum loses the overshoot but rounds the corner more; Hamming is a compromise.</p>
+<h3>Why Cesàro removes the overshoot</h3>
+<p>Averaging \(S_0,\dots,S_{N-1}\) gives
+\[\sigma_N=\frac{a_0}2+\sum_{n=1}^{N-1}\Big(1-\frac nN\Big)(a_n\cos+b_n\sin).\]
+Equivalently \(\sigma_N=\frac1{2\pi}\int f(t)F_N(x-t)dt\) with the Fejér kernel \(F_N\ge0\). A positive kernel is an average of \(f\), so \(\sigma_N\) stays between the minimum and maximum of \(f\): no Gibbs spike. The price is slower convergence (error \(\sim\frac1N\)).</p>
+<p>Filters are used in audio and broadcasting: a Gaussian band-stop filter centred on a frequency (and its multiples) suppresses that tone, like the World Cup vuvuzelas.</p>`,
 formulas:[["Filtered sum","\\(\\sum_{-N}^NZ(j/N)d_je^{ij\\pi t/L}\\)"],["Cesàro","\\(Z(t)=1-|t|\\)"],["Hamming","\\(Z=0.54+0.46\\cos\\pi t\\)"],["Gauss","\\(Z=e^{-\\alpha\\pi^2t^2}\\)"]],
 examples:[
 E("Text","Cesàro as a filter",String.raw`<p>Show \(\sigma_N=\sum_{|j|\lt N}\big(1-\frac{|j|}N\big)d_je^{ij\pi t/L}\).</p>`,
 [String.raw`<p>\(\sigma_N=\frac1N\sum_{k=0}^{N-1}\sum_{|j|\le k}d_je^{\cdots}\). The term \(j\) appears in \(S_k\) for \(k=|j|,\dots,N-1\): that's \(N-|j|\) times.</p>`],String.raw`weight \(\frac{N-|j|}{N}=1-\frac{|j|}N\)`)],
-problems:[
-E("Problem 1","",String.raw`<p>\(f=1\) on \([0,2)\), \(-1\) on \([-2,0)\). Compare the 5th partial sum and 5th Cesàro sum near 0.</p>`,[String.raw`<p>\(S_N\) overshoots to about 1.18 near \(t=0^+\) for any large \(N\) (9% of the jump of 2). \(\sigma_N\) stays below 1 and rises more slowly.</p>`],"Partial sums overshoot; Cesàro sums do not (use the plot above)")],
+problems:[E("Problem 1","",String.raw`<p>\(f=-1\) on \([-2,0)\), \(1\) on \([0,2)\). Write the 5th partial sum and the 5th Cesàro sum.</p>`,[String.raw`<p>Odd: \(b_n=\frac{2(1-(-1)^n)}{n\pi}\), so \(b_1=\frac4\pi\), \(b_3=\frac4{3\pi}\), even \(b_n=0\).</p>`,String.raw`<p>\(S_5\) uses \(n\le5\); \(\sigma_5\) uses \(n\le4\) with weights \(1-\frac n5\): \(\frac45\) on \(n=1\), \(\frac25\) on \(n=3\).</p>`],String.raw`\(S_5=\frac4\pi\big(\sin\frac{\pi x}2+\frac13\sin\frac{3\pi x}2+\frac15\sin\frac{5\pi x}2\big)\), \(\sigma_5=\frac4\pi\big(\frac45\sin\frac{\pi x}2+\frac2{15}\sin\frac{3\pi x}2\big)\)`),
+E("Problem 3","",String.raw`<p>\(f=-1\) on \([-1,-\frac12)\), 0 on \([-\frac12,\frac12)\), 1 on \([\frac12,1)\). Coefficients.</p>`,[],String.raw`Odd, \(b_n=\frac{2(\cos\frac{n\pi}2-(-1)^n)}{n\pi}\); Cesàro weight \(1-\frac nN\) on each`),
+E("Problem 5","",String.raw`<p>\(f=2+t\) on \([-1,0)\), 7 on \([0,1)\). Coefficients.</p>`,[],String.raw`\(\frac{a_0}2=\frac{17}4\), \(a_n=\frac{1-(-1)^n}{n^2\pi^2}\), \(b_n=\frac{5-6(-1)^n}{n\pi}\)`),
+E("Problem 7","",String.raw`<p>\(f=t\) on \([-2,0)\), \(2+t\) on \([0,2)\): partial, Cesàro, Hamming and Gauss sums (\(N=5\), \(\alpha=1\)).</p>`,[String.raw`<p>\(f=t+2H(t)\): \(\frac{a_0}2=1\), \(a_n=0\), \(b_n=\frac{2-6(-1)^n}{n\pi}\).</p>`,String.raw`<p>Multiply \(b_n\) by \(Z(\frac n5)\): Cesàro \(1-\frac n5\), Hamming \(0.54+0.46\cos\frac{n\pi}5\), Gauss \(e^{-\pi^2n^2/25}\).</p>`],String.raw`\(1+\sum_{n\le5}Z(\tfrac n5)\frac{2-6(-1)^n}{n\pi}\sin\frac{n\pi t}2\)`)],
 more:"The book's problems here are plotting exercises; the widget above does the square wave case with all three filters.",
 check:[{q:"The Cesàro filter weights the j-th term by",o:["1","1 − |j|/N","e^(−j²)","cos(πj/N)"],a:1,why:""}]}
 }

@@ -82,7 +82,14 @@ body:String.raw`
 with inverses \(f(x)=\frac2\pi\int_0^\infty\hat f_C(\omega)\cos\omega x\,d\omega\) and \(f(x)=\frac2\pi\int_0^\infty\hat f_S(\omega)\sin\omega x\,d\omega\).</p></div>
 <div class="key"><span class="lab">Operational formulas</span>
 <p>\[\mathcal F_C[f''](\omega)=-\omega^2\hat f_C(\omega)-f'(0),\qquad\mathcal F_S[f''](\omega)=-\omega^2\hat f_S(\omega)+\omega f(0).\]
-So use the <b>sine</b> transform when \(f(0)\) is given and the <b>cosine</b> transform when \(f'(0)\) is given (Chapter 9).</p></div>`,
+So use the <b>sine</b> transform when \(f(0)\) is given and the <b>cosine</b> transform when \(f'(0)\) is given (Chapter 9).</p></div>
+<h3>Where they come from</h3>
+<p>For \(f\) on \([0,\infty)\), the even extension has Fourier transform \(2\hat f_C\) and the odd extension has \(-2i\hat f_S\). So the cosine and sine transforms are the Fourier transform of an extension, the same idea as cosine and sine series on \([0,L]\).</p>
+<h3>Why the operational formulas hold</h3>
+<p>Integrate by parts twice, using \(f,f'\to0\) at infinity:
+\(\int_0^\infty f''\sin\omega x\,dx=\big[f'\sin\omega x\big]_0^\infty-\omega\int_0^\infty f'\cos\omega x\,dx=-\omega\Big(\big[f\cos\omega x\big]_0^\infty+\omega\int_0^\infty f\sin\omega x\Big)=\omega f(0)-\omega^2\hat f_S.\)
+The cosine version picks up \(-f'(0)\) instead. First derivatives mix the two: \(\mathcal F_S[f']=-\omega\hat f_C\), \(\mathcal F_C[f']=\omega\hat f_S-f(0)\).</p>
+<div class="note"><span class="lab">Use the tables</span><p>Common pairs: \(\mathcal F_C[e^{-ax}]=\frac a{a^2+\omega^2}\), \(\mathcal F_S[e^{-ax}]=\frac\omega{a^2+\omega^2}\), \(\mathcal F_C[e^{-a^2x^2}]=\frac{\sqrt\pi}{2a}e^{-\omega^2/4a^2}\), \(\mathcal F_C\big[\frac1{a^2+x^2}\big]=\frac\pi{2a}e^{-a\omega}\).</p></div>`,
 formulas:[["Cosine transform","\\(\\hat f_C=\\int_0^\\infty f\\cos\\omega x\\,dx\\)"],["Sine transform","\\(\\hat f_S=\\int_0^\\infty f\\sin\\omega x\\,dx\\)"],["Second derivative (C)","\\(\\mathcal F_C[f'']=-\\omega^2\\hat f_C-f'(0)\\)"],["Second derivative (S)","\\(\\mathcal F_S[f'']=-\\omega^2\\hat f_S+\\omega f(0)\\)"]],
 examples:[
 E("Example 18.10","",String.raw`<p>Cosine transform of \(f=1\) on \([0,K]\), 0 beyond.</p>`,[String.raw`<p>\(\int_0^K\cos\omega x\,dx\).</p>`],String.raw`\(\frac{\sin K\omega}{\omega}\)`),
@@ -92,7 +99,10 @@ E("Problem 1","",String.raw`<p>\(e^{-x}\).</p>`,[String.raw`<p>Real and imaginar
 E("Problem 2","",String.raw`<p>\(xe^{-ax}\), \(a\gt0\).</p>`,[String.raw`<p>\(\int_0^\infty xe^{-(a-i\omega)x}dx=\frac1{(a-i\omega)^2}=\frac{(a+i\omega)^2}{(a^2+\omega^2)^2}\).</p>`],String.raw`\(\hat f_C=\frac{a^2-\omega^2}{(a^2+\omega^2)^2}\), \(\hat f_S=\frac{2a\omega}{(a^2+\omega^2)^2}\)`),
 E("Problem 3","",String.raw`<p>\(\cos x\) on \([0,K]\), 0 beyond.</p>`,[],String.raw`\(\hat f_C=\frac{\omega\sin K\omega\cos K-\sin K\cos K\omega}{\omega^2-1}\), \(\hat f_S=\frac{\omega-\omega\cos K\cos K\omega-\sin K\sin K\omega}{\omega^2-1}\)`),
 E("Problem 4","",String.raw`<p>\(1\) on \([0,K)\), \(-1\) on \([K,2K)\), 0 beyond.</p>`,[],String.raw`\(\hat f_C=\frac{2\sin K\omega-\sin2K\omega}{\omega}\), \(\hat f_S=\frac{1-2\cos K\omega+\cos2K\omega}{\omega}\)`),
-E("Problem 5","",String.raw`<p>\(e^{-x}\cos x\).</p>`,[],String.raw`\(\hat f_C=\frac{2+\omega^2}{4+\omega^4}\), \(\hat f_S=\frac{\omega^3}{4+\omega^4}\)`)],
+E("Problem 5","",String.raw`<p>\(e^{-x}\cos x\).</p>`,[],String.raw`\(\hat f_C=\frac{2+\omega^2}{4+\omega^4}\), \(\hat f_S=\frac{\omega^3}{4+\omega^4}\)`),
+E("Problem 6","",String.raw`<p>\(f=\sinh x\) on \([K,2K)\), 0 elsewhere.</p>`,[String.raw`<p>\(\int\sinh x\cos\omega x\,dx=\frac{\cosh x\cos\omega x+\omega\sinh x\sin\omega x}{1+\omega^2}\) (differentiate to check).</p>`,String.raw`<p>\(\int\sinh x\sin\omega x\,dx=\frac{\cosh x\sin\omega x-\omega\sinh x\cos\omega x}{1+\omega^2}\).</p>`],String.raw`\(\hat f_C=\frac{\big[\cosh x\cos\omega x+\omega\sinh x\sin\omega x\big]_K^{2K}}{1+\omega^2}\), \(\hat f_S=\frac{\big[\cosh x\sin\omega x-\omega\sinh x\cos\omega x\big]_K^{2K}}{1+\omega^2}\)`),
+E("Problem 7","",String.raw`<p>Show \(\mathcal F_S[f^{(4)}]=\omega^4\hat f_S-\omega^3f(0)+\omega f''(0)\).</p>`,[String.raw`<p>Apply the sine rule to \(g=f''\): \(\mathcal F_S[g'']=-\omega^2\hat g_S+\omega g(0)\).</p>`,String.raw`<p>\(\hat g_S=-\omega^2\hat f_S+\omega f(0)\). Substitute.</p>`],String.raw`\(\omega^4\hat f_S-\omega^3f(0)+\omega f''(0)\)`),
+E("Problem 8","",String.raw`<p>Show \(\mathcal F_C[f^{(4)}]=\omega^4\hat f_C+\omega^2f'(0)-f'''(0)\).</p>`,[String.raw`<p>Cosine rule on \(g=f''\): \(-\omega^2\hat g_C-g'(0)\) with \(\hat g_C=-\omega^2\hat f_C-f'(0)\).</p>`],String.raw`\(\omega^4\hat f_C+\omega^2f'(0)-f'''(0)\)`)],
 more:"Problems 7 and 8 extend the operational formulas to fourth derivatives by applying the second-derivative rule twice.",
 mistakes:[String.raw`Using the cosine transform when the problem gives \(f(0)\) (that needs the sine transform).`],
 check:[{q:"For u(0, t) given on a half line, use the",o:["cosine transform","sine transform","Laplace transform in x","complex Fourier series"],a:1,why:"The sine transform of u_xx brings in u(0)."}]}
