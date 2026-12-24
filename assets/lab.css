@@ -1,0 +1,73 @@
+/* Additions on top of the Eng Math 1 Lab styles: the boxes used in this site's lessons, the widgets and the step reveal. */
+:root{--u:#3d5aad;--ink-2:#394257;--ink-3:#6b7691;--rule:#dfe4ee;--ui:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--vec:#3d5aad;--pde:#b8405a;--sheet:#fff;--sheet-2:#f8faff}
+html[data-theme="dark"]{--ink-2:#c5cede;--ink-3:#8d98ad;--rule:#303b4e;--sheet:#141b27;--sheet-2:#111824}
+
+.card .teachBody{font-size:16px;line-height:1.65;color:#394257}
+.card .teachBody p,.card .teachBody li{font-size:16px;line-height:1.65}
+.card .teachBody ul,.card .teachBody ol{padding-left:1.3em}
+.card h3 .contd{font-weight:600;color:var(--muted);font-size:.7em}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 2px;margin:.6em 0}
+.eq .katex-display{margin:0}
+.eq{overflow-x:auto}
+
+/* idea / definition / theorem / key / note boxes, drawn like the Lab's tip and whybox */
+.idea{background:#f3f0ff;border:1px solid #d9d1fa;border-radius:14px;padding:14px 15px;margin:4px 0 14px;color:#3f3768;line-height:1.6}
+.idea p:last-child{margin-bottom:0}
+.def,.thm,.key,.note{border-radius:14px;padding:13px 15px;margin:14px 0;line-height:1.6}
+.def{background:#f8faff;border:1px solid #dfe6f2}
+.thm{background:#eef3ff;border:1px solid #cad6fb;color:#22305f}
+.key{background:#fff8e8;border:1px solid #f3dfac;color:#5f4a15}
+.note{background:#f4f8f5;border:1px solid #cfe3d6;color:#24402f}
+.def p:last-child,.thm p:last-child,.key p:last-child,.note p:last-child,.warn p:last-child{margin-bottom:0}
+.lab{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:900;margin-bottom:6px;opacity:.8}
+.steps-inline{padding-left:1.3em}
+.steps-inline li{margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto}
+.figure{margin:16px 0;text-align:center}.figure svg{max-width:100%;height:auto}
+.figcap{font-size:13px;color:var(--muted)}
+.mistakes li{margin:8px 0}
+
+/* formula sheet */
+.fsheet{display:grid;gap:10px;margin:10px 0}
+.fitem .fname{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;margin:0 0 4px 4px}
+.fitem .eq{margin:0;padding:12px 14px;font-size:17px}
+#formulaBody h3{margin:22px 0 8px;font-size:17px}
+
+/* worked solution reveal inside the Lab whiteboard */
+.boardLead{font-size:14.5px!important;color:var(--muted)!important;margin:0 0 4px}
+.exampleQuestionText{line-height:1.6}
+.hintRow{margin-top:8px}
+.hintBtn,.revealAll{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12.5px;color:#536078;cursor:pointer}
+.hintBody{margin:8px 0 0}
+.stepNo{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#6d7fd8;margin-bottom:3px}
+.step p:last-child{margin-bottom:0}
+.answerBox{border:1.5px solid #21845e;background:#effaf4;border-radius:12px;padding:10px 12px;margin:10px 0 4px;color:#1c4a33}
+.answerLab{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#21845e;margin-bottom:2px}
+.revealRow{margin:10px 0 2px}
+.quizQ{font-size:16px;line-height:1.65;color:#394257}
+.option .katex{font-size:1em}
+.pageTag{margin-top:12px}
+
+/* interactive widgets */
+.w{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;font-family:var(--ui)}
+.w canvas{width:100%;display:block;touch-action:none}
+.w .wt{font-weight:800;font-size:14px;margin:0 0 4px}
+.w .wc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--ink-2);margin-top:8px}
+.w .wc input[type=range]{flex:1;min-width:120px;accent-color:var(--u)}
+.w .wc select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;font-size:14px;max-width:100%}
+.w .wc output{font-variant-numeric:tabular-nums;font-weight:800}
+.w .wn{font-size:13px;color:var(--ink-3);margin-top:6px;line-height:1.45}
+
+/* dark mode */
+html[data-theme="dark"] .card .teachBody,html[data-theme="dark"] .quizQ{color:#c5cede}
+html[data-theme="dark"] .idea{background:#211d38;border-color:#40377a;color:#d9d2ff}
+html[data-theme="dark"] .def{background:#131c29;border-color:#2b3647;color:#cbd4e3}
+html[data-theme="dark"] .thm{background:#16203a;border-color:#2f3f6e;color:#cfdaff}
+html[data-theme="dark"] .key{background:#2b2516;border-color:#5b4a25;color:#eadba6}
+html[data-theme="dark"] .note{background:#142219;border-color:#2b4a36;color:#c9e7d3}
+html[data-theme="dark"] .answerBox{background:#10261b;border-color:#3d9a6c;color:#cdeedc}
+html[data-theme="dark"] .hintBtn,html[data-theme="dark"] .revealAll,html[data-theme="dark"] .w,html[data-theme="dark"] .w .wc select{background:#141b27;border-color:#303b4e;color:#cbd4e3}
+html[data-theme="dark"] table.t th,html[data-theme="dark"] table.t td{border-color:#303b4e}

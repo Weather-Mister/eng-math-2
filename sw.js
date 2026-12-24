@@ -1,6 +1,6 @@
 /* Offline support: network first, cache as the offline fallback. */
-const V='em2-v3';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','index.html','assets/style.css','assets/app.js','assets/widgets.js','content/catalog.js','assets/katex/katex.min.css','assets/katex/katex.min.js','assets/katex/contrib/auto-render.min.js'])).then(()=>self.skipWaiting()));});
+const V='em2-v4';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','index.html','assets/lab.css','assets/lab.js','assets/widgets.js','assets/old/base.css','assets/old/mobile.css','assets/old/dark-mode.css','assets/old/theme.js','assets/old/mobile.js','assets/old/whiteboard.js','content/catalog.js','assets/katex/katex.min.css','assets/katex/katex.min.js','assets/katex/contrib/auto-render.min.js'])).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);

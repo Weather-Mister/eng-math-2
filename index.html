@@ -1,69 +1,85 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EDF0F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12161B" media="(prefers-color-scheme: dark)">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Eng Math 2">
-<title>Engineering Mathematics 2</title>
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Engineering Mathematics 2 Lab</title>
+<meta name="theme-color" content="#f3f6fb">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="assets/katex/katex.min.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>try{if(localStorage.getItem('engMathTheme')==='dark')document.documentElement.dataset.theme='dark';}catch(_){}</script>
 <style>[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="assets/style.css?v=3">
-<script>try{var t=localStorage.getItem('em2.theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/old/base.css?v=4">
+<link rel="stylesheet" href="assets/old/mobile.css?v=4">
+<link rel="stylesheet" href="assets/old/dark-mode.css?v=4">
+<link rel="stylesheet" href="assets/lab.css?v=4">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar" id="bar">
-  <button class="iconbtn" id="navBtn" aria-label="Open contents" aria-controls="rail" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-  </button>
-  <a class="brand" href="#/" id="brand"><span class="brandmark" aria-hidden="true">∮</span><span class="brandtext">Eng Math 2</span></a>
-  <div class="crumb" id="crumb"></div>
-  <button class="iconbtn" id="searchBtn" aria-label="Search">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-  </button>
-</header>
+<div class="shell">
+  <div class="topbar"><button type="button" class="mobileNavBtn" aria-label="Open course navigation" aria-controls="mobileCourseDrawer" aria-expanded="false"><span class="mobileNavBtnLines" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <div class="brand">
+      <div class="logo" aria-label="Engineering Mathematics 2 Lab logo">
+        <span class="logoMonogram">EM</span>
+        <span class="logoRule" aria-hidden="true"></span>
+        <span class="logoLab">LAB</span>
+      </div>
+      <div><h1>Engineering Mathematics 2 Lab</h1><p>ME2002 · O'Neil, Advanced Engineering Mathematics</p></div>
+    </div>
+    <div class="topActions">
+      <button type="button" class="themeToggle soundToggle" data-sound-toggle onclick="toggleSoundEffects()" aria-pressed="true" title="Turn sound effects off"><span class="themeToggleIcon soundToggleIcon" aria-hidden="true">♪</span><span class="themeToggleText soundToggleText">Sound on</span></button>
+      <button type="button" class="themeToggle" data-theme-toggle onclick="toggleSiteTheme()" aria-pressed="false" title="Switch to dark mode"><span class="themeToggleIcon" aria-hidden="true">☾</span><span class="themeToggleText">Dark mode</span></button>
+      <div class="progressBox">
+        <div class="progressLabel"><span id="progressLabel">Chapter progress</span><b id="progressPct">0%</b></div>
+        <div class="progressTrack"><div class="progressFill" id="progressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
 
-<div class="frame">
-  <nav class="rail" id="rail" aria-label="Contents">
-    <div class="railhead">
-      <a href="#/" class="railhome">Home</a>
-      <button class="iconbtn railclose" id="railClose" aria-label="Close contents">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <div class="railtools">
-      <a href="#/practice">Practice</a>
-      <a href="#/review">Review list</a>
-      <a href="#/formulas">Formula sheets</a>
-      <a href="#/settings">Settings</a>
-    </div>
-    <div id="toc"></div>
-  </nav>
-  <div class="scrim" id="scrim" hidden></div>
-  <main id="main" tabindex="-1"></main>
+  <div class="layout">
+    <aside class="sidebar" id="mobileCourseDrawer"><div class="mobileDrawerHead"><span class="mobileDrawerTitle">Course navigation</span><div class="mobileDrawerActions"><button type="button" class="mobileThemeToggle soundToggle" data-sound-toggle onclick="toggleSoundEffects()" aria-pressed="true" title="Turn sound effects off"><span class="themeToggleIcon soundToggleIcon" aria-hidden="true">♪</span><span class="themeToggleText soundToggleText">Sound on</span></button><button type="button" class="mobileThemeToggle" data-theme-toggle onclick="toggleSiteTheme()" aria-pressed="false" title="Switch to dark mode"><span class="themeToggleIcon" aria-hidden="true">☾</span><span class="themeToggleText">Dark mode</span></button><button type="button" class="mobileDrawerClose" aria-label="Close course navigation">Close</button></div></div>
+      <div class="hero" id="heroPanel">
+        <button class="heroToggle" onclick="toggleHeroTools()" aria-expanded="false" id="heroToggle">
+          <span class="heroToggleText"><span class="heroToggleBadge">EM</span><span class="heroToggleTitle">Course tools</span></span>
+          <span class="heroChevron">⌄</span>
+        </button>
+        <div class="heroBody">
+          <div class="toolrow">
+            <button class="smallbtn" onclick="openFormulas()">Formula sheet</button>
+            <button class="smallbtn dangerTool" onclick="resetProgress()">Reset progress</button>
+          </div>
+        </div>
+      </div>
+      <div class="courseMap" id="courseMap"></div>
+      <div id="unitList"></div>
+    </aside>
+
+    <main class="main">
+      <div class="lessonBanner" id="banner">
+        <div class="eyebrow" id="bannerEyebrow"></div>
+        <h2 id="bannerTitle">Loading</h2>
+        <p id="bannerDesc"></p>
+      </div>
+      <section class="card" id="card"><p>Loading the lesson…</p></section>
+      <div class="footerNote" id="saveFooterNote">Progress is saved on this device. Whiteboards are for this session only.</div>
+    </main>
+  </div>
 </div>
 
-<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search">
-  <div class="searchbox">
-    <input id="q" type="search" placeholder="Search topics, formulas, problems" autocomplete="off" enterkeyhint="search">
-    <button class="textbtn" id="searchClose">Close</button>
+<div class="modal" id="formulaModal">
+  <div class="modalBox">
+    <button class="close" onclick="closeFormulas()">Close</button>
+    <h2 id="formulaTitle">Formula sheet</h2>
+    <div id="formulaBody"></div>
   </div>
-  <div id="results" class="results"></div>
 </div>
 
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/contrib/auto-render.min.js"></script>
-<script defer src="content/catalog.js?v=3"></script>
-<script defer src="assets/widgets.js?v=3"></script>
-<script defer src="assets/app.js?v=3"></script>
-</body>
-</html>
+<script defer src="assets/old/theme.js?v=4"></script>
+<script defer src="assets/old/mobile.js?v=4"></script>
+<script defer src="assets/old/whiteboard.js?v=4"></script>
+<script defer src="content/catalog.js?v=4"></script>
+<script defer src="assets/widgets.js?v=4"></script>
+<script defer src="assets/lab.js?v=4"></script>
+</body></html>
