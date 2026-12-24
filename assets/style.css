@@ -1,4 +1,5 @@
 /* Eng Math 2 — one stylesheet, light and dark from the same tokens. */
+[hidden]{display:none!important}
 :root{
   --paper:#EDF0F2; --sheet:#FBFCFC; --sheet-2:#F3F5F7;
   --ink:#19212B; --ink-2:#4A5562; --ink-3:#6E7984;

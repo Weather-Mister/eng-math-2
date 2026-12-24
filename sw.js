@@ -1,5 +1,5 @@
 /* Offline support: serve from cache, refresh in the background. */
-const V='em2-v1';
+const V='em2-v2';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','index.html','assets/style.css','assets/app.js','assets/widgets.js','content/catalog.js','assets/katex/katex.min.css','assets/katex/katex.min.js','assets/katex/contrib/auto-render.min.js'])).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
