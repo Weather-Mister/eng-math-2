@@ -44,8 +44,8 @@ E("Problem 6","Mixed conditions",String.raw`<p>Solve Laplace's equation on \(0\l
 E("Problem 7","Insulated side",String.raw`<p>Solve Laplace's equation on \(0\lt x\lt a\), \(0\lt y\lt b\) with \(u(x,0)=0\), \(u(x,b)=f(x)\), \(u(0,y)=0\), \(u_x(a,y)=0\).</p>`,[String.raw`<b>Eigenfunctions in \(x\).</b> \(X(0)=0\), \(X'(a)=0\): \(\sin\frac{(2n-1)\pi x}{2a}\).`,String.raw`<b>\(y\)-part.</b> Zero at \(y=0\): \(\sinh\frac{(2n-1)\pi y}{2a}\). Match the top with the matching sine coefficients of \(f\).`],String.raw`\(u=\sum c_n\sin\frac{(2n-1)\pi x}{2a}\frac{\sinh((2n-1)\pi y/2a)}{\sinh((2n-1)\pi b/2a)}\), \(c_n=\frac2a\int_0^af\sin\frac{(2n-1)\pi\xi}{2a}d\xi\)`)],
 mistakes:[String.raw`Using sines in the direction where data is nonzero. The sines go along the side that carries the data.`,String.raw`Forgetting to divide by \(\sinh(n\pi K/L)\).`],
 check:[{q:String.raw`Data only on the side \(x=0\). Which factor in \(x\)?`,o:["sinh(nπx/K)","sinh(nπ(L−x)/K)","sin(nπx/L)","e^{−nπx}"],a:1,why:"It must vanish at x = L."},
-{q:"Four nonzero sides: you…",o:["solve four one-side problems and add", "use one double series", "cannot solve it", "average the data"],a:0,why:""},
-{q:"Dividing by sinh(nπK/L) in the top-side solution makes…",o:["the sinh factor equal 1 on the top", "the series converge faster", "u vanish on top", "the answer complex"],a:0,why:""}]
+{q:"Four nonzero sides: you…",o:["solve four one-side problems and add", "use one double series", "cannot solve it", "average the data"],a:0,why:String.raw`Laplace's equation is linear, so the sum of four one-side solutions solves the four-side problem.`},
+{q:"Dividing by sinh(nπK/L) in the top-side solution makes…",o:["the sinh factor equal 1 on the top", "the series converge faster", "u vanish on top", "the answer complex"],a:0,why:String.raw`Then at \(y=K\) the series is just \(\sum c_n\sin\frac{n\pi x}L\), and \(c_n\) are plain sine coefficients.`}]
 },
 "7.2":{pages:"217–220",
 idea:String.raw`<p>In polar coordinates the harmonic building blocks are \(1\), \(r^n\cos n\theta\), \(r^n\sin n\theta\). On the circle \(r=R\) they become a Fourier series, so expand the boundary data and attach \((r/R)^n\).</p>`,
@@ -76,7 +76,7 @@ E("Problem 8","Disk",String.raw`<p>Solve Laplace's equation in the disk \(r\lt4\
 E("Problem 11","Already harmonic",String.raw`<p>Solve Laplace's equation inside \(x^2+y^2=4\) with \(u=x^2-y^2\) on the circle.</p>`,[String.raw`<b>Look first.</b> \(\nabla^2(x^2-y^2)=2-2=0\). Done.`],String.raw`\(u=x^2-y^2\) (already harmonic)`)],
 mistakes:[String.raw`Writing \(r^n\) instead of \((r/R)^n\).`,String.raw`Keeping \(r^{-n}\) terms inside the disk.`],
 check:[{q:"Temperature at the centre of a disk equals…",o:["the average of the boundary values","the maximum on the boundary","0","f(0)"],a:0,why:"Mean value property."},
-{q:"Disk solution terms are…",o:["(r/R)ⁿ(aₙ cos nθ + bₙ sin nθ)", "rⁿ⁻¹ cos nθ", "e^{−nr}", "ln r"],a:0,why:""},
+{q:"Disk solution terms are…",o:["(r/R)ⁿ(aₙ cos nθ + bₙ sin nθ)", "rⁿ⁻¹ cos nθ", "e^{−nr}", "ln r"],a:0,why:String.raw`\(r^n\cos n\theta\) and \(r^n\sin n\theta\) are harmonic and finite at the centre; dividing by \(R^n\) makes them match the rim.`},
 {q:"u = x² − y² on a circle. The harmonic extension is…",o:["x² − y² itself", "(x² − y²)/R²", "0", "x² + y²"],a:0,why:"It is already harmonic."}]
 },
 "7.3":{pages:"220–222",
@@ -96,8 +96,8 @@ E("Problem 1","Rim data θ",String.raw`<p>In the unit disk with rim data \(f=\th
 E("Problem 2","One mode",String.raw`<p>In the disk \(r\lt4\) with rim data \(\sin4\theta\), find \(U(1,\frac\pi6)\).</p>`,[String.raw`<b>One Fourier term.</b> \(U=\big(\frac r4\big)^4\sin4\theta\).`,String.raw`<b>Evaluate.</b> \(\frac1{256}\sin\frac{2\pi}3=\frac{\sqrt3}{512}\approx0.00338\).`],String.raw`\(U(1,\frac\pi6)=\frac1{256}\sin\frac{2\pi}3\approx0.00338\)`),
 E("Problem 4","Evaluating Poisson's integral",String.raw`<p>In the disk \(r\lt6\) with rim data \(\theta^2\), find \(U(1,\pi)\).</p>`,[String.raw`<b>Integral.</b> \(U(1,\pi)=\frac{36-1}{2\pi}\int_{-\pi}^\pi\frac{\xi^2}{37-12\cos(\xi-\pi)}d\xi\), done numerically.`,String.raw`<b>Check with the series.</b> \(\frac{\pi^2}3+\sum\frac{4(-1)^n}{n^2}\big(\frac16\big)^n\cos n\pi=\frac{\pi^2}3+\sum\frac4{n^2}6^{-n}\approx3.987\).`],String.raw`\(U(1,\pi)\approx3.987\)`)],
 check:[{q:"At r = 0 the Poisson kernel equals…",o:["1","0","R²","∞"],a:0,why:"At r = 0 the kernel is (R²−0)/(R²+0−0) = 1, so U(0) is the average of f."},
-{q:"Poisson's formula writes U as…",o:["a weighted average of f", "a derivative of f", "a series in r⁻ⁿ", "f at the nearest point"],a:0,why:""},
-{q:"As r → R the Poisson kernel concentrates at…",o:["ξ = θ", "ξ = 0", "ξ = π", "everywhere equally"],a:0,why:""}]
+{q:"Poisson's formula writes U as…",o:["a weighted average of f", "a derivative of f", "a series in r⁻ⁿ", "f at the nearest point"],a:0,why:String.raw`The kernel is positive and integrates to 1, so \(U\) is a weighted average of the rim values.`},
+{q:"As r → R the Poisson kernel concentrates at…",o:["ξ = θ", "ξ = 0", "ξ = π", "everywhere equally"],a:0,why:String.raw`Near the rim only the boundary values right next to the point matter, so the kernel peaks at \(\xi=\theta\).`}]
 },
 "7.4":{pages:"222–225",
 idea:String.raw`<p>For the upper half-plane with \(u(x,0)=f(x)\), separate and keep \(e^{-\omega y}\) (bounded as \(y\to\infty\)). Summing over \(\omega\) gives a Fourier integral, and doing the \(\omega\) integral gives a single clean formula.</p>`,
@@ -120,8 +120,8 @@ E("Problem 6","Mirror image",String.raw`<p>Solve Laplace's equation in the lower
 E("Problem 9","Quarter-plane, other edge",String.raw`<p>Solve Laplace's equation in the quarter-plane with \(u(x,0)=0\) and \(u(0,y)=g(y)\).</p>`,[String.raw`<b>Swap the roles of \(x\) and \(y\).</b> Zero on the bottom edge means sines in \(y\); decay in \(x\): \(\sin(\omega y)e^{-\omega x}\).`,String.raw`<b>Coefficient.</b> \(b_\omega=\frac2\pi\int_0^\infty g(\eta)\sin\omega\eta\,d\eta\).`],String.raw`\(u=\int_0^\infty b_\omega\sin(\omega y)e^{-\omega x}d\omega\), \(b_\omega=\frac2\pi\int_0^\infty g\sin\omega\eta\,d\eta\)`),
 E("Problem 10","Quarter-plane plate",String.raw`<p>A plate fills the quarter-plane. Its vertical edge is at temperature \(e^{-y}\) and its horizontal edge at 0. Find the steady temperature.</p>`,[String.raw`<b>Problem 9 with \(g=e^{-y}\).</b> \(b_\omega=\frac2\pi\int_0^\infty e^{-\eta}\sin\omega\eta\,d\eta=\frac2\pi\cdot\frac\omega{1+\omega^2}\).`],String.raw`\(u=\frac2\pi\int_0^\infty\frac\omega{1+\omega^2}\sin(\omega y)e^{-\omega x}d\omega\)`)],
 check:[{q:"Why keep e^{−ωy} and not e^{ωy}?",o:["u must stay bounded as y → ∞","It satisfies the boundary condition","It is the only harmonic choice","No reason"],a:0,why:"e^{ωy} grows without bound as y → ∞ for ω > 0."},
-{q:"Upper half-plane solution: u(x,y) = (y/π)∫ f(ξ)/(…) dξ with denominator…",o:["y² + (ξ−x)²", "y + ξ", "x² + y²", "(ξ−x)²"],a:0,why:""},
-{q:"Quarter-plane with u(0,y)=0 uses…",o:["a sine integral in x", "a cosine integral in x", "a Fourier series", "Bessel functions"],a:0,why:""}]
+{q:"Upper half-plane solution: u(x,y) = (y/π)∫ f(ξ)/(…) dξ with denominator…",o:["y² + (ξ−x)²", "y + ξ", "x² + y²", "(ξ−x)²"],a:0,why:String.raw`This is the Poisson kernel for the half-plane, \(\frac y\pi\cdot\frac1{y^2+(\xi-x)^2}\).`},
+{q:"Quarter-plane with u(0,y)=0 uses…",o:["a sine integral in x", "a cosine integral in x", "a Fourier series", "Bessel functions"],a:0,why:String.raw`Zero on the edge \(x=0\) picks \(\sin\omega x\), which vanishes there.`}]
 },
 "7.5":{pages:"225–227",
 idea:String.raw`<p>A box works like a rectangle with one more direction: sines in the two directions along the face carrying data, and \(\sinh\) in the third.</p>`,
@@ -139,8 +139,8 @@ E("Problem 1","Cube with xy on top",String.raw`<p>Solve Laplace's equation in th
 E("Problem 2","Box with data on one side",String.raw`<p>Solve Laplace's equation in the box \(0\lt x,y\lt2\pi\), \(0\lt z\lt1\) with \(u(2\pi,y,z)=z\) and \(u=0\) on the other faces.</p>`,[String.raw`<b>The nonzero face is \(x=2\pi\),</b> so the sines go in \(y\) and \(z\): \(\sin\frac{ny}2\sin m\pi z\).`,String.raw`<b>\(x\)-part.</b> \(\sinh(\beta x)\) with \(\beta=\sqrt{\frac{n^2}4+m^2\pi^2}\), divided by its value at \(x=2\pi\).`,String.raw`<b>Coefficients.</b> \(\frac4{2\pi\cdot1}\int_0^{2\pi}\sin\frac{n\eta}2d\eta\int_0^1\zeta\sin m\pi\zeta\,d\zeta=\frac2\pi\cdot\frac{2(1-(-1)^n)}n\cdot\frac{(-1)^{m+1}}{m\pi}\).`],String.raw`\(u=\sum\frac{4(1-(-1)^n)(-1)^{m+1}}{nm\pi^2}\sin\frac{ny}2\sin m\pi z\frac{\sinh\beta_{nm}x}{\sinh2\pi\beta_{nm}}\)`),
 E("Problem 3","Two nonzero faces",String.raw`<p>Solve Laplace's equation in the box \(0\lt x\lt1\), \(0\lt y\lt2\pi\), \(0\lt z\lt\pi\) with \(u(x,y,\pi)=1\), \(u(x,2\pi,z)=xz^2\), and \(u=0\) on the other faces.</p>`,[String.raw`<b>Split into two problems</b>, one per nonzero face.`,String.raw`<b>Face \(z=\pi\).</b> Sines in \(x\) and \(y\): \(\sin n\pi x\sin\frac{my}2\sinh(\beta z)\), \(\beta=\sqrt{n^2\pi^2+\frac{m^2}4}\).`,String.raw`<b>Face \(y=2\pi\).</b> Sines in \(x\) and \(z\): \(\sin n\pi x\sin mz\sinh(\gamma y)\), \(\gamma=\sqrt{n^2\pi^2+m^2}\). Coefficients from the double integrals in the answer.`],String.raw`\(u=\sum\frac{2}{\pi\sinh\beta\pi}\Big(\int_0^1\!\!\int_0^{2\pi}\sin n\pi\xi\sin\tfrac{m\eta}2\Big)\sin n\pi x\sin\tfrac{my}2\sinh\beta z+\sum\frac4{\pi\sinh2\pi\gamma}\Big(\int_0^1\!\!\int_0^\pi\xi\zeta^2\sin n\pi\xi\sin m\zeta\Big)\sin n\pi x\sin mz\sinh\gamma y\)`)],
 check:[{q:String.raw`Data on the face \(y=B\). Which factor in \(y\)?`,o:["sin","sinh(βy)","cosh(βy)","e^{−βy}"],a:1,why:"Zero at y = 0."},
-{q:"For a box with data on y = B, the y-factor is…",o:["sinh(β y)", "sin(β y)", "cosh(β y)", "e^{βy}"],a:0,why:""},
-{q:"β_nm is…",o:["π√(n²/A²+m²/C²)", "nπ/A", "mπ/C", "π(n+m)"],a:0,why:""}]
+{q:String.raw`In the box with data on \(y=B\), the two directions along that face get…`,o:["sines", "sinh", "cosh", "exponentials"],a:0,why:String.raw`Those directions have zero data on both opposite faces, which picks sines; sinh goes in the direction toward the data.`},
+{q:"β_nm is…",o:["π√(n²/A²+m²/C²)", "nπ/A", "mπ/C", "π(n+m)"],a:0,why:String.raw`Separating gives \(\beta^2=\frac{n^2\pi^2}{A^2}+\frac{m^2\pi^2}{C^2}\).`}]
 },
 "7.6":{pages:"227–234",
 idea:String.raw`<p>A Neumann problem gives \(\partial u/\partial n\) (flux) on the boundary. Two differences from Dirichlet: the total flux must be zero (or no steady state exists), and the answer is only fixed up to an added constant.</p>`,
@@ -173,7 +173,7 @@ E("Problem 12","Quarter-plane, odd extension",String.raw`<p>Solve Laplace's equa
 mistakes:[String.raw`Not checking \(\oint g=0\) first.`,String.raw`Leaving out the arbitrary constant.`],
 check:[{q:"Neumann solutions are unique up to…",o:["an added constant","a multiple","nothing, they are unique","a linear function"],a:0,why:"Only derivatives are given, and adding a constant changes no derivative."},
 {q:"A Neumann problem on a disk with u_r = 1 on the rim…",o:["has no solution", "has u = r", "has u = 1", "has u = ln r"],a:0,why:"The flux integral is 2π ≠ 0."},
-{q:"For a rectangle with insulated top and bottom, the y-functions are…",o:["cos(nπy/b), n ≥ 0", "sin(nπy/b)", "e^{ny}", "sinh(nπy/b)"],a:0,why:""}]
+{q:"For a rectangle with insulated top and bottom, the y-functions are…",o:["cos(nπy/b), n ≥ 0", "sin(nπy/b)", "e^{ny}", "sinh(nπy/b)"],a:0,why:String.raw`Insulated means \(u_y=0\) at \(y=0\) and \(y=b\), which cosines (including the constant) satisfy.`}]
 },
 "7.7":{pages:"234–240",
 idea:String.raw`<p>\(\nabla^2u=P(x,y)\) with boundary data: split \(u=v+w\). \(v\) is harmonic with the boundary data (Section 7.1). \(w\) solves \(\nabla^2w=P\) with zero boundary data, and a double sine series does it.</p>`,
@@ -187,11 +187,11 @@ E("Example 7.7","Poisson's equation",String.raw`<p>Solve \(\nabla^2u=xy^2\) on \
 problems:[
 E("Problem 1","Poisson's equation",String.raw`<p>Solve \(\nabla^2u=xy\) on the unit square with \(u(0,y)=y\) and \(u=0\) on the other edges.</p>`,[String.raw`<b>Split.</b> \(u=v+w\).`,String.raw`<b>\(v\)</b> (left edge data \(y\)): \(\sum\frac{2(-1)^{n+1}}{n\pi}\sin n\pi y\frac{\sinh n\pi(1-x)}{\sinh n\pi}\).`,String.raw`<b>\(w\).</b> Double sine coefficients of \(xy\): \(4\int\xi\sin n\pi\xi\int\eta\sin m\pi\eta=\frac{4(-1)^{n+m}}{nm\pi^2}\). Divide by \(-\pi^2(n^2+m^2)\).`],String.raw`\(u=v+\sum k_{nm}\sin n\pi x\sin m\pi y\)`),
 E("Problem 2","Poisson's equation",String.raw`<p>Solve \(\nabla^2u=x\sin y\) on \([0,1]\times[0,2]\) with \(u(x,0)=x^2\) and \(u=0\) on the other edges.</p>`,[String.raw`<b>\(v\)</b> (bottom data \(x^2\)): sine coefficients \(c_n\) of \(x^2\) on \([0,1]\), each with \(\frac{\sinh n\pi(2-y)}{\sinh2n\pi}\).`,String.raw`<b>\(w\).</b> Double sine coefficients of \(x\sin y\) on \([0,1]\times[0,2]\), divided by \(-\pi^2(n^2+\frac{m^2}4)\).`],String.raw`\(k_{nm}=-\frac{16(-1)^{n+m}m\sin2}{\pi^2n(m^2+4n^2)(\pi^2m^2-4)}\); \(u=v+\sum k_{nm}\sin n\pi x\sin\frac{m\pi y}2\)`),
-E("Problem 3","Poisson's equation",String.raw`<p>Solve \(\nabla^2u=x^2y^2\) on \([0,\pi]^2\) with \(u(0,y)=1\), \(u(\pi,y)=y\), and \(u=0\) on top and bottom.</p>`,[String.raw`<b>\(v\)</b> from two edges (split again): left edge 1 and right edge \(y\), both with sines in \(y\).`,String.raw`<b>\(w\).</b> Double sine coefficients of \(x^2y^2\), divided by \(-(n^2+m^2)\).`],String.raw`\(u=v+w\), \(w=\sum k_{nm}\sin nx\sin my\) with \(k_{nm}=-\frac{4}{\pi^4(n^2+m^2)}\int_0^\pi\!\!\int_0^\pi\xi^2\eta^2\sin n\xi\sin m\eta\)`)],
+E("Problem 3","Poisson's equation",String.raw`<p>Solve \(\nabla^2u=x^2y^2\) on \([0,\pi]^2\) with \(u(0,y)=1\), \(u(\pi,y)=y\), and \(u=0\) on top and bottom.</p>`,[String.raw`<b>\(v\)</b> from two edges (split again): left edge 1 and right edge \(y\), both with sines in \(y\).`,String.raw`<b>\(w\).</b> Double sine coefficients of \(x^2y^2\), divided by \(-(n^2+m^2)\).`],String.raw`\(u=v+w\), \(w=\sum k_{nm}\sin nx\sin my\) with \(k_{nm}=-\frac{4}{\pi^2(n^2+m^2)}\int_0^\pi\!\!\int_0^\pi\xi^2\eta^2\sin n\xi\sin m\eta\)`)],
 mistakes:[String.raw`Dropping the minus sign in \(k_{nm}\).`,String.raw`Putting the boundary data into \(w\) as well as \(v\).`],
 check:[{q:"In u = v + w, which part carries the boundary data?",o:["v","w","both","neither"],a:0,why:"v takes the boundary values; w is zero on the boundary and handles the source P."},
-{q:"k_nm has a minus sign because…",o:["∇² of a sine product is negative", "P is negative", "the data is negative", "of a convention only"],a:0,why:""},
-{q:"If P = 0, the Poisson problem is…",o:["a Dirichlet problem", "a Neumann problem", "the heat equation", "unsolvable"],a:0,why:""}]}
+{q:"k_nm has a minus sign because…",o:["∇² of a sine product is negative", "P is negative", "the data is negative", "of a convention only"],a:0,why:String.raw`\(\nabla^2\big(\sin\frac{n\pi x}L\sin\frac{m\pi y}K\big)=-\pi^2\big(\frac{n^2}{L^2}+\frac{m^2}{K^2}\big)\sin\sin\).`},
+{q:"If P = 0, the Poisson problem is…",o:["a Dirichlet problem", "a Neumann problem", "the heat equation", "unsolvable"],a:0,why:String.raw`\(\nabla^2u=0\) with given boundary values is exactly the Dirichlet problem.`}]}
 }
 });
 })();

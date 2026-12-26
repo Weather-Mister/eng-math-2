@@ -171,7 +171,7 @@ E("Problem 8","Half a cosine",String.raw`<p>Write the Fourier series of \(\cos\p
 mistakes:[String.raw`Taking \(\delta_n=\arctan(-b_n/a_n)\) without checking the quadrant.`],
 check:[{q:String.raw`If \(a_n=3\), \(b_n=4\), the amplitude \(c_n\) is`,o:["7","5","1","12"],a:1,why:"√(9+16)."},
 {q:"Amplitude of the nth harmonic is…",o:["√(aₙ²+bₙ²)", "aₙ + bₙ", "aₙbₙ", "|aₙ|"],a:0,why:"cₙ = √(aₙ²+bₙ²)."},
-{q:"For period p, the fundamental frequency ω₀ is…",o:["2π/p", "p/2π", "π/p", "p"],a:0,why:""}]
+{q:"For period p, the fundamental frequency ω₀ is…",o:["2π/p", "p/2π", "π/p", "p"],a:0,why:String.raw`One full cycle takes time \(p\), and a full cycle is \(2\pi\) radians, so \(\omega_0=2\pi/p\).`}]
 },
 "17.6":{pages:"620–623",
 idea:String.raw`<p>Write \(\cos\) and \(\sin\) with exponentials and the series becomes \(\sum_{n=-\infty}^\infty d_ne^{in\pi x/L}\). One coefficient formula instead of three, and \(|d_n|\) is half the amplitude.</p>`,
@@ -200,7 +200,7 @@ E("Problem 7","Triangle wave",String.raw`<p>Find the complex Fourier coefficient
 mistakes:[String.raw`Using \(\frac1L\) instead of \(\frac1{2L}\).`,String.raw`Forgetting the minus sign in \(e^{-in\omega_0x}\) in the coefficient integral.`],
 check:[{q:String.raw`For real \(f\), \(d_{-n}\) equals`,o:["dₙ","−dₙ","the conjugate of dₙ","0"],a:2,why:"d₋ₙ uses e^{+inω₀x}, the conjugate of e^{−inω₀x}, and f is real."},
 {q:"|dₙ| equals…",o:["half the amplitude cₙ", "cₙ", "2cₙ", "aₙ"],a:0,why:"dₙ = ½(aₙ − ibₙ)."},
-{q:"d₀ equals…",o:["½a₀, the average of f", "a₀", "0 always", "b₀"],a:0,why:""}]
+{q:"d₀ equals…",o:["½a₀, the average of f", "a₀", "0 always", "b₀"],a:0,why:String.raw`\(d_0=\frac1{2L}\int_{-L}^Lf\,dx\), which is the average of \(f\), the same as \(\frac12a_0\).`}]
 },
 "17.7":{pages:"623–628",
 idea:String.raw`<p>Multiply the \(j\)th coefficient by a weight \(Z(j/N)\) that tapers to small values near \(|j|=N\). The high frequencies, which cause the Gibbs ringing, are damped. Averaging the partial sums (Cesàro) is the simplest such filter.</p>`,
@@ -226,7 +226,7 @@ E("Problem 7","Four kinds of sums",String.raw`<p>For \(f=t\) on \([-2,0)\), \(2+
 more:"The book's problems here are plotting exercises; the widget above does the square wave case with all three filters.",
 check:[{q:"The Cesàro filter weights the j-th term by",o:["1","1 − |j|/N","e^(−j²)","cos(πj/N)"],a:1,why:"Averaging S₀…S_{N−1} counts the j-th term in N−|j| of the N sums."},
 {q:"The Cesàro sum avoids the Gibbs overshoot because…",o:["its kernel is nonnegative", "it uses more terms", "it drops the constant term", "it uses sines only"],a:0,why:"A nonnegative kernel averages f."},
-{q:"The Hamming filter is Z(t) =…",o:["0.54 + 0.46 cos πt", "1 − |t|", "e^{−απ²t²}", "cos πt"],a:0,why:""}]}
+{q:"The Hamming filter is Z(t) =…",o:["0.54 + 0.46 cos πt", "1 − |t|", "e^{−απ²t²}", "cos πt"],a:0,why:String.raw`It is a raised cosine with weights 0.54 and 0.46, chosen to keep the side ripples small.`}]}
 }
 });
 })();

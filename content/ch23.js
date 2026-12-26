@@ -80,7 +80,7 @@ E("Problem 7","Half-plane to a wedge",String.raw`<p>Find a conformal map of the 
 mistakes:[String.raw`Choosing boundary points in the wrong orientation, which sends the region to the outside of the target.`],
 check:[{q:String.raw`\(w=\frac{z-i}{z+i}\) sends the upper half plane to`,o:["|w| < 1","|w| > 1","Re w > 0","Im w > 0"],a:0,why:String.raw`Points above the real axis are closer to \(i\) than to \(-i\).`},
 {q:"The Riemann mapping theorem guarantees a conformal map from a simply connected domain (not the whole plane) onto…",o:["the unit disk", "any rectangle", "a half-line", "a single point"],a:0,why:"That is its statement."},
-{q:"w = (z−i)/(z+i) sends the upper half-plane onto…",o:["the unit disk", "the lower half-plane", "the right half-plane", "a strip"],a:0,why:"Points of the upper half-plane are closer to i than to −i."}]}
+{q:String.raw`\(w=z^2\) maps the first quadrant onto…`,o:["the upper half-plane", "the first quadrant", "the unit disk", "a strip"],a:0,why:String.raw`Squaring doubles every angle, so angles from 0 to \(\pi/2\) become 0 to \(\pi\).`}]}
 }
 });
 })();

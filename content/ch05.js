@@ -84,7 +84,7 @@ E("Problem 5","Source xt",String.raw`<p>Solve \(u_t=16u_{xx}+xt\), \(0\lt x\lt3\
 mistakes:[String.raw`Forgetting the unforced part (the response to \(f\)).`,String.raw`Using \(e^{-c\tau}\) instead of \(e^{-c(t-\tau)}\) inside the integral.`],
 check:[{q:String.raw`If \(f=0\), which part of the solution is left?`,o:["Only the forced integral","Only the sine series of f","Nothing","The steady state ψ"],a:0,why:"The unforced sine series is zero when f = 0; only the response to the source remains."},
 {q:"With a source F(x,t), each coefficient Tₙ(t) solves…",o:["a first-order linear ODE", "a second-order ODE", "an algebraic equation", "the heat equation"],a:0,why:"Tₙ′ + (n²π²k/L²)Tₙ = Bₙ(t)."},
-{q:"Bₙ(t) is…",o:["the sine coefficient of F(·,t)", "F(0,t)", "the cosine coefficient of f", "∫F dt"],a:0,why:""}]
+{q:"Bₙ(t) is…",o:["the sine coefficient of F(·,t)", "F(0,t)", "the cosine coefficient of f", "∫F dt"],a:0,why:String.raw`Expand \(F(x,t)\) in the same sines as \(u\); its coefficient at each time is \(B_n(t)\).`}]
 },
 "5.3":{pages:"159–164",
 idea:String.raw`<p>On the whole line there are no ends, only the requirement that \(X\) stays bounded. Every \(\omega\ge0\) works, so the sum over \(n\) becomes an integral over \(\omega\): the Fourier integral.</p>`,
@@ -146,8 +146,8 @@ E("Problem 7","Insulated end",String.raw`<p>Solve the heat equation on \(x>0\) w
 E("Problem 8","Insulated end",String.raw`<p>Solve the heat equation on \(x>0\) with \(u_x(0,t)=0\) and \(f=e^{-x}\sin x\).</p>`,[String.raw`<b>Cosine integral.</b> \(a_\omega=\frac2\pi\int_0^\infty e^{-\xi}\sin\xi\cos\omega\xi\,d\xi\).`,String.raw`<b>Product to sum,</b> then \(\int_0^\infty e^{-\xi}\sin c\xi\,d\xi=\frac c{1+c^2}\) with \(c=1\pm\omega\). Combining gives \(\frac{2-\omega^2}{4+\omega^4}\) times \(\frac2\pi\).`],String.raw`\(a_\omega=\frac{2(2-\omega^2)}{\pi(4+\omega^4)}\)`)],
 mistakes:[String.raw`Using the sine integral with an insulated end (it forces \(u=0\), not \(u_x=0\)).`],
 check:[{q:String.raw`End condition \(u_x(0,t)=0\) on \(x\ge0\) calls for…`,o:["sine integral","cosine integral","full Fourier integral","Laplace transform only"],a:1,why:"The cosine rule needs u_x(0,t), which is given; the sine rule needs u(0,t), which is not."},
-{q:"End held at 0 on x ≥ 0: the solution uses…",o:["sin ωx", "cos ωx", "e^{−ωx}", "both sin and cos"],a:0,why:""},
-{q:"bω in the sine-integral solution is…",o:["(2/π)∫₀^∞ f sin ωξ dξ", "(1/π)∫ f cos ωξ dξ", "∫ f dξ", "f(ω)"],a:0,why:""}]
+{q:"End held at 0 on x ≥ 0: the solution uses…",o:["sin ωx", "cos ωx", "e^{−ωx}", "both sin and cos"],a:0,why:String.raw`Every \(\sin\omega x\) is 0 at \(x=0\), matching \(u(0,t)=0\).`},
+{q:"bω in the sine-integral solution is…",o:["(2/π)∫₀^∞ f sin ωξ dξ", "(1/π)∫ f cos ωξ dξ", "∫ f dξ", "f(ω)"],a:0,why:String.raw`This is the Fourier sine integral coefficient of \(f\) on \([0,\infty)\).`}]
 },
 "5.5":{pages:"170–173",
 idea:String.raw`<p>On a rectangle, separate three ways: \(u=X(x)Y(y)T(t)\). You get a sine series in \(x\), another in \(y\), and the time factor decays at the sum of the two rates. The initial data needs a double sine series.</p>`,
@@ -166,7 +166,7 @@ E("Problem 2","Rectangle, product data",String.raw`<p>Solve \(u_t=4(u_{xx}+u_{yy
 E("Problem 3","One x-mode only",String.raw`<p>Solve \(u_t=u_{xx}+u_{yy}\) on \([0,\pi]\times[0,\pi]\) with all edges at 0 and \(f=\sin x\cdot y\cos\frac y2\).</p>`,[String.raw`<b>\(x\) part is already an eigenfunction.</b> \(\sin x\) means only \(n=1\), with coefficient 1.`,String.raw`<b>\(y\) part.</b> \(\frac2\pi\int_0^\pi\eta\cos\frac\eta2\sin m\eta\,d\eta=\frac{32(-1)^{m+1}m}{\pi(4m^2-1)^2}\).`,String.raw`<b>Decay.</b> \(e^{-(1^2+m^2)t}\).`],String.raw`\(u=\sin x\sum_m\frac{32(-1)^{m+1}m}{\pi(4m^2-1)^2}\sin(my)e^{-(1+m^2)t}\)`)],
 mistakes:[String.raw`Using \(\frac2L\) instead of \(\frac4{LK}\) for the double coefficient.`],
 check:[{q:"Slowest-decaying mode on a square of side π?",o:["n=m=1","n=1, m=2","n=m=2","all equal"],a:0,why:String.raw`Rate \(n^2+m^2\) is smallest at (1,1).`},
-{q:"The (n,m) mode on an L×K plate decays at rate…",o:["kπ²(n²/L²+m²/K²)", "kπ²nm", "k(n+m)", "kπ(n/L+m/K)"],a:0,why:""},
+{q:"The (n,m) mode on an L×K plate decays at rate…",o:["kπ²(n²/L²+m²/K²)", "kπ²nm", "k(n+m)", "kπ(n/L+m/K)"],a:0,why:String.raw`\(T'=-k\lambda T\) with \(\lambda=\pi^2\big(\frac{n^2}{L^2}+\frac{m^2}{K^2}\big)\), the sum of the two eigenvalues.`},
 {q:"For f = g(x)h(y), c_nm is…",o:["product of the two sine coefficients", "sum of them", "g(0)h(0)", "always 0"],a:0,why:"The double integral factors."}]}
 }
 });

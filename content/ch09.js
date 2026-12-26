@@ -33,7 +33,7 @@ E("Problem 6","End heated like t²",String.raw`<p>Solve \(u_t=ku_{xx}\) for \(x\
 E("Problem 7","Initial profile e^{-x}",String.raw`<p>Solve \(u_t=ku_{xx}\) for \(x\gt0\) with \(u(x,0)=e^{-x}\) and \(u(0,t)=0\).</p>`,[String.raw`<b>Transform.</b> \(sU-e^{-x}=kU''\), so \(U''-\frac skU=-\frac{e^{-x}}k\).`,String.raw`<b>Particular.</b> Try \(Ce^{-x}\): \(C(1-\frac sk)=-\frac1k\), so \(C=\frac1{s-k}\).`,String.raw`<b>Fix the end.</b> Add \(-\frac1{s-k}e^{-\sqrt{s/k}x}\) so \(U(0,s)=0\). Invert; the second term is a convolution.`],String.raw`\(u=e^{kt-x}-e^{kt}*\frac x{2\sqrt{\pi k}t^{3/2}}e^{-x^2/4kt}\)`)],
 mistakes:[String.raw`Forgetting \(-u(x,0)\) in the transform of \(u_t\).`,String.raw`Keeping the \(e^{+\sqrt sx}\) term.`],
 check:[{q:String.raw`\(\mathcal L^{-1}\big[\frac1{s^2}e^{-3s}\big]=\)`,o:["(t−3)H(t−3)","t−3","e^{−3t}t","H(t−3)"],a:0,why:"Second shifting theorem: L⁻¹[F(s)e^{−as}] = f(t−a)H(t−a) with f(t) = t."},
-{q:"Transform in t, the wave term y_tt becomes…",o:["s²Y − s y(x,0) − y_t(x,0)", "sY", "Y″", "s²Y only"],a:0,why:""},
+{q:"Transform in t, the wave term y_tt becomes…",o:["s²Y − s y(x,0) − y_t(x,0)", "sY", "Y″", "s²Y only"],a:0,why:String.raw`The Laplace rule for a second derivative brings in both initial conditions.`},
 {q:"e^{−sx/c} in Y means the solution contains…",o:["H(t − x/c)", "e^{−x}", "sin(x/c)", "nothing special"],a:0,why:"Shift theorem."}]
 },
 "9.2":{pages:"299–305",
@@ -64,7 +64,7 @@ E("Problem 10","Odd velocity",String.raw`<p>Solve the wave equation with \(c=2\)
 E("Problem 12","Half-plane",String.raw`<p>Solve Laplace's equation in the upper half-plane with \(u(x,0)=x\) on \([0,1]\), 0 elsewhere.</p>`,[String.raw`<b>Poisson integral.</b> \(u=\frac y\pi\int_0^1\frac{\xi\,d\xi}{y^2+(\xi-x)^2}\).`,String.raw`<b>Trick.</b> Write \(\xi=(\xi-x)+x\). The first part integrates to a log, the second to arctans.`],String.raw`\(u=\frac y{2\pi}\ln\frac{(1-x)^2+y^2}{x^2+y^2}+\frac x\pi\Big[\arctan\frac{1-x}y+\arctan\frac xy\Big]\)`)],
 mistakes:[String.raw`Writing \(e^{-\omega y}\) for all \(\omega\): it blows up for \(\omega\lt0\). Use \(e^{-|\omega|y}\).`],
 check:[{q:String.raw`\(\mathcal F[u_{xx}]=\)`,o:["−ω² û","ω² û","iω û","−iω û"],a:0,why:"Each x-derivative brings a factor iω, and (iω)² = −ω²."},
-{q:"Fourier transform of the heat equation in x gives û(ω,t) =…",o:["f̂ e^{−kω²t}", "f̂ e^{kω²t}", "f̂ cos ωt", "f̂/(1+ω²)"],a:0,why:""},
+{q:"Fourier transform of the heat equation in x gives û(ω,t) =…",o:["f̂ e^{−kω²t}", "f̂ e^{kω²t}", "f̂ cos ωt", "f̂/(1+ω²)"],a:0,why:String.raw`\(\hat u_t=-k\omega^2\hat u\) is a first-order ODE in \(t\) with \(\hat u(\omega,0)=\hat f\).`},
 {q:"In the half-plane, û(ω,y) = f̂ e^{…}",o:["−|ω|y", "−ωy", "ωy", "−ω²y"],a:0,why:"Bounded for both signs of ω."}]
 },
 "9.3":{pages:"305–309",
@@ -87,8 +87,8 @@ E("Problem 6","Heat with a time-varying loss",String.raw`<p>Solve \(u_t=u_{xx}-t
 E("Problem 7","Heat flux at the end",String.raw`<p>Solve \(u_t=u_{xx}-u\) for \(x\gt0\) with \(u(x,0)=0\) and \(u_x(0,t)=f(t)\).</p>`,[String.raw`<b>Why the cosine transform?</b> The end condition is on \(u_x\). The cosine transform of \(u_{xx}\) is \(-\omega^2\hat u-u_x(0,t)\), which brings in exactly \(f\).`,String.raw`<b>ODE.</b> \(\hat u_t=-(1+\omega^2)\hat u-f(t)\) with \(\hat u(0)=0\): \(\hat u=-f*e^{-(1+\omega^2)t}\).`],String.raw`\(u=-\frac2\pi\int_0^\infty\Big[f(t)*e^{-(1+\omega^2)t}\Big]\cos\omega x\,d\omega\)`)],
 mistakes:[String.raw`Choosing the cosine transform when \(u(0,t)\) is given: its rule needs \(u_x(0,t)\), which you don't have.`],
 check:[{q:String.raw`Given \(u_x(0,t)\) on a half-line. Use…`,o:["sine transform","cosine transform","Laplace in x","full Fourier transform"],a:1,why:"The cosine rule contains f′(0), which is exactly the given data."},
-{q:"F_S[f″] equals…",o:["−ω²f̂_S + ωf(0)", "−ω²f̂_S − f′(0)", "ω²f̂_S", "iωf̂"],a:0,why:""},
-{q:"For u_t = u_xx − tu, the sine transform gives…",o:["û′ = −(ω² + t)û", "û′ = −ω²û", "û″ = −ω²û", "û = 0"],a:0,why:""}]}
+{q:"F_S[f″] equals…",o:["−ω²f̂_S + ωf(0)", "−ω²f̂_S − f′(0)", "ω²f̂_S", "iωf̂"],a:0,why:String.raw`Integrate by parts twice; the boundary term at 0 leaves \(\omega f(0)\).`},
+{q:"For u_t = u_xx − tu, the sine transform gives…",o:["û′ = −(ω² + t)û", "û′ = −ω²û", "û″ = −ω²û", "û = 0"],a:0,why:String.raw`\(u_{xx}\to-\omega^2\hat u\) (end held at 0) and \(-tu\to-t\hat u\).`}]}
 }
 });
 })();

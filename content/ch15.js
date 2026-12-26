@@ -254,7 +254,7 @@ String.raw`Plane \(x+y-\sqrt2z=0\); line \((1,1,\sqrt2)+t(-\tfrac1{\sqrt2},-\tfr
 problems:[
 E("Problem 2","Gradient and extreme rates",String.raw`<p>Let \(\varphi=x^2y-\sin(xz)\). Find \(\nabla\varphi\) at \((1,-1,\pi/4)\), and the largest and smallest rates of change of \(\varphi\) there.</p>`,[String.raw`<p>\(\nabla\varphi=(2xy-z\cos xz)\mathbf i+x^2\mathbf j-x\cos(xz)\mathbf k\).</p>`,
 String.raw`<p>At the point \(xz=\pi/4\), \(\cos(\pi/4)=\tfrac{\sqrt2}2\): \(\nabla\varphi=\big(-2-\tfrac{\sqrt2\pi}{8}\big)\mathbf i+\mathbf j-\tfrac{\sqrt2}{2}\mathbf k\).</p>`,
-String.raw`<p>\(\|\nabla\varphi\|^2=\big(2+\tfrac{\sqrt2\pi}8\big)^2+1+\tfrac12\). Max rate \(=\|\nabla\varphi\|\approx2.98\), min rate \(=-\|\nabla\varphi\|\).</p>`],String.raw`\(\nabla\varphi=(-2-\frac{\sqrt2\pi}{8})\mathbf i+\mathbf j-\frac{\sqrt2}{2}\mathbf k\); max \(\sqrt{(2+\frac{\sqrt2\pi}8)^2+\frac32}\approx2.98\), min is its negative.`),
+String.raw`<p>\(\|\nabla\varphi\|^2=\big(2+\tfrac{\sqrt2\pi}8\big)^2+1+\tfrac12\). Max rate \(=\|\nabla\varphi\|\approx2.83\), min rate \(=-\|\nabla\varphi\|\).</p>`],String.raw`\(\nabla\varphi=(-2-\frac{\sqrt2\pi}{8})\mathbf i+\mathbf j-\frac{\sqrt2}{2}\mathbf k\); max \(\sqrt{(2+\frac{\sqrt2\pi}8)^2+\frac32}\approx2.83\), min is its negative.`),
 E("Problem 3","Gradient and extreme rates",String.raw`<p>Let \(\varphi=2xy+xe^z\). Find \(\nabla\varphi\) at \((-2,1,6)\), and the largest and smallest rates of change of \(\varphi\) there.</p>`,[String.raw`<p>\(\nabla\varphi=(2y+e^z)\mathbf i+2x\mathbf j+xe^z\mathbf k\).</p>`,
 String.raw`<p>At the point: \((2+e^6)\mathbf i-4\mathbf j-2e^6\mathbf k\).</p>`,
 String.raw`<p>\(\|\nabla\varphi\|=\sqrt{(2+e^6)^2+16+4e^{12}}=\sqrt{5e^{12}+4e^6+20}\).</p>`],String.raw`Max \(\sqrt{5e^{12}+4e^6+20}\), min \(-\sqrt{5e^{12}+4e^6+20}\)`),
@@ -358,7 +358,7 @@ String.raw`Writing the divergence as a vector. It is a single number at each poi
 String.raw`Thinking "arrows go in circles" means nonzero curl. Curl measures local rotation; see the vortex and shear fields in the widget.`],
 check:[
 {q:String.raw`\(\nabla\cdot(\nabla\times\mathbf F)\) for a smooth field is`,o:["depends on F","0","the zero vector","‖F‖"],a:1,why:"Divergence of a curl is always the scalar 0 (Theorem 15.3)."},
-{q:String.raw`Which field could be a gradient field?`,o:["F = y i − x j","F = 2x i + 2y j","F = y i","F = z i + x k − y j"],a:1,why:String.raw`A gradient has zero curl. \(2x\mathbf i+2y\mathbf j=\nabla(x^2+y^2)\). The others have nonzero curl.`},
+{q:String.raw`Which field could be a gradient field?`,o:["F = y i − x j","F = 2x i + 2y j","F = y i","F = z i + x j"],a:1,why:String.raw`A gradient has zero curl. \(2x\mathbf i+2y\mathbf j=\nabla(x^2+y^2)\). The others have nonzero curl; for example \(z\mathbf i+x\mathbf j\) has curl \(\mathbf j+\mathbf k\).`},
 {q:String.raw`For \(\mathbf F=x\mathbf i+y\mathbf j+z\mathbf k\), \(\nabla\cdot\mathbf F=\)`,o:["0","1","3","r"],a:2,why:"1 + 1 + 1. Every point is a source."}]
 },
 "15.5":{pages:"525–527",

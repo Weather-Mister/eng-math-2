@@ -457,7 +457,7 @@ String.raw`<p>Projected triangle \(x+4y\le12\): area \(\tfrac12\cdot12\cdot3=18\
 mistakes:[String.raw`Mismatching the orientation of \(C\) and the direction of \(\mathbf n\). Use the left-hand-walk rule every time.`,String.raw`Doing the hard surface integral when the boundary circle is easy, or vice versa. Look at both sides before computing.`],
 check:[{q:"Two different surfaces share the same boundary curve C (same orientation). Their fluxes of ∇×F are",o:["equal","opposite","unrelated","both zero"],a:0,why:"Both equal the same line integral around C."},
 {q:"Stokes: ∮_C F·dR equals…",o:["∬_Σ (curl F)·n dσ", "∭∇·F dV", "∬F·n dσ", "0"],a:0,why:"Circulation equals the flux of the curl."},
-{q:"Two surfaces with the same boundary curve give…",o:["the same curl flux", "different curl fluxes", "fluxes that add to 0", "no relation"],a:0,why:"Both equal the same line integral by Stokes."}]}
+{q:String.raw`If \(\mathbf F=\nabla\varphi\), the circulation \(\oint_C\mathbf F\cdot d\mathbf R\) around any closed curve is…`,o:["0", "2π", "the area inside C", "undefined"],a:0,why:String.raw`By Stokes it is the flux of \(\nabla\times\nabla\varphi=\mathbf 0\), so it is 0.`}]}
 }
 });
 })();

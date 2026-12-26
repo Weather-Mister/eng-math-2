@@ -103,8 +103,8 @@ E("Problem 8","Fourth derivative, cosine transform",String.raw`<p>Show that \(\m
 more:"Problems 7 and 8 extend the operational formulas to fourth derivatives by applying the second-derivative rule twice.",
 mistakes:[String.raw`Using the cosine transform when the problem gives \(f(0)\) (that needs the sine transform).`],
 check:[{q:"For u(0, t) given on a half line, use the",o:["cosine transform","sine transform","Laplace transform in x","complex Fourier series"],a:1,why:"The sine transform of u_xx brings in u(0)."},
-{q:"For a half-line problem with u(0,t) given, use the…",o:["sine transform", "cosine transform", "Laplace transform in x", "complex Fourier transform"],a:0,why:"The sine rule contains f(0)."},
-{q:"F_C[e^{−ax}] equals…",o:["a/(a²+ω²)", "ω/(a²+ω²)", "1/(a+iω)", "e^{−aω}"],a:0,why:""}]}
+{q:String.raw`For a half-line problem with \(u_x(0,t)\) given, use the…`,o:["cosine transform", "sine transform", "Laplace transform in x", "complex Fourier transform"],a:0,why:String.raw`The cosine rule \(\mathcal F_C[f'']=-\omega^2\hat f_C-f'(0)\) brings in exactly the given slope.`},
+{q:"F_C[e^{−ax}] equals…",o:["a/(a²+ω²)", "ω/(a²+ω²)", "1/(a+iω)", "e^{−aω}"],a:0,why:String.raw`\(\int_0^\infty e^{-ax}\cos\omega x\,dx=\frac a{a^2+\omega^2}\) (integrate by parts twice).`}]}
 }
 });
 })();

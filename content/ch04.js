@@ -54,7 +54,7 @@ E("Problem 11","Eigenvalues must grow",String.raw`<p>Why can the numbers \(1-\fr
 mistakes:[String.raw`Skipping \(\lambda=0\). For insulated or periodic ends it is an eigenvalue (constant eigenfunction).`,String.raw`Writing the eigenvalue as \(k\) instead of \(k^2\).`,String.raw`Using \(e^{kx}\) for \(\lambda\lt0\) and getting lost in algebra: \(\cosh\) and \(\sinh\) make the boundary conditions easy.`],
 check:[{q:String.raw`Eigenfunctions of \(y''+\lambda y=0\), \(y(0)=0\), \(y'(\pi)=0\):`,o:["sin nx","cos nx","sin((2n−1)x/2)","cos((2n−1)x/2)"],a:2,why:"cos(kπ) = 0 needs kπ = (2n−1)π/2."},
 {q:"Eigenvalues of y″+λy=0, y′(0)=y′(L)=0 include…",o:["0", "no zero eigenvalue", "only negative values", "only λ = 1"],a:0,why:"Constants satisfy both conditions."},
-{q:"For y″+2αy′+(β+λ)y=0, the substitution y = e^{−αx}u gives…",o:["u″+(λ+β−α²)u=0", "u″+λu=0", "u″−αu=0", "u′=0"],a:0,why:""}]
+{q:"For y″+2αy′+(β+λ)y=0, the substitution y = e^{−αx}u gives…",o:["u″+(λ+β−α²)u=0", "u″+λu=0", "u″−αu=0", "u′=0"],a:0,why:String.raw`Put \(y=e^{-\alpha x}u\): the \(u'\) terms cancel and \(-\alpha^2\) joins the constant term.`}]
 },
 "4.2":{pages:"115–125",
 idea:String.raw`<p>Eigenfunctions of one Sturm–Liouville problem are orthogonal with respect to the weight \(p(x)\). So, like Fourier coefficients, the coefficient of \(\varphi_n\) in an expansion of \(f\) is "multiply by \(p\varphi_n\), integrate, divide by the norm".</p>`,
