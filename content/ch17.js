@@ -18,7 +18,7 @@ The \(\frac12\) on \(a_0\) lets one formula cover \(n=0\). \(\frac12a_0\) is the
 which is \(f(x)\) where \(f\) is continuous and the midpoint of the jump where it isn't. At \(x=\pm L\) it converges to \(\frac12\big(f(-L+)+f(L-)\big)\): the series sees the periodic extension, so the two ends are treated as one point.</p></div>
 <figure class="figure"><svg viewBox="0 0 340 170" role="img" aria-label="f(x) = x on minus pi to pi repeated every 2 pi; at each jump the Fourier series takes the midpoint value 0">
 <line x1="10" y1="85" x2="330" y2="85" stroke="currentColor" opacity=".4"/>
-<g stroke="var(--u)" stroke-width="2.6"><line x1="10" y1="125" x2="110" y2="45"/><line x1="110" y1="125" x2="230" y2="45"/><line x1="230" y1="125" x2="330" y2="45"/></g>
+<g stroke="var(--u)" stroke-width="2.6"><line x1="-10" y1="125" x2="110" y2="45"/><line x1="110" y1="125" x2="230" y2="45"/><line x1="230" y1="125" x2="350" y2="45"/></g>
 <g stroke="var(--ink-3)" stroke-dasharray="3 4"><line x1="110" y1="45" x2="110" y2="125"/><line x1="230" y1="45" x2="230" y2="125"/></g>
 <g fill="var(--pde)"><circle cx="110" cy="85" r="5"/><circle cx="230" cy="85" r="5"/></g>
 <text x="96" y="148" font-size="12" fill="var(--ink-3)">−π</text><text x="226" y="148" font-size="12" fill="var(--ink-3)">π</text>
@@ -61,7 +61,7 @@ E("Problem 19","Sum of a series without writing it",String.raw`<p>\(f=-2\) on \(
 more:String.raw`For 'sum of the series' questions you never need the coefficients: list the jump points and the two ends, and average the one-sided limits there.`,
 mistakes:[String.raw`Dividing \(a_0\) by 2 twice: the series has \(\frac12a_0\), and \(a_0=\frac1L\int f\).`,String.raw`Saying the series equals \(f(\pm L)\) at the ends. It is the average of \(f(-L+)\) and \(f(L-)\).`,String.raw`Using \(\sin nx\) on \([-L,L]\) with \(L\ne\pi\). The argument is \(n\pi x/L\).`],
 check:[{q:String.raw`The Fourier series of \(x\) on \([-1,1]\) at \(x=1\) converges to`,o:["1","0","−1","1/2"],a:1,why:String.raw`Average of \(f(-1+)=-1\) and \(f(1-)=1\).`},{q:"For an odd function, which coefficients vanish?",o:["all bₙ","all aₙ including a₀","only a₀","none"],a:1,why:"Cosines are even; f·cos is odd and integrates to 0."},
-{q:String.raw`\(f\) is odd on \([-L,L]\). Its Fourier series has`,o:[String.raw`only cosine terms`,String.raw`only sine terms`,String.raw`only the constant term`,String.raw`both kinds of terms`],a:1,why:String.raw`\(f\cos\frac{n\pi x}L\) is odd, so every \(a_n\) (and \(a_0\)) is 0. Only the \(b_n\) survive.`}]
+{q:String.raw`\(f(x)=x^2\) on \([-\pi,\pi]\). What does its Fourier series give at \(x=\pi\)?`,o:["\\(\\pi^2\\)", "0", "\\(\\frac{\\pi^2}2\\)", "\\(2\\pi^2\\)"],a:0,why:String.raw`\(f(-\pi)=f(\pi)=\pi^2\), so the periodic extension has no jump at \(\pm\pi\) and the series equals \(f\) there. Compare \(f=x\), which jumps from \(\pi\) to \(-\pi\) and gives 0.`}]
 },
 "17.2":{pages:"596–602",
 idea:String.raw`<p>A function given only on \([0,L]\) can be extended to \([-L,L]\) as odd (gives a sine series) or as even (gives a cosine series). Which one you want depends on the boundary conditions of the PDE: sine for ends held at 0, cosine for insulated ends.</p>`,

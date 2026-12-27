@@ -88,8 +88,8 @@ body:String.raw`
 <circle cx="165" cy="102" r="30" fill="var(--sheet)" stroke="var(--u)" stroke-width="2.4"/>
 <text x="157" y="108" font-size="18" fill="var(--pde)">×</text><text x="150" y="126" font-size="11" fill="var(--pde)">z₀</text>
 <text x="246" y="44" font-size="14" fill="var(--u)">Γ</text><text x="196" y="80" font-size="14" fill="var(--u)">γ</text>
-<text x="74" y="74" font-size="12" fill="var(--ink-3)">f analytic here</text>
-<path d="M265 70 l5 12 l6 -11" fill="none" stroke="var(--u)" stroke-width="2"/>
+<text x="14" y="16" font-size="12" fill="var(--ink-3)">f is analytic between Γ and γ</text>
+<path d="M265 82 l5 -12 l6 11" fill="none" stroke="var(--u)" stroke-width="2"/>
 </svg><figcaption>Shrink the big path Γ down to the small circle γ around the bad point. Nothing bad lies in between, so both integrals are equal, and the circle is easy to compute.</figcaption></figure>
 
 <div class="key"><span class="lab">The basic integral (Example 20.10)</span><p>\[\oint_\Gamma\frac{dz}{z-a}=2\pi i\quad\text{for every closed path }\Gamma\text{ enclosing }a,\]

@@ -108,7 +108,7 @@ which points toward the inside of the bend.</p>
 <line x1="200" y1="96" x2="268" y2="50" stroke="var(--u)" stroke-width="2.4"/><text x="272" y="48" font-size="13" fill="var(--u)">T</text>
 <line x1="200" y1="96" x2="155" y2="30" stroke="var(--u)" stroke-width="2.4"/><text x="140" y="28" font-size="13" fill="var(--u)">N</text>
 <line x1="200" y1="96" x2="215" y2="25" stroke="var(--ink)" stroke-width="2"/><text x="219" y="22" font-size="13" fill="var(--ink)">a</text>
-<line x1="215" y1="25" x2="234" y2="83" stroke="var(--ink-3)" stroke-dasharray="4 4"/>
+<line x1="215" y1="25" x2="243" y2="67" stroke="var(--ink-3)" stroke-dasharray="4 4"/>
 <text x="20" y="20" font-size="12" fill="var(--ink-3)">a = a_T T + a_N N</text>
 </svg><figcaption>The acceleration always lies in the plane of T and N. Its N-part points to the inside of the curve.</figcaption></figure>
 <h3>Tangential and normal components of acceleration</h3>

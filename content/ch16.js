@@ -88,7 +88,7 @@ String.raw`\(\mathbf F=f(x)\mathbf i\) along the \(x\)-axis from \(a\) to \(b\).
 mistakes:[String.raw`Forgetting to replace \(dx,dy,dz\) by \(x'(t)dt\) and so on. Substituting only \(x,y,z\) gives nonsense.`,String.raw`Using \(ds\) when the problem has \(dx,dy,dz\), or the other way round. \(\int f\,ds\) is a scalar-against-length integral; \(\int\mathbf F\cdot d\mathbf R\) is a field-along-direction integral.`,String.raw`Parametrizing a piecewise curve with one formula. Use one parametrization per smooth piece.`],
 check:[{q:String.raw`Reversing the direction of \(C\) changes which integral's sign?`,o:["∫ φ ds only","∫ F·dR only","both","neither"],a:1,why:String.raw`\(d\mathbf R\) flips direction; \(ds\) is always positive.`},
 {q:String.raw`A field is perpendicular to \(C\) at every point. Then \(\int_C\mathbf F\cdot d\mathbf R\) is`,o:["positive","zero","negative","the length of C"],a:1,why:"F · R′ = 0 everywhere along the curve."},
-{q:String.raw`Reversing the direction of a curve changes \(\int_C\mathbf F\cdot d\mathbf R\) and \(\int_Cf\,ds\) how?`,o:[String.raw`Both change sign`,String.raw`Neither changes`,String.raw`The first changes sign, the second does not`,String.raw`The second changes sign, the first does not`],a:2,why:String.raw`\(d\mathbf R\) points along the direction of travel, so it flips. \(ds\) is a length, always positive, so a mass or an arc length does not depend on direction.`}]
+{q:String.raw`A thin wire with density \(\delta(x,y,z)\) lies along \(C\). Its mass is`,o:["\\(\\int_C\\delta\\,ds\\)", "\\(\\int_C\\delta\\,dx\\)", "\\(\\int_C\\delta\\,d\\mathbf R\\)", "\\(\\delta\\) times the length of \\(C\\), always"],a:0,why:String.raw`Each small piece has length \(ds\) and mass \(\delta\,ds\). Integrating against \(dx\) would only measure how much the wire moves in \(x\), and \(\delta\) times the length works only for constant density.`}]
 },
 "16.2":{pages:"539–546",
 idea:String.raw`<p>Green's theorem says that the circulation of a plane field around a closed curve equals the total "swirl" \(g_x-f_y\) inside it. Use it to swap a hard line integral for an easy double integral, or the other way round.</p>`,
@@ -99,8 +99,8 @@ body:String.raw`
 \[\oint_Cf\,dx+g\,dy=\iint_D\Big(\frac{\partial g}{\partial x}-\frac{\partial f}{\partial y}\Big)dA.\]</p></div>
 <figure class="figure"><svg viewBox="0 0 320 170" role="img" aria-label="Region D with counterclockwise boundary C">
 <path d="M60 120 C 40 60, 120 20, 190 40 S 300 90, 250 135 S 90 160, 60 120 Z" fill="var(--tint-2)" stroke="var(--u)" stroke-width="2.2"/>
-<path d="M232 52 l12 4 -9 9" fill="none" stroke="var(--u)" stroke-width="2.2"/>
-<path d="M95 148 l-12 -2 7 -10" fill="none" stroke="var(--u)" stroke-width="2.2"/>
+<path d="M243.8 49.8 L232 52 L238.1 62.3" fill="none" stroke="var(--u)" stroke-width="2.2"/>
+<path d="M78 149.6 L90 150 L86.3 138.6" fill="none" stroke="var(--u)" stroke-width="2.2"/>
 <text x="150" y="98" font-size="16" fill="var(--ink)">D</text><text x="262" y="60" font-size="14" fill="var(--u)">C</text>
 <text x="10" y="18" font-size="12" fill="var(--ink-3)">counterclockwise: D stays on your left</text></svg></figure>
 <p><b>Why it is true</b> (Problem 14). For a region that is vertically simple, \(\iint_D\frac{\partial f}{\partial y}dA=\int_a^b[f(x,p(x))-f(x,q(x))]dx\), and going counterclockwise along the bottom \(y=q(x)\) and back along the top \(y=p(x)\) gives exactly \(-\oint f\,dx\). The \(g\) half works the same way with horizontal strips.</p>
