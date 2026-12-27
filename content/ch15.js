@@ -211,7 +211,7 @@ If the direction is given by a vector that is not unit length, divide it by its 
 <line x1="236.6" y1="128.3" x2="252" y2="159"/><path d="M252 159 L244.4 152.8 L251.6 149.2z"/>
 </g>
 <text x="8" y="196" font-size="12" fill="var(--ink-3)">level curves of φ = x²/4 + y²</text>
-<text x="290" y="90" font-size="12" fill="var(--u)">∇φ</text></svg>
+<text x="304" y="92" font-size="12" fill="var(--u)">∇φ</text></svg>
 <figcaption>Gradient arrows cross every level curve at right angles, pointing toward higher values.</figcaption></figure>
 <div class="key"><span class="lab">Tangent plane and normal line at \(P_0=(x_0,y_0,z_0)\) on \(\varphi=k\)</span>
 <p>Tangent plane (book eq. 15.9): \[\varphi_x(P_0)(x-x_0)+\varphi_y(P_0)(y-y_0)+\varphi_z(P_0)(z-z_0)=0.\]
