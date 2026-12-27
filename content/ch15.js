@@ -105,11 +105,11 @@ which points toward the inside of the bend.</p>
 <figure class="figure"><svg viewBox="0 0 360 170" role="img" aria-label="Curve with tangent and normal vectors and acceleration split into components">
 <path d="M20 150 C 90 140, 170 120, 230 70 S 330 20, 345 15" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
 <circle cx="200" cy="96" r="4" fill="var(--u)"/>
-<line x1="200" y1="96" x2="268" y2="50" stroke="var(--u)" stroke-width="2.4"/><text x="272" y="48" font-size="13" fill="var(--u)">T</text>
+<line x1="200" y1="96" x2="268" y2="50" stroke="var(--u)" stroke-width="2.4"/><text x="276" y="66" font-size="13" fill="var(--u)">T</text>
 <line x1="200" y1="96" x2="155" y2="30" stroke="var(--u)" stroke-width="2.4"/><text x="140" y="28" font-size="13" fill="var(--u)">N</text>
 <line x1="200" y1="96" x2="215" y2="25" stroke="var(--ink)" stroke-width="2"/><text x="219" y="22" font-size="13" fill="var(--ink)">a</text>
 <line x1="215" y1="25" x2="243" y2="67" stroke="var(--ink-3)" stroke-dasharray="4 4"/>
-<text x="20" y="20" font-size="12" fill="var(--ink-3)">a = a_T T + a_N N</text>
+<text x="20" y="20" font-size="12" fill="var(--ink-3)">a = a<tspan font-size="9" dy="3">T</tspan><tspan dy="-3"> T + a</tspan><tspan font-size="9" dy="3">N</tspan><tspan dy="-3"> N</tspan></text>
 </svg><figcaption>The acceleration always lies in the plane of T and N. Its N-part points to the inside of the curve.</figcaption></figure>
 <h3>Tangential and normal components of acceleration</h3>
 <p>Write \(\mathbf v=v\mathbf T\) and differentiate:
@@ -204,13 +204,13 @@ If the direction is given by a vector that is not unit length, divide it by its 
 <p>If \(\nabla\varphi(P)\neq\mathbf O\), then \(\nabla\varphi(P)\) is normal to the level surface \(\varphi=k\) through \(P\).</p></div>
 <p><b>Why.</b> Take any curve \((x(t),y(t),z(t))\) lying in the surface. Then \(\varphi(x(t),y(t),z(t))=k\) for all \(t\), and differentiating, \(\nabla\varphi\cdot(x'\mathbf i+y'\mathbf j+z'\mathbf k)=0\). So \(\nabla\varphi\) is perpendicular to the tangent of every curve in the surface through \(P\), which means perpendicular to the tangent plane.</p>
 <figure class="figure"><svg viewBox="0 0 360 200" role="img" aria-label="Level curves with gradient arrows perpendicular to them">
-<g fill="none" stroke="currentColor" opacity=".45"><ellipse cx="180" cy="100" rx="40" ry="24"/><ellipse cx="180" cy="100" rx="80" ry="48"/><ellipse cx="180" cy="100" rx="120" ry="72"/><ellipse cx="180" cy="100" rx="160" ry="94"/></g>
+<g fill="none" stroke="currentColor" opacity=".45"><ellipse cx="180" cy="100" rx="40" ry="20"/><ellipse cx="180" cy="100" rx="80" ry="40"/><ellipse cx="180" cy="100" rx="120" ry="60"/><ellipse cx="180" cy="100" rx="160" ry="80"/></g>
 <g stroke="var(--u)" stroke-width="2.2" fill="var(--u)">
 <line x1="260" y1="100" x2="300" y2="100"/><path d="M300 100 l-8 -4 v8z"/>
-<line x1="180" y1="52" x2="180" y2="22"/><path d="M180 22 l-4 8 h8z"/>
-<line x1="237" y1="134" x2="262" y2="158"/><path d="M262 158 l-3 -9 l-6 6z"/>
+<line x1="180" y1="60" x2="180" y2="28"/><path d="M180 28 l-4 8 h8z"/>
+<line x1="236.6" y1="128.3" x2="252" y2="159"/><path d="M252 159 L244.4 152.8 L251.6 149.2z"/>
 </g>
-<text x="12" y="20" font-size="12" fill="var(--ink-3)">level curves of φ = x²/4 + y²</text>
+<text x="8" y="196" font-size="12" fill="var(--ink-3)">level curves of φ = x²/4 + y²</text>
 <text x="290" y="90" font-size="12" fill="var(--u)">∇φ</text></svg>
 <figcaption>Gradient arrows cross every level curve at right angles, pointing toward higher values.</figcaption></figure>
 <div class="key"><span class="lab">Tangent plane and normal line at \(P_0=(x_0,y_0,z_0)\) on \(\varphi=k\)</span>

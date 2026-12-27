@@ -79,11 +79,11 @@ check:[{q:"Fixed end at x = 0 on a half-line calls for…",o:["cosine integral",
 {q:String.raw`On a whole-line string, the sum over modes \(n\) becomes…`,o:["an integral over ω", "a finite sum", "a single mode", "a sum over even n only"],a:0,why:String.raw`With no ends, every frequency \(\omega\ge0\) is allowed, so the series turns into a Fourier integral.`}]
 },
 "6.3":{pages:"194–203",
-idea:String.raw`<p>On the whole line every solution is a right-moving wave plus a left-moving wave, \(F(x-ct)+G(x+ct)\). Fitting \(f\) and \(g\) gives d'Alembert's formula, no series needed.</p>`,
+idea:String.raw`<p>On the whole line every solution is a right-moving wave plus a left-moving wave, \(F(x-ct)+B(x+ct)\) (\(F\) forward, \(B\) backward). Fitting \(f\) and \(g\) gives d'Alembert's formula, no series needed.</p>`,
 body:String.raw`
 <div class="key"><span class="lab">d'Alembert's formula</span><p>
 \[y(x,t)=\frac12\big[f(x-ct)+f(x+ct)\big]+\frac1{2c}\int_{x-ct}^{x+ct}g(\xi)\,d\xi.\]</p></div>
-<p>Why: with \(\xi=x-ct\), \(\eta=x+ct\), the wave equation becomes \(Y_{\xi\eta}=0\), so \(Y=F(\xi)+G(\eta)\).</p>
+<p>Why: with \(\xi=x-ct\), \(\eta=x+ct\), the wave equation becomes \(Y_{\xi\eta}=0\), so \(Y=F(\xi)+B(\eta)\).</p>
 <div class="key"><span class="lab">Forward and backward waves</span><p>
 \(y=F(x-ct)+B(x+ct)\) with
 \[F(w)=\frac12f(w)-\frac1{2c}\int_0^wg\]

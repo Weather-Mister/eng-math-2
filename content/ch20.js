@@ -84,12 +84,12 @@ body:String.raw`
 <p class="lead">You can slide a closed path around without changing its integral, as long as it never crosses a point where \(f\) fails to be analytic.</p>
 <div class="thm"><span class="lab">Theorem 20.2, deformation theorem</span><p>If \(\gamma\) lies inside \(\Gamma\) and \(f\) is analytic on both and everywhere between them, then \(\oint_\Gamma f\,dz=\oint_\gamma f\,dz\).</p></div>
 <figure class="figure"><svg viewBox="0 0 320 200" role="img" aria-label="A large closed path and a small circle around the same bad point; the region between them has no bad points">
-<path d="M60 100 C60 30 260 20 270 90 C280 170 90 190 60 100Z" fill="var(--sheet-2)" stroke="var(--u)" stroke-width="2.4"/>
+<path d="M60 100 C60 30 260 20 270 90 C280 170 60 170 60 100Z" fill="var(--sheet-2)" stroke="var(--u)" stroke-width="2.4"/>
 <circle cx="165" cy="102" r="30" fill="var(--sheet)" stroke="var(--u)" stroke-width="2.4"/>
 <text x="157" y="108" font-size="18" fill="var(--pde)">×</text><text x="150" y="126" font-size="11" fill="var(--pde)">z₀</text>
 <text x="246" y="44" font-size="14" fill="var(--u)">Γ</text><text x="196" y="80" font-size="14" fill="var(--u)">γ</text>
 <text x="14" y="16" font-size="12" fill="var(--ink-3)">f is analytic between Γ and γ</text>
-<path d="M265 82 l5 -12 l6 11" fill="none" stroke="var(--u)" stroke-width="2"/>
+<path d="M263.5 83.2 L263 72 L272.2 78.2" fill="none" stroke="var(--u)" stroke-width="2"/>
 </svg><figcaption>Shrink the big path Γ down to the small circle γ around the bad point. Nothing bad lies in between, so both integrals are equal, and the circle is easy to compute.</figcaption></figure>
 
 <div class="key"><span class="lab">The basic integral (Example 20.10)</span><p>\[\oint_\Gamma\frac{dz}{z-a}=2\pi i\quad\text{for every closed path }\Gamma\text{ enclosing }a,\]

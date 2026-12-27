@@ -17,6 +17,7 @@ body:String.raw`
 <path d="M90 130 L230 130" stroke="var(--u)" stroke-width="1.6"/><path d="M224 126 l6 4 l-6 4" fill="none" stroke="var(--u)"/>
 <text x="96" y="124" font-size="11" fill="var(--u)">sines in x (both sides zero)</text>
 <path d="M235 140 L235 52" stroke="var(--u)" stroke-width="1.6"/><path d="M231 58 l4 -6 l4 6" fill="none" stroke="var(--u)"/>
+<text x="174" y="62" font-size="11" fill="var(--u)">sinh in y</text>
 </svg><figcaption>The two zero sides facing each other choose the sines. The direction that reaches the data edge gets sinh, which starts at 0 on the opposite side.</figcaption></figure>
 
 <div class="key"><span class="lab">Data \(f(x)\) on the top \(y=K\), zero elsewhere</span><p>
