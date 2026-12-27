@@ -26,7 +26,7 @@ html[data-theme="dark"]{--ink-2:#c5cede;--ink-3:#8d98ad;--rule:#303b4e;--sheet:#
 table.t{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
 table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
 .tablewrap{overflow-x:auto}
-.figure{margin:16px 0;text-align:center}.figure svg{max-width:100%;height:auto}
+.figure{margin:16px 0;text-align:center}.figure>svg{max-width:100%;height:auto}
 .figcap{font-size:13px;color:var(--muted)}
 .mistakes li{margin:8px 0}
 
@@ -93,7 +93,7 @@ html[data-theme="dark"] .scratchWrap:not(.fsMode) .scratchAnswers{border-bottom-
 @media (max-width:640px){
   .scratchWrap:not(.exampleScratch) .canvasShell{height:220px!important}
 }
-.figure svg{max-width:440px;width:100%}
+.figure>svg{max-width:440px;width:100%}
 .figure figcaption{font-size:13.5px;line-height:1.45;color:var(--ink-3);margin:6px auto 0;max-width:440px;text-align:left}
 .welcomeTip{background:var(--sheet-2);border:1px solid var(--rule);border-left:4px solid var(--u);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--ink-2)}
 .welcomeOk{display:block;margin-top:8px;border:0;background:var(--u);color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
