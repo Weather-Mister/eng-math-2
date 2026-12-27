@@ -98,7 +98,7 @@ body:String.raw`
 <p>Let \(C\) be a simple closed positively oriented path, \(D\) the region it encloses together with \(C\), and \(f,g,f_y,g_x\) continuous on \(D\). Then
 \[\oint_Cf\,dx+g\,dy=\iint_D\Big(\frac{\partial g}{\partial x}-\frac{\partial f}{\partial y}\Big)dA.\]</p></div>
 <figure class="figure"><svg viewBox="0 0 320 170" role="img" aria-label="Region D with counterclockwise boundary C">
-<path d="M60 120 C 40 60, 120 20, 190 40 S 300 90, 250 135 S 90 160, 60 120 Z" fill="var(--tint-2)" stroke="var(--u)" stroke-width="2.2"/>
+<path d="M60 120 C 40 60, 120 20, 190 40 S 300 90, 250 135 S 90 160, 60 120 Z" fill="var(--u)" fill-opacity=".14" stroke="var(--u)" stroke-width="2.2"/>
 <path d="M243.8 49.8 L232 52 L238.1 62.3" fill="none" stroke="var(--u)" stroke-width="2.2"/>
 <path d="M78 149.6 L90 150 L86.3 138.6" fill="none" stroke="var(--u)" stroke-width="2.2"/>
 <text x="150" y="98" font-size="16" fill="var(--ink)">D</text><text x="262" y="60" font-size="14" fill="var(--u)">C</text>
@@ -415,7 +415,7 @@ body:String.raw`
 <p><b>Coherent orientation.</b> Stand on \(C\) with your head pointing along the normal \(\mathbf n\). Walk so that the surface is on your left. That is the positive direction on \(C\). (For a surface seen from above with an upward normal, this means counterclockwise.)</p>
 <figure class="figure"><svg viewBox="0 0 320 170" role="img" aria-label="A bowl-shaped surface, its upward normal and counterclockwise rim">
 <ellipse cx="160" cy="50" rx="110" ry="24" fill="none" stroke="var(--u)" stroke-width="2.2"/>
-<path d="M50 50 Q 160 230 270 50" fill="var(--tint)" stroke="currentColor" opacity=".7"/>
+<path d="M50 50 Q 160 230 270 50" fill="var(--u)" fill-opacity=".14" stroke="currentColor"/>
 <path d="M200 74 l12 -1 -8 -8" fill="none" stroke="var(--u)" stroke-width="2.2"/>
 <line x1="160" y1="118" x2="160" y2="70" stroke="var(--ink)" stroke-width="2"/><path d="M160 66 l-4 8 h8z" fill="var(--ink)"/>
 <text x="166" y="86" font-size="13" fill="var(--ink)">n</text><text x="276" y="48" font-size="13" fill="var(--u)">C</text></svg>
