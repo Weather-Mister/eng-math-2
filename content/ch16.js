@@ -226,7 +226,7 @@ E("Problem 6","Conservative in 3D?",String.raw`<p>Is \(\mathbf F=2x\mathbf i-2y\
 E("Problem 7","Conservative in 3D?",String.raw`<p>Is \(\mathbf F=\mathbf i-2\mathbf j+\mathbf k\) conservative? If so, find a potential function.</p>`,[String.raw`<p>A constant field has every partial derivative 0, so its curl is \(\mathbf O\).</p>`, String.raw`<p>\(\varphi=x-2y+z\). Then \(\int_C\mathbf F\cdot d\mathbf R\) is just \(\mathbf F\) dotted with the displacement from start to end.</p>`],String.raw`Yes, \(\varphi=x-2y+z\)`),
 E("Problem 8","Conservative in 3D?",String.raw`<p>Is \(\mathbf F=yz\cos x\,\mathbf i+(z\sin x+1)\mathbf j+y\sin x\,\mathbf k\) conservative? If so, find a potential function.</p>`,[String.raw`<p>Curl: \(\mathbf i\): \(\sin x-\sin x=0\). \(\mathbf j\): \(y\cos x-y\cos x=0\). \(\mathbf k\): \(z\cos x-z\cos x=0\). All of space is simply connected, so yes.</p>`,
 String.raw`<p>\(\varphi=yz\sin x+k(y,z)\); \(\varphi_y=z\sin x+k_y=z\sin x+1\Rightarrow k=y+c(z)\); \(\varphi_z=y\sin x+c'=y\sin x\Rightarrow c'=0\).</p>`],String.raw`Yes, \(\varphi=yz\sin x+y\)`),
-E("Problem 9","Conservative in 3D?",String.raw`<p>Is \(\mathbf F=(x^2-2)\mathbf i+xyz\mathbf j-yz^2\mathbf k\) conservative? If so, find a potential function.</p>`,[String.raw`<b>Test first.</b> On all of space, \(\mathbf F\) is conservative exactly when \(\nabla\times\mathbf F=\mathbf 0\). One nonzero component is enough to say no.`,String.raw`<b>\(\mathbf i\)-component.</b> \(h_y-g_z=\partial_y(-yz^2)-\partial_z(xyz)=-z^2-xy\), which is not 0. So there is no potential.`],"Not conservative"),
+E("Problem 9","Conservative in 3D?",String.raw`<p>Is \(\mathbf F=(x^2-2)\mathbf i+xyz\mathbf j-yz^2\mathbf k\) conservative? If so, find a potential function.</p>`,[String.raw`<b>Test first.</b> On all of space, \(\mathbf F\) is conservative exactly when \(\nabla\times\mathbf F=\mathbf O\). One nonzero component is enough to say no.`,String.raw`<b>\(\mathbf i\)-component.</b> \(h_y-g_z=\partial_y(-yz^2)-\partial_z(xyz)=-z^2-xy\), which is not 0. So there is no potential.`],"Not conservative"),
 E("Problem 10","Conservative in 3D?",String.raw`<p>Is \(\mathbf F=e^{xyz}(1+xyz)\mathbf i+x^2z\mathbf j+x^2y\mathbf k\) conservative? If so, find a potential function.</p>`,[String.raw`<p>Test one pair of cross partials. \(g_x=\frac{\partial}{\partial x}(x^2z)=2xz\).</p>`, String.raw`<p>\(f_y=\frac{\partial}{\partial y}\big[e^{xyz}(1+xyz)\big]=xz\,e^{xyz}(1+xyz)+xz\,e^{xyz}=xz\,e^{xyz}(2+xyz)\).</p>`, String.raw`<p>These are not equal: at \((1,1,1)\), \(g_x=2\) but \(f_y=3e\). One unequal pair is enough: the curl is not \(\mathbf O\).</p>`, String.raw`<p>Note the trap: \(f\) looks like \(\frac{\partial}{\partial x}(xe^{xyz})\), but then \(g\) would have to be \(x^2ze^{xyz}\), not \(x^2z\).</p>`],String.raw`Not conservative`),
 E("Problem 11","Using a potential",String.raw`<p>\(\mathbf F=3x^2(y^2-4y)\mathbf i+(2x^3y-4x^3)\mathbf j\). Find a potential and \(\int_Q^P\mathbf F\cdot d\mathbf R\) from \((-1,1)\) to \((2,3)\).</p>`,[String.raw`<p>\(\varphi=x^3(y^2-4y)\). Check: \(\varphi_y=x^3(2y-4)\). ✓</p>`,
 String.raw`<p>\(\varphi(2,3)-\varphi(-1,1)=8(9-12)-(-1)(1-4)=-24-3\).</p>`],"\\(-27\\)"),
@@ -256,7 +256,7 @@ body:String.raw`
 <p>Surfaces come in three forms: a graph \(z=S(x,y)\), a level surface \(\varphi(x,y,z)=c\), or parametric \(\mathbf R(u,v)=x(u,v)\mathbf i+y(u,v)\mathbf j+z(u,v)\mathbf k\) for \((u,v)\) in a region \(D\).</p>
 <h3>The normal vector</h3>
 <p>Holding \(v\) fixed traces a curve on the surface with tangent \(\mathbf R_u=x_u\mathbf i+y_u\mathbf j+z_u\mathbf k\); holding \(u\) fixed gives tangent \(\mathbf R_v\). Their cross product is normal to the surface:</p>
-<div class="key"><span class="lab">Normal vector (16.8)</span>
+<div class="key"><span class="lab">Normal vector (book eq. 16.8)</span>
 <p>\[\begin{aligned}\mathbf N&=\mathbf R_u\times\mathbf R_v\\&=\frac{\partial(y,z)}{\partial(u,v)}\mathbf i+\frac{\partial(z,x)}{\partial(u,v)}\mathbf j+\frac{\partial(x,y)}{\partial(u,v)}\mathbf k,\end{aligned}\] \[\frac{\partial(f,g)}{\partial(u,v)}=\begin{vmatrix}f_u&f_v\\g_u&g_v\end{vmatrix}.\]
 Memory aid: from \(x,y,z\) drop one letter and read the other two cyclically: \((y,z)\), \((z,x)\), \((x,y)\).</p>
 <p>For a graph \(z=S(x,y)\) (use \(u=x,v=y\)): \(\mathbf N=-S_x\mathbf i-S_y\mathbf j+\mathbf k\), which points upward.</p></div>
@@ -369,7 +369,7 @@ check:[{q:"Flux of a field that is tangent to the surface everywhere is",o:["pos
 idea:String.raw`<p>Gauss's divergence theorem: the total flux out of a closed surface equals the total divergence inside. What leaves through the skin must be produced inside.</p>`,
 body:String.raw`
 <p>A <b>closed</b> surface encloses a solid: a sphere, a cube, or a cone together with its top disk. A hemisphere alone is not closed.</p>
-<div class="thm"><span class="lab">Gauss's divergence theorem (16.9)</span>
+<div class="thm"><span class="lab">Gauss's divergence theorem (book eq. 16.9)</span>
 <p>Let \(\Sigma\) be a piecewise smooth closed surface bounding \(M\), with unit outer normal \(\mathbf n\), and \(\mathbf F\) smooth on \(M\) and \(\Sigma\). Then
 \[\iint_\Sigma\mathbf F\cdot\mathbf n\,d\sigma=\iiint_M\nabla\cdot\mathbf F\,dV.\]</p></div>
 <p>Since \(\nabla\cdot\mathbf F\) is the outflow per unit volume (15.4), the right side adds up everything produced inside, and the left side is everything crossing the boundary. It is a conservation law.</p>
@@ -460,7 +460,7 @@ String.raw`<p>Projected triangle \(x+4y\le12\): area \(\tfrac12\cdot12\cdot3=18\
 mistakes:[String.raw`Mismatching the orientation of \(C\) and the direction of \(\mathbf n\). Use the left-hand-walk rule every time.`,String.raw`Doing the hard surface integral when the boundary circle is easy, or vice versa. Look at both sides before computing.`],
 check:[{q:"Two different surfaces share the same boundary curve C (same orientation). Their fluxes of ∇×F are",o:["equal","opposite","unrelated","both zero"],a:0,why:"Both equal the same line integral around C."},
 {q:"Stokes: ∮_C F·dR equals…",o:["∬_Σ (curl F)·n dσ", "∭∇·F dV", "∬F·n dσ", "0"],a:0,why:"Circulation equals the flux of the curl."},
-{q:String.raw`If \(\mathbf F=\nabla\varphi\), the circulation \(\oint_C\mathbf F\cdot d\mathbf R\) around any closed curve is…`,o:["0", "2π", "the area inside C", "undefined"],a:0,why:String.raw`By Stokes it is the flux of \(\nabla\times\nabla\varphi=\mathbf 0\), so it is 0.`}]}
+{q:String.raw`If \(\mathbf F=\nabla\varphi\), the circulation \(\oint_C\mathbf F\cdot d\mathbf R\) around any closed curve is…`,o:["0", "2π", "the area inside C", "undefined"],a:0,why:String.raw`By Stokes it is the flux of \(\nabla\times\nabla\varphi=\mathbf O\), so it is 0.`}]}
 }
 });
 })();

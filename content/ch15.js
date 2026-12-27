@@ -94,7 +94,7 @@ body:String.raw`
 <p>A curve bends more where its direction changes faster. The direction is \(\mathbf T\), so the <b>curvature</b> is how fast \(\mathbf T\) turns per unit distance travelled:
 \[\kappa=\Big\|\frac{d\mathbf T}{ds}\Big\|.\]
 We rarely have the curve in terms of \(s\), so apply the chain rule with \(ds/dt=\|\mathbf F'(t)\|\):</p>
-<div class="key"><span class="lab">Curvature in terms of any parameter (15.1)</span>
+<div class="key"><span class="lab">Curvature in terms of any parameter (book eq. 15.1)</span>
 <p>\[\kappa(t)=\frac{\|\mathbf T'(t)\|}{\|\mathbf F'(t)\|}=\frac{\|\mathbf F'(t)\times\mathbf F''(t)\|}{\|\mathbf F'(t)\|^3}.\]</p>
 <p>The cross-product version (Problem 13) skips computing \(\mathbf T'\), which is usually messy.</p></div>
 <p>Sanity checks: a straight line has \(\kappa=0\); a circle of radius \(r\) has \(\kappa=1/r\) everywhere. Large radius, gentle bend; small radius, sharp bend.</p>
@@ -119,7 +119,7 @@ which points toward the inside of the bend.</p>
 Because \(\mathbf T\perp\mathbf N\) are unit vectors, \(\|\mathbf a\|^2=a_T^2+a_N^2\).</p></div>
 <p>Physically: \(a_T\) is what your car's accelerator pedal controls, and \(a_N=v^2/\rho\) (with \(\rho=1/\kappa\) the radius of curvature) is the centripetal acceleration you feel in a turn.</p>
 <div class="note"><span class="lab">Fast recipe for a problem that asks for everything</span>
-<ol><li>\(\mathbf v=\mathbf F'\), \(\mathbf a=\mathbf F''\), \(v=\|\mathbf v\|\).</li><li>\(a_T=dv/dt\) (or \(a_T=\mathbf a\cdot\mathbf v/v\)).</li><li>\(a_N=\sqrt{\|\mathbf a\|^2-a_T^2}\) (or \(\|\mathbf v\times\mathbf a\|/v\)).</li><li>\(\kappa=a_N/v^2\) (15.5).</li></ol>
+<ol><li>\(\mathbf v=\mathbf F'\), \(\mathbf a=\mathbf F''\), \(v=\|\mathbf v\|\).</li><li>\(a_T=dv/dt\) (or \(a_T=\mathbf a\cdot\mathbf v/v\)).</li><li>\(a_N=\sqrt{\|\mathbf a\|^2-a_T^2}\) (or \(\|\mathbf v\times\mathbf a\|/v\)).</li><li>\(\kappa=a_N/v^2\) (book eq. 15.5).</li></ol>
 <p>This avoids differentiating \(\mathbf T\) entirely.</p></div>`,
 formulas:[
 ["Velocity, speed, acceleration","\\(\\mathbf v=\\mathbf F',\\ v=\\|\\mathbf F'\\|=ds/dt,\\ \\mathbf a=\\mathbf F''\\)"],
@@ -192,7 +192,7 @@ body:String.raw`
 Read \(\nabla\) as "del". The gradient is linear: \(\nabla(\varphi+\psi)=\nabla\varphi+\nabla\psi\), \(\nabla(c\varphi)=c\nabla\varphi\).</p></div>
 <h3>Directional derivative</h3>
 <p>Stand at \(P_0\) and walk along a unit vector \(\mathbf u=a\mathbf i+b\mathbf j+c\mathbf k\). Your path is \(x=x_0+at,\ y=y_0+bt,\ z=z_0+ct\). The rate of change of \(\varphi\) you experience at \(t=0\) is, by the chain rule,</p>
-<div class="key"><span class="lab">Directional derivative (15.6)</span>
+<div class="key"><span class="lab">Directional derivative (book eq. 15.6)</span>
 <p>\[D_{\mathbf u}\varphi(P_0)=\nabla\varphi(P_0)\cdot\mathbf u.\]
 If the direction is given by a vector that is not unit length, divide it by its length first.</p></div>
 <p>Since \(\nabla\varphi\cdot\mathbf u=\|\nabla\varphi\|\cos\theta\), where \(\theta\) is the angle between them:</p>
@@ -214,8 +214,8 @@ If the direction is given by a vector that is not unit length, divide it by its 
 <text x="290" y="90" font-size="12" fill="var(--u)">∇φ</text></svg>
 <figcaption>Gradient arrows cross every level curve at right angles, pointing toward higher values.</figcaption></figure>
 <div class="key"><span class="lab">Tangent plane and normal line at \(P_0=(x_0,y_0,z_0)\) on \(\varphi=k\)</span>
-<p>Tangent plane (15.9): \[\varphi_x(P_0)(x-x_0)+\varphi_y(P_0)(y-y_0)+\varphi_z(P_0)(z-z_0)=0.\]
-Normal line (15.10): \[x=x_0+\varphi_x(P_0)t,\quad y=y_0+\varphi_y(P_0)t,\quad z=z_0+\varphi_z(P_0)t.\]</p></div>
+<p>Tangent plane (book eq. 15.9): \[\varphi_x(P_0)(x-x_0)+\varphi_y(P_0)(y-y_0)+\varphi_z(P_0)(z-z_0)=0.\]
+Normal line (book eq. 15.10): \[x=x_0+\varphi_x(P_0)t,\quad y=y_0+\varphi_y(P_0)t,\quad z=z_0+\varphi_z(P_0)t.\]</p></div>
 <p>For a surface given as \(z=f(x,y)\), first rewrite it as \(\varphi=z-f(x,y)=0\). Where \(\nabla\varphi=\mathbf O\) (like the tip of a cone) there may be no tangent plane at all.</p>
 <p>In two variables everything is the same with one dimension less: \(\nabla\varphi(x,y)\) is normal to the level curve \(\varphi=k\).</p>`,
 formulas:[
@@ -362,7 +362,7 @@ idea:String.raw`<p>A streamline is a curve that follows the arrows of a field: a
 body:String.raw`
 <p>For \(\mathbf F=f\mathbf i+g\mathbf j+h\mathbf k\), a <b>streamline</b> is a curve \(C\) such that \(\mathbf F\) is tangent to \(C\) at every point. For a velocity field these are the flow lines, the paths of particles carried by the fluid (in steady flow). For a magnetic field they are the lines of force that iron filings trace.</p>
 <p>If \(C\) is \(\mathbf R(\xi)=x(\xi)\mathbf i+y(\xi)\mathbf j+z(\xi)\mathbf k\), its tangent \(\mathbf R'(\xi)\) must be parallel to \(\mathbf F\): \(\mathbf R'=t\,\mathbf F\) for some scalar \(t\). Component by component, \(dx/d\xi=tf\), \(dy/d\xi=tg\), \(dz/d\xi=th\). Eliminating \(t\):</p>
-<div class="key"><span class="lab">Streamline equations (15.12)</span>
+<div class="key"><span class="lab">Streamline equations (book eq. 15.12)</span>
 <p>\[\frac{dx}{f}=\frac{dy}{g}=\frac{dz}{h}.\]
 Solve them two at a time. Each pair is usually separable.</p></div>
 <div class="note"><span class="lab">Method</span>
