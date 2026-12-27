@@ -97,7 +97,7 @@ with \(h\) complex, approaching 0 from every direction. Differentiable implies c
 <h3>The Cauchy–Riemann equations</h3>
 <p>Write \(f(x+iy)=u(x,y)+iv(x,y)\). Let \(h\to0\) along the real axis: \(f'=u_x+iv_x\). Along the imaginary axis (\(h=ik\)): \(f'=-iu_y+v_y\). These must agree.</p>
 <div class="thm"><span class="lab">Theorem 19.4, Cauchy–Riemann</span>
-<p>If \(f=u+iv\) is differentiable at \(z\), then there
+<p>If \(f=u+iv\) is differentiable at \(z\), then at that point
 \[u_x=v_y,\qquad u_y=-v_x,\qquad\text{and}\qquad f'(z)=u_x+iv_x=v_y-iu_y.\]</p>
 <p>Conversely, if \(u,v\) have continuous first partials satisfying Cauchy–Riemann on an open disk, \(f\) is differentiable there.</p></div>
 <div class="note"><span class="lab">Recipe for "where is \(f\) differentiable?"</span>

@@ -11,7 +11,7 @@ body:String.raw`
 <p>Find \(R\) with the ratio test: if \(\big|c_{n+1}/c_n\big|\to L\), then \(R=1/L\). (Or the root test: \(|c_n|^{1/n}\to L\).) Nothing is claimed on the circle itself.</p>
 <p>Inside the disk you may differentiate and integrate term by term (Theorem 21.2); the new series has the same radius.</p>
 <div class="thm"><span class="lab">Theorem 21.3, Taylor expansion</span>
-<p>If \(f\) is analytic on \(|z-z_0|\lt R\), then there
+<p>If \(f\) is analytic on \(|z-z_0|\lt R\), then for every \(z\) in that disk
 \[f(z)=\sum_{n=0}^\infty\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n\] \[\frac{f^{(n)}(z_0)}{n!}=\frac1{2\pi i}\oint\frac{f(w)}{(w-z_0)^{n+1}}dw.\]
 The largest such \(R\) is the distance from \(z_0\) to the nearest point where \(f\) fails to be analytic.</p></div>
 <figure class="figure"><svg viewBox="0 0 340 190" role="img" aria-label="A disk centred at z0 reaching out to the nearest singularity">
@@ -70,11 +70,11 @@ idea:String.raw`<p>Near an isolated singularity \(z_0\), \(f\) has a series with
 body:String.raw`
 <p>An <b>annulus</b> is \(r\lt|z-z_0|\lt R\) (\(r\) may be 0, giving a punctured disk; \(R\) may be \(\infty\)).</p>
 <div class="thm"><span class="lab">Theorem 21.5, Laurent expansion</span>
-<p>If \(f\) is analytic on \(r\lt|z-z_0|\lt R\), then there
+<p>If \(f\) is analytic on \(r\lt|z-z_0|\lt R\), then for every \(z\) in that annulus
 \[f(z)=\sum_{n=-\infty}^{\infty}c_n(z-z_0)^n,\qquad c_n=\frac1{2\pi i}\oint_\gamma\frac{f(w)}{(w-z_0)^{n+1}}dw,\]
 for any circle \(\gamma\) about \(z_0\) in the annulus. The series is unique for that annulus.</p></div>
-<figure class="figure"><svg viewBox="0 0 340 195" role="img" aria-label="An annulus around z0 between the singularity at z0 and the next one">
-<circle cx="160" cy="100" r="80" fill="var(--sheet-2)" stroke="var(--u)" stroke-width="2.4"/><circle cx="160" cy="100" r="28" fill="var(--sheet)" stroke="var(--u)" stroke-width="2.4"/><text x="151" y="106" font-size="18" fill="var(--pde)">×</text><text x="148" y="124" font-size="12" fill="var(--pde)">z₀</text><text x="222" y="63" font-size="18" fill="var(--pde)">×</text><text x="120" y="152" font-size="12" fill="var(--u)">Laurent series</text><text x="131" y="166" font-size="12" fill="var(--u)">valid here</text><text x="238" y="46" font-size="12" fill="var(--ink-3)">next bad point</text><text x="14" y="186" font-size="12" fill="var(--ink-3)">inner radius r, outer radius R</text>
+<figure class="figure"><svg viewBox="0 0 340 208" role="img" aria-label="An annulus around z0 between the singularity at z0 and the next one">
+<circle cx="160" cy="100" r="80" fill="var(--sheet-2)" stroke="var(--u)" stroke-width="2.4"/><circle cx="160" cy="100" r="28" fill="var(--sheet)" stroke="var(--u)" stroke-width="2.4"/><text x="151" y="106" font-size="18" fill="var(--pde)">×</text><text x="148" y="124" font-size="12" fill="var(--pde)">z₀</text><text x="222" y="63" font-size="18" fill="var(--pde)">×</text><text x="120" y="152" font-size="12" fill="var(--u)">Laurent series</text><text x="131" y="166" font-size="12" fill="var(--u)">valid here</text><text x="238" y="46" font-size="12" fill="var(--ink-3)">next bad point</text><text x="14" y="202" font-size="12" fill="var(--ink-3)">inner radius r, outer radius R</text>
 </svg><figcaption>A Laurent series lives on a ring that avoids the bad points. The same function has a different series on each ring, so always check which ring the question means.</figcaption></figure>
 
 <div class="key"><span class="lab">The one coefficient that matters</span><p>For \(n=-1\): \(c_{-1}=\frac1{2\pi i}\oint_\gamma f(w)\,dw\). So \(\oint_\gamma f\,dz=2\pi ic_{-1}\). That is the residue theorem in embryo.</p></div>
